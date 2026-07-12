@@ -1,4 +1,4 @@
-# Variables
+# Introduction
 Variables store values. You can create a variable with `var`:
 ```js
 var my_var = 10;
