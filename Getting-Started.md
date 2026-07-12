@@ -1,4 +1,3 @@
-# Getting Started
 This little guide will help you install Wi and print your very first "Hello, World!"
 
 # Installation
