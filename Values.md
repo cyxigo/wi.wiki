@@ -1,4 +1,3 @@
-# Values
 Values are pieces of data in programming languages. They can be several types in Wi: **real**, **null**, **bool**, **string**, **array**, **map**, **function**, **foreign**, **object** and **userdata**. 
 
 Let's go through each one.
