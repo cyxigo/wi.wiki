@@ -92,4 +92,4 @@ runtime error: key error
 ```
 
 # More complex values
-They are function, foreign, object, and userdata. They all have their respective page because there's way more to talk about.
+They are **function**, **foreign**, **object**, and **userdata**. They all have their respective page because there's way more to talk about.
