@@ -81,7 +81,7 @@ m["y"] = 20;
 print(m["y"]); // 20
 ```
 Accessing a key that does not exist will cause a runtime error:
-```
+```js
 var m = {};
 print(m["x"]);
 ```
