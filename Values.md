@@ -87,7 +87,7 @@ print(m["x"]);
 ```
 ```
 runtime error: key error
-   --> file:1 in main function
+   --> file.wi:1 in main function
 ```
 
 # More complex values
