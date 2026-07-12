@@ -1,4 +1,3 @@
-# Introduction
 Wi's syntax is C-like, meaning it feels familiar to anyone who has used C, C++, C#, Java, or similar languages.
 
 # Comments
