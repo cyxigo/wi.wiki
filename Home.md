@@ -1,0 +1,1 @@
+Welcome to the Wi wiki! This wiki serves as documentation for the Wi programming language.
