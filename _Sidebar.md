@@ -8,3 +8,4 @@
 * [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
 * [Functions](https://github.com/cyxigo/wi/wiki/Functions)
 * [Objects](https://github.com/cyxigo/wi/wiki/Objects)
+* [Require](https://github.com/cyxigo/wi/wiki/Require)
