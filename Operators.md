@@ -126,4 +126,22 @@ It also works with value types that have a respective module in the standard lib
 { "a": 1, "b": 2 }->keys(); // ["a", "b"]
 ```
 
+# `new`
+The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
+```js
+var person = object {
+    name = "";
+};
+
+var alice = new person;
+alice.name = "Alice";
+
+var bob = new person;
+bob.name = "Bob";
+
+print(alice.name); // Alice
+print(bob.name);   // Bob
+```
+`new` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
+
 Next: [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
