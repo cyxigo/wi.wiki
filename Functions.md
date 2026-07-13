@@ -15,7 +15,7 @@ var f = function(x) {
 };
 ```
 It has a parameter called `x`.
-- `{` and `}`: this is the function body. It is defined by a block and has its own scope. Parameters are locals within that scope.
+- `{` and `}`: this is the function's body. It is defined by a block and has its own scope. Parameters are locals within that scope.
 
 # Calling functions
 Executing a function is called **calling** it. To call a function, we use the **call operator `()`** which we discussed earlier. In case you forgot:
