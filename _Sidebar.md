@@ -5,3 +5,4 @@
 * [Values](https://github.com/cyxigo/wi/wiki/Values)
 * [Variables](https://github.com/cyxigo/wi/wiki/Variables)
 * [Operators](https://github.com/cyxigo/wi/wiki/Operators)
+* [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
