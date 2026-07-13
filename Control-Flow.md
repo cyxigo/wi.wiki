@@ -143,6 +143,6 @@ Will print:
 8
 9
 ```
-See? It didn't execute `print(i);` because we decided that **if i is 4**, we start a new iteration.
+See? It didn't execute `print(i);` because we decided that **if `i` is 4**, we start a new iteration.
 
 Next: [Functions](https://github.com/cyxigo/wi/wiki/Functions)
