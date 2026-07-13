@@ -124,3 +124,5 @@ var infinite = function() {
 infinite();
 ```
 The error message isn't pretty, but you'll definitely notice it.
+
+Next: [Objects](https://github.com/cyxigo/wi/wiki/Objects)
