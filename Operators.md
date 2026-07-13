@@ -119,7 +119,7 @@ object->function(argument);
 ```
 Everything about objects and functions will make more sense later after you read about them.
 
-It also works with value types that have a respective module in the standard library, such as arrays, maps, or strings;
+It also works with value types that have a respective module in the standard library, such as arrays, maps, or strings:
 ```js
 "string"->sub(1, 4); // tri
 [10]->count(); // 1
