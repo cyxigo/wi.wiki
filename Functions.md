@@ -109,6 +109,7 @@ When we call `factorial(5)`, it checks if `n` is less than or equal to `1`. This
 - `factorial(3)` returns `3 * factorial(2)`.
 - `factorial(2)` returns `2 * factorial(1)`.
 - `factorial(1)` hits the safeguard and returns `1`.
+
 Then the results "unwind":
 ```js
 factorial(5) = 5 * 4 * 3 * 2 * 1 = 120
