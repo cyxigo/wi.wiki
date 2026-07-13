@@ -82,3 +82,5 @@ var a = 10;
 
 print(a); // 10, unchanged
 ```
+
+Next: [Operators](https://github.com/cyxigo/wi/wiki/Operators)
