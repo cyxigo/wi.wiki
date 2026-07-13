@@ -40,14 +40,6 @@ Accessing characters:
 "Hello"[0]; // H
 "Hello"[4]; // o
 ```
-Concatenation uses `..`:
-```
-"Hello" .. " " .. "World"; // Hello World
-```
-And is able to work with any type:
-```js
-1 .. null .. true .. "a string"; // 1nulltruea string
-```
 All string functions in Wi's standard library return **a new string** - they never modify the original.
 # Array
 An array is a linear collection of data. Items are accessed via `[i]`, where `i` is the index (0-based). 
