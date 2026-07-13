@@ -9,3 +9,4 @@
 * [Functions](https://github.com/cyxigo/wi/wiki/Functions)
 * [Objects](https://github.com/cyxigo/wi/wiki/Objects)
 * [Require](https://github.com/cyxigo/wi/wiki/Require)
+* [FFI (Work in progress)](https://github.com/cyxigo/wi/wiki/FFI)
