@@ -7,3 +7,4 @@
 * [Operators](https://github.com/cyxigo/wi/wiki/Operators)
 * [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
 * [Functions](https://github.com/cyxigo/wi/wiki/Functions)
+* [Objects](https://github.com/cyxigo/wi/wiki/Objects)
