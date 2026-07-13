@@ -15,6 +15,8 @@ var o = object {
     x = 0;
 };
 ```
+
+Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
 Now object `o` has a field called `x` with the value `0`. To access that field, we use the field operator `.`:
 ```js
 var o = object {
