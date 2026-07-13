@@ -125,3 +125,5 @@ It also works with value types that have a respective module in the standard lib
 [10]->count(); // 1
 { "a": 1, "b": 2 }->keys(); // ["a", "b"]
 ```
+
+Next: [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
