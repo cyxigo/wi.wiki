@@ -16,7 +16,6 @@ var o = object {
 };
 ```
 
-Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
 Now object `o` has a field called `x` with the value `0`. To access that field, we use the field operator `.`:
 ```js
 var o = object {
@@ -81,3 +80,5 @@ bob.name = "Bob";
 bob->greet(); // Hello Bob!
 ```
 Does that look familiar? Yeah, it's the example from the Wi repository `README.md`!
+
+Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
