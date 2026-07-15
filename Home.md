@@ -1,7 +1,7 @@
 ## Welcome to the Wi wiki!
 If you're visiting this page for the first time, maybe go and [get started](https://github.com/cyxigo/wi/wiki/Getting-Started)!
 
-# Pages in order:
+## Pages in order:
 * [Home](https://github.com/cyxigo/wi/wiki)
 * [Getting Started](https://github.com/cyxigo/wi/wiki/Getting-Started)
 * [Syntax](https://github.com/cyxigo/wi/wiki/Syntax)
