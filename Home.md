@@ -1,4 +1,4 @@
-## Welcome to the Wi wiki!
+# Welcome to the Wi wiki!
 If you're visiting this page for the first time, maybe go and [get started](https://github.com/cyxigo/wi/wiki/Getting-Started)!
 
 ## Pages in order:
