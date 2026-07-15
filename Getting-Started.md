@@ -8,7 +8,7 @@ Currently, Wi is available only on Windows.
 ```bash
 wi --version
 ```
-4. If you see `wi 1.0.0`, installation is complete.
+4. If you see `Wi 1.0.0 Copyright (C) 2026 cyxigo`, installation is complete.
 
 # Hello World
 Create a new file and name it `hello.wi`, then, in file, type simply:
