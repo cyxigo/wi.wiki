@@ -14,4 +14,4 @@ It will search in the `foreign` folder right next to the Wi executable.
 
 # Using Wi API
 
-**Work in progress.**
+For that, check out [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
