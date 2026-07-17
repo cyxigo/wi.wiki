@@ -12,4 +12,5 @@ If you're visiting this page for the first time, maybe go and [get started](http
 * [Functions](https://github.com/cyxigo/wi/wiki/Functions)
 * [Objects](https://github.com/cyxigo/wi/wiki/Objects)
 * [Require](https://github.com/cyxigo/wi/wiki/Require)
-* [FFI (Work in progress)](https://github.com/cyxigo/wi/wiki/FFI)
+* [FFI](https://github.com/cyxigo/wi/wiki/FFI)
+* [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
