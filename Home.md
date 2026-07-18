@@ -1,5 +1,8 @@
-# Welcome to the Wi wiki!
-If you're visiting this page for the first time, maybe go and [get started](https://github.com/cyxigo/wi/wiki/Getting-Started)!
+<div align="center">
+    <img width="200" alt="wi" src="https://github.com/user-attachments/assets/08b5ac26-ad63-47e9-b654-dcaf081de906" />
+    <h1> Welcome to the Wi wiki! </h1>
+    If you're visiting this page for the first time, maybe go and <a href="https://github.com/cyxigo/wi/wiki/Getting-Started">get started</a>!
+</div>
 
 ## Pages in order:
 * [Home](https://github.com/cyxigo/wi/wiki)
