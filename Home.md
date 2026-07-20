@@ -4,7 +4,7 @@
     If you're visiting this page for the first time, maybe go and <a href="https://github.com/cyxigo/wi/wiki/Getting-Started">get started</a>!
 </div>
 
-## Pages in order:
+## Pages in order
 * [Home](https://github.com/cyxigo/wi/wiki)
 * [Getting Started](https://github.com/cyxigo/wi/wiki/Getting-Started)
 * [Syntax](https://github.com/cyxigo/wi/wiki/Syntax)
