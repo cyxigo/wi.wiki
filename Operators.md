@@ -87,6 +87,13 @@ I won't talk much about binary math here because you should know or should learn
 ~5; // -6 (bitwise NOT)
 ```
 
+# Length
+Length operator `#` is used to get the length of an indexable value (strings, arrays, and maps):
+```js
+print(#[1, 2, 3]); // 3
+print(#"string"); // 6
+print(#{ "x": 10, "y": 20 }); // 2
+
 # Call
 Call operator `()` is used to call functions. We'll talk about them soon. It accepts arguments separated by `,`:
 ```js
