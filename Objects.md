@@ -81,4 +81,4 @@ bob->greet(); // Hello Bob!
 ```
 Does that look familiar? Yeah, it's the example from the Wi repository `README.md`!
 
-Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
+Next: [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
