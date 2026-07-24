@@ -154,8 +154,11 @@ Parameters:
 
 Returns: Run result
 
+## Slot functions
+Used in C functions to get arguments from the Wi caller and to set the return value. Slot `0` is reserved for the return value.
+
 ### `wi_slot_is_real`
-Slot functions are used in C functions to get arguments from the Wi caller and to set the return value. Slot 0 is reserved for the return value. / / Check if a slot contains a real value <br>
+Check if a slot contains a real value <br>
 Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
