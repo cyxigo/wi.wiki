@@ -56,7 +56,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `const char* name`: Function name
 - `wi_foreign_fn_t fn`: Pointer to the C function implementation
-- `int arity`: Function's arity (number of arguments it expects), use `-1` for variable arguments
+- `int arity`: Function's arity (number of arguments it expects)
 - `bool is_variadic`: Whether function is variadic or not
 
 ### `wi_def_object`
