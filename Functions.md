@@ -125,4 +125,62 @@ infinite();
 ```
 The error message isn't pretty, but you'll definitely notice it.
 
+# Variadic Functions
+But what if you want to create a function that takes any number of arguments. You use a **variadic** function, here's how you define it:
+```js
+var f = function(...args) {
+};
+```
+`...` is the syntax for variadic parameters, `args` here is the name for the variadic parameters array, when we call a variadic function:
+```js
+var f = function(...args) {
+};
+
+f(1, 2, 3, 4);
+```
+`1`, `2`, `3`, and `4` all become `args` items, so if you were to `print` it you'd get:
+```
+[1, 2, 3, 4]
+```
+
+Variadic parameters can only appear as the last parameters, this syntax is invalid:
+```js
+var f = function(...args, b) {
+};
+```
+You get:
+```
+compile error: expected )
+   | 
+ 1 | var f = function(...args, b) {
+   |                         ^
+   --> file.wi:1:25
+```
+But you can add parameters **before** variadic parameters:
+```js
+var f = function(a, ...args) {
+};
+```
+Now, `f` requires **at least** one argument (`a`), so in this case:
+```js
+var f = function(a, ...args) {
+};
+
+f(1, 2, 3, 4);
+```
+`a` becomes `1`, while `args` become `[2, 3, 4]`. But if we try:
+```js
+var f = function(a, ...args) {
+};
+
+f();
+```
+We get:
+```
+runtime error: expected at least 1 arguments but got 0
+   --> file.wi:4 in main function
+```
+
+Variadic parameters are **optional**, you can just not pass any arguments and `args` will become `[]`.
+
 Next: [Objects](https://github.com/cyxigo/wi/wiki/Objects)
