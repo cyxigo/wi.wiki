@@ -126,7 +126,7 @@ infinite();
 The error message isn't pretty, but you'll definitely notice it.
 
 # Variadic Functions
-But what if you want to create a function that takes any number of arguments. You use a **variadic** function, here's how you define it:
+But what if you want to create a function that takes *any* number of arguments. You use a **variadic** function, here's how you define it:
 ```js
 var f = function(...args) {
 };
