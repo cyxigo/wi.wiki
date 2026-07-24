@@ -93,6 +93,7 @@ Length operator `#` is used to get the length of an indexable value (strings, ar
 print(#[1, 2, 3]); // 3
 print(#"string"); // 6
 print(#{ "x": 10, "y": 20 }); // 2
+```
 
 # Call
 Call operator `()` is used to call functions. We'll talk about them soon. It accepts arguments separated by `,`:
