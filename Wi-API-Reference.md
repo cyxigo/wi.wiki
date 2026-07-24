@@ -57,6 +57,7 @@ Parameters:
 - `const char* name`: Function name
 - `wi_foreign_fn_t fn`: Pointer to the C function implementation
 - `int arity`: Function's arity (number of arguments it expects), use `-1` for variable arguments
+- `bool is_variadic`: Whether function is variadic or not
 
 ### `wi_def_object`
 Define an object in the state (global) <br>
@@ -95,7 +96,8 @@ Set userdata as a field on an object <br>
 Parameters:
 - `wi_state_t* state`: Wi state instance
 - `wi_object_t* object`: Target object
-- `const char* name`: Field name
+- `const char* field_name`: Field name
+- `const char* name`: Userdata name, used for type checking
 - `void* userdata`: Pointer to userdata
 - `wi_userdata_finalizer_fn_t finalizer`: Userdata finalizer
 
@@ -107,6 +109,7 @@ Parameters:
 - `const char* name`: Field name
 - `wi_foreign_fn_t fn`: Pointer to the C function implementation
 - `int arity`: Function's arity (number of arguments it expects)
+- `bool is_variadic`: Whether function is variadic or not
 
 ### `wi_new_state`
 Create a new Wi state instance <br>
@@ -298,13 +301,13 @@ Expands to: `0` <br>
 Default configuration (all flags disabled)
 
 ### `WI_VERSION_STRING`
-Expands to: `"1.0.0"` <br>
+Expands to: `"4.0.0-beta"` <br>
 Wi version as a string
 
 ## Constants
 
 ### `WI_VERSION_MAJOR`
-Value: `1`
+Value: `4`
 
 ### `WI_VERSION_MINOR`
 Value: `0`
@@ -340,10 +343,6 @@ Initial heap size before first collection
 Value: `2` <br>
 Heap growth factor per garbage collection run
 
-### `WI_GC_TEMP_ROOTS_MAX`
-Value: `15` <br>
-Maximum number of temporary GC root references
-
 ### `WI_CALL_FRAMES_COUNT`
 Value: `16384` <br>
 Maximum number of call frames
@@ -351,6 +350,10 @@ Maximum number of call frames
 ### `WI_STACK_COUNT`
 Value: `65535` <br>
 Maximum number of values on the VM stack
+
+### `WI_C_CALL_STACK_MAX`
+Value: `200` <br>
+Maximum depth of nested `wi_state_call` and of recoveries
 
 ## Types
 
