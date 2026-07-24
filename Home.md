@@ -14,6 +14,7 @@
 * [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
 * [Functions](https://github.com/cyxigo/wi/wiki/Functions)
 * [Objects](https://github.com/cyxigo/wi/wiki/Objects)
+* [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
 * [Require](https://github.com/cyxigo/wi/wiki/Require)
 * [FFI](https://github.com/cyxigo/wi/wiki/FFI)
 
