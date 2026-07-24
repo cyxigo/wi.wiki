@@ -67,4 +67,4 @@ print(select(2, 3, 4, 5)); // 5
 
 Of course, this is all examples, `try` catches **any** runtime error. 
 
-Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
+Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
