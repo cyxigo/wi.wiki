@@ -39,3 +39,5 @@ compile error: file c.wi does not exist
    |         ^^^^^^
    --> a.wi:1:9
 ```
+
+Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
