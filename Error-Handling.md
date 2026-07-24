@@ -41,7 +41,7 @@ var select = function(n, ...args) {
 var result = try(select, 2);
 
 if (!result.ok) {
-    print("oops! this happened:\n" .. result.error);
+    print("oops! this happened:", result.error);
 } else {
     print(result.value);
 }
