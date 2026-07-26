@@ -574,7 +574,7 @@ Parameters:
 Returns: `array` new array containing the items from `start` to `end`
 
 ### `each`
-Call a function for the each item in an array <br>
+Call a function for each item in an array <br>
 Parameters:
 - `array arr`: Array
 - `function fn`: Function called with `(item)` for each item
@@ -657,7 +657,7 @@ Parameters:
 Returns: `bool` whether the key existed and was removed
 
 ### `each`
-Call a function for each key/value pair in a map <br>
+Call a function for each entry in a map <br>
 Parameters:
 - `map m`: Map
 - `function fn`: Function called with `(key, value)` for each entry
