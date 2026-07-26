@@ -63,7 +63,26 @@ print(alice.name); // Alice
 print(bob.name);   // Bob
 ```
 You may notice the `obj_` prefix here. Wi has a convention that every object intended to be used as a template should start with `obj_`, to avoid confusion between the template and its clones. <br>
-And of course, you can do that with methods too:
+
+But writing:
+```js
+var bob = new obj_person;
+bob.name = "Bob";
+```
+Can become very much of a hustle if you got more than one field, that's why Wi supports this useful syntax:
+```js
+var bob = new obj_person {
+    name = "Bob";
+};
+```
+You can even add new fields there:
+```js
+var bob = new obj_person {
+    name = "Bob";
+    job = "unemployed";
+};
+```
+And of course, cloning works with methods too:
 ```js
 var obj_person = object {
     name = "";
@@ -72,12 +91,16 @@ var obj_person = object {
     }; 
 };
 
-var alice = new obj_person;
-alice.name = "Alice";
+var alice = new obj_person {
+    name = "Alice";
+};
+
 alice->greet(); // Hello Alice!
 
-var bob = new obj_person;
-bob.name = "Bob";
+var bob = new obj_person {
+    name = "Bob";
+};
+
 bob->greet(); // Hello Bob!
 ```
 Does that look familiar? Yeah, it's the example from the Wi repository `README.md`!
