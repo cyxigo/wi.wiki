@@ -356,3 +356,22 @@ Parameters:
 - `real x`: Angle, in radians
 
 Returns: `real`
+
+# `utf8`
+
+## Functions
+
+### `len`
+Get the number of the UTF-8 codepoints in a string <br>
+Parameters:
+- `string str`: String
+
+Returns: `real`
+
+### `at`
+Get the UTF-8 codepoint at the given index <br>
+Parameters:
+- `string str`: String
+- `real index`: Codepoint index
+
+Returns: `string` single codepoint
