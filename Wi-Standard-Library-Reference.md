@@ -3,12 +3,12 @@
 Every language has a standard library, Wi has one too. This page is a reference to it. 
 
 [`base` (built-in globals)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#base-built-in-globals) <br>
-[`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#os) <br>
-[`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#math) <br>
-[`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#utf8) <br>
-[`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#string) <br>
-[`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#array) <br>
-[`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#map) <br>
+[`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os) <br>
+[`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) <br>
+[`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#utf8) <br>
+[`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#string) <br>
+[`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#array) <br>
+[`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#map) <br>
 
 # `base` (built-in globals)
 
