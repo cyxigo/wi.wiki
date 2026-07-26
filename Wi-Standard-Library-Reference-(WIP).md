@@ -186,3 +186,173 @@ Parameters:
 - `string name`: Environment variable name
 
 Returns: `string` value, or `null` if not set
+
+# `math`
+
+## Constants
+
+### `E`
+Value: `2.7182818284590452354`
+
+### `PI`
+Value: `3.14159265358979323846`
+
+### `HUGE`
+Value: `inf`
+
+## Functions
+
+### `abs`
+Get the absolute value of a number <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `acos`
+Get the arc cosine of a number, in radians <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `asin`
+Get the arc sine of a number, in radians <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `atan`
+Get the arc tangent of a number, in radians <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `ceil`
+Round a number up to the nearest integer <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `cos`
+Get the cosine of an angle given in radians <br>
+Parameters:
+- `real x`: Angle, in radians
+
+Returns: `real`
+
+### `deg`
+Convert an angle from radians to degrees <br>
+Parameters:
+
+- `real x`: Angle, in radians
+
+Returns: `real` angle, in degrees
+
+### `exp`
+Get `e` raised to the given power <br>
+Parameters:
+- `real x`: Exponent
+
+Returns: `real`
+
+### `floor`
+Round a number down to the nearest integer <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `mod`
+Get the floating-point remainder of `a / b` <br>
+Parameters:
+- `real a`: Dividend
+- `real b`: Divisor
+
+Returns: `real`
+
+### `log`
+Get the logarithm of a value with the given base <br>
+Parameters:
+- `real value`: Value
+- `real base`: Logarithm base
+
+Returns: `real`
+
+### `log10`
+Get the base-10 logarithm of a value <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `ln`
+Get the natural logarithm (base `e`) of a value <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `max`
+Get the largest of the given values <br>
+Parameters:
+- `real ...values`: Values to compare (at least one)
+
+Returns: `real`
+
+### `min`
+Get the smallest of the given values <br>
+Parameters:
+- `real ...values`: Values to compare (at least one)
+
+Returns: `real`
+
+### `pow`
+Raise a number to the given power <br>
+Parameters:
+- `real base`: Base
+- `real exp`: Exponent
+
+Returns: `real`
+
+### `rad`
+Convert an angle from degrees to radians <br>
+Parameters:
+- `real x`: Angle, in degrees
+
+Returns: `real` angle, in radians
+
+### `random`
+Get a pseudo-random real number in the range `[0, 1)` <br>
+Returns: `real`
+
+### `round`
+Round a number to the nearest integer <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `sin`
+Get the sine of an angle given in radians <br>
+Parameters:
+- `real x`: Angle, in radians
+
+Returns: `real`
+
+### `sqrt`
+Get the square root of a number <br>
+Parameters:
+- `real x`: Value
+
+Returns: `real`
+
+### `tan`
+Get the tangent of an angle given in radians <br>
+Parameters:
+- `real x`: Angle, in radians
+
+Returns: `real`
