@@ -6,6 +6,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#os) <br>
 [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#math) <br>
 [`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#utf8) <br>
+[`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#string) <br>
 
 # `base` (built-in globals)
 
@@ -380,3 +381,85 @@ Parameters:
 - `real index`: Codepoint index
 
 Returns: `string` single codepoint
+
+# `string`
+
+## Functions
+
+### `sub`
+Get a substring <br>
+Parameters:
+- `string str`: String
+- `real start`: Start index, inclusive
+- `real end`: End index, exclusive
+
+Returns: `string` substring from `start` to `end`
+
+### `upper`
+Convert a string to uppercase <br>
+Parameters:
+- `string str`: String
+
+Returns: `string`
+
+### `lower`
+Convert a string to lowercase <br>
+Parameters:
+- `string str`: String
+
+Returns: `string`
+
+### `trim`
+Remove leading and trailing whitespace from a string <br>
+Parameters:
+- `string str`: String
+
+Returns: `string`
+
+### `has`
+Check if a string contains a substring <br>
+Parameters:
+- `string str`: String
+- `string target`: Substring to search for
+
+Returns: `bool`
+
+### `starts_with`
+Check if a string starts with a prefix <br>
+Parameters:
+- `string str`: String
+- `string prefix`: Prefix to check for
+
+Returns: `bool`
+
+### `ends_with`
+Check if a string ends with a suffix <br>
+Parameters:
+- `string str`: String
+- `string suffix`: Suffix to check for
+
+Returns: `bool`
+
+### `replace`
+Replace all occurrences of a substring with another string <br>
+Parameters:
+- `string str`: String
+- `string old`: Substring to replace
+- `string new`: Replacement string
+
+Returns: `string`
+
+### `split`
+Split a string by a separator <br>
+Parameters:
+- `string str`: String
+- `string sep`: Separator
+
+Returns: `array` of `string` parts
+
+### `reverse`
+Reverse a string <br>
+Parameters:
+- `string str`: String
+
+Returns: `string`
