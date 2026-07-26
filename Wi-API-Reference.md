@@ -65,7 +65,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `const char* name`: Object name
 
-Returns: Pointer to the created object
+Returns: `wi_object_t*` Pointer to the created object
 
 ### `wi_set_field_real`
 Set a real field on an object <br>
@@ -116,7 +116,7 @@ Create a new Wi state instance <br>
 Parameters:
 - `wi_conf_t conf`: Wi configuration, see `wi_conf.h` for more
 
-Returns: Created Wi state instance
+Returns: `wi_state_t*` Created Wi state instance
 
 ### `wi_delete_state`
 Delete a Wi state instance and free all associated memory <br>
@@ -152,7 +152,7 @@ Parameters:
 - `const char* file_path`: Path to the script, used for error messages
 - `const char* src`: Code string
 
-Returns: Run result
+Returns: `wi_run_result_t` Run result
 
 ## Slot functions
 Used in C functions to get arguments from the Wi caller and to set the return value. Slot `0` is reserved for the return value.
@@ -236,7 +236,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: Real stored in a slot
+Returns: `wi_real_t` Real stored in a slot
 
 ### `wi_slot_get_bool`
 Get a boolean value from a slot <br>
@@ -244,7 +244,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: Boolean stored in a slot
+Returns: `bool` Boolean stored in a slot
 
 ### `wi_slot_get_string`
 Get a string value from a slot <br>
@@ -252,7 +252,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: String stored in a slot
+Returns: `char*` String stored in a slot
 
 ### `wi_slot_get_userdata`
 Get userdata from a slot <br>
@@ -260,7 +260,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: Userdata stored in a slot
+Returns: `void*` Userdata stored in a slot
 
 ### `wi_slot_check_real`
 Get a real value from a slot with type-checking <br>
@@ -268,7 +268,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: Real stored in a slot
+Returns: `wi_real_t` Real stored in a slot
 
 ### `wi_slot_check_bool`
 Get a boolean value from a slot with type-checking <br>
@@ -276,7 +276,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: Boolean stored in a slot
+Returns: `bool` Boolean stored in a slot
 
 ### `wi_slot_check_string`
 Get a string value from a slot with type-checking <br>
@@ -284,7 +284,7 @@ Parameters:
 - `wi_state_t* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
 
-Returns: String stored in a slot
+Returns: `char*` String stored in a slot
 
 ### `wi_slot_check_userdata`
 Get userdata from a slot with type-checking <br>
@@ -293,7 +293,7 @@ Parameters:
 - `int slot`: Slot index (0-[arg_count])
 - `const char* name`: Userdata name, used for type checking
 
-Returns: Userdata stored in a slot
+Returns: `void*` Userdata stored in a slot
 
 # `wi_conf.h`
 
@@ -383,4 +383,4 @@ Parameters:
 - `wi_conf_t* conf`: Configuration bitmask
 - `wi_conf_flag_t flag`: Configuration flag
 
-Returns: `true` if the flag is set, `false` otherwise
+Returns: `bool`
