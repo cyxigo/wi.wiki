@@ -167,3 +167,22 @@ Parameters:
 - `object obj`: Object
 
 Returns: `map` object fields
+
+# `os`
+
+## Functions
+
+### `clock`
+Get the number of CPU seconds elapsed since the program started <br>
+Returns: `real`
+
+### `time`
+Get the current Unix timestamp (seconds since epoch) <br>
+Returns: `real`
+
+### `get_env`
+Get the value of an environment variable <br>
+Parameters:
+- `string name`: Environment variable name
+
+Returns: `string` value, or `null` if not set
