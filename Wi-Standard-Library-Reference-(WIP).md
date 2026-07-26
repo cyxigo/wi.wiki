@@ -8,6 +8,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 [`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#utf8) <br>
 [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#string) <br>
 [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#array) <br>
+[`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#map) <br>
 
 # `base` (built-in globals)
 
@@ -577,3 +578,86 @@ Call a function for the each item in an array <br>
 Parameters:
 - `array arr`: Array
 - `function fn`: Function called with `(item)` for each item
+
+# `map`
+
+## Functions
+
+### `copy`
+Create a shallow copy of a map <br>
+Parameters:
+- `map m`: Map
+
+Returns: `map` copy
+
+### `clear`
+Remove all the entries from a map <br>
+Parameters:
+- `map m`: Map
+
+### `capacity`
+Get the current entry capacity of a map <br>
+Parameters:
+- `map m`: Map
+
+Returns: `real`
+
+### `count`
+Get the number of live entries in a map <br>
+Parameters:
+- `map m`: Map
+
+Returns: `real`
+
+### `equals`
+Check if two maps have the same size and equal entries <br>
+Parameters:
+- `map a`: First map
+- `map b`: Second map
+
+Returns: `bool`
+
+### `keys`
+Get all the keys in a map <br>
+Parameters:
+- `map m`: Map
+
+Returns: `array` of keys
+
+### `values`
+Get all the values in a map <br>
+Parameters:
+- `map m`: Map
+
+Returns: `array` of values
+
+### `has`
+Check if a map has a key <br>
+Parameters:
+- `map m`: Map
+- `any key`: Key to check for
+
+Returns: `bool`
+
+### `get_or_default`
+Get a value from a map, or a default value if the key is not present <br>
+Parameters:
+- `map m`: Map
+- `any key`: Key to look up
+- `any default`: Value to return if the key is not present
+
+Returns: `any`
+
+### `remove`
+Remove a key from a map <br>
+Parameters:
+- `map m`: Map
+- `any key`: Key to remove
+
+Returns: `bool` whether the key existed and was removed
+
+### `each`
+Call a function for each key/value pair in a map <br>
+Parameters:
+- `map m`: Map
+- `function fn`: Function called with `(key, value)` for each entry
