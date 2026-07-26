@@ -7,6 +7,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#math) <br>
 [`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#utf8) <br>
 [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#string) <br>
+[`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#array) <br>
 
 # `base` (built-in globals)
 
@@ -463,3 +464,116 @@ Parameters:
 - `string str`: String
 
 Returns: `string`
+
+# `array`
+
+## Functions
+
+### `copy`
+Create a shallow copy of an array <br>
+Parameters:
+- `array arr`: Array
+
+Returns: `array` copy
+
+### `clear`
+Remove all the items from an array <br>
+Parameters:
+- `array arr`: Array
+
+### `capacity`
+Get the current item capacity of an array <br>
+Parameters:
+- `array arr`: Array
+
+Returns: `real`
+
+### `count`
+Get the number of the items in an array <br>
+Parameters:
+- `array arr`: Array
+
+Returns: `real`
+
+### `equals`
+Check if two arrays have the same length and equal items in the same order <br>
+Parameters:
+- `array a`: First array
+- `array b`: Second array
+
+Returns: `bool`
+
+### `reverse`
+Reverse an array <br>
+Parameters:
+- `array arr`: Array
+
+Returns: `array` the same array, reversed
+
+### `reversed`
+Get a new array with the items in reverse order <br>
+Parameters:
+- `array arr`: Array
+
+Returns: `array` new reversed array
+
+### `add`
+Add a value to the end of an array <br>
+Parameters:
+- `array arr`: Array
+- `any value`: Value to add
+
+Returns: `any` the added value
+
+### `has`
+Check if an array contains a value <br>
+Parameters:
+- `array arr`: Array
+- `any value`: Value to search for
+
+Returns: `bool`
+
+### `remove`
+Remove the first occurrence of a value from an array <br>
+Parameters:
+- `array arr`: Array
+- `any value`: Value to remove
+
+Returns: `bool` whether a value was found and removed
+
+### `remove_at`
+Remove the item at the given index <br>
+Parameters:
+- `array arr`: Array
+- `real index`: Index to remove
+
+Returns: `any` the removed value
+
+### `pop`
+Remove the last item of an array <br>
+Parameters:
+- `array arr`: Array
+
+Returns: `any` the removed value
+
+### `concat`
+Concatenate multiple arrays into a new array <br>
+Parameters:
+- `array ...arrays`: Arrays to concatenate
+
+Returns: `array` new concatenated array
+
+### `slice`
+Get a slice of an array <br>
+Parameters:
+- `array arr`: Array
+- `real start`: Start index, inclusive
+- `real end`: End index, exclusive
+
+Returns: `array` new array containing the items from `start` to `end`
+
+### `each`
+Call a function for the each item in an array <br>
+Parameters:
+- `array arr`: Array
+- `function fn`: Function called with `(item)` for each item
