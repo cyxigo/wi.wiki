@@ -2,7 +2,7 @@
 
 Every language has a standard library, Wi has one too. This page is a reference to it. 
 
-[`base` (built-in globals)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#base-built-in-globals) <br>
+[`base` (built-in globals)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#base-built-in-globals) <br>
 [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os) <br>
 [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) <br>
 [`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#utf8) <br>
@@ -255,7 +255,6 @@ Returns: `real`
 ### `deg`
 Convert an angle from radians to degrees <br>
 Parameters:
-
 - `real x`: Angle, in radians
 
 Returns: `real` angle, in degrees
