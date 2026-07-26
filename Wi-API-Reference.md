@@ -123,6 +123,13 @@ Delete a Wi state instance and free all associated memory <br>
 Parameters:
 - `wi_state_t* state`: Wi state instance
 
+### `wi_state_set_args`
+Set the command line arguments that will be available to Wi scripts via `os.args` <br>
+Parameters:
+- `wi_state_t* state`: Wi state instance
+- `int argc`: Number of arguments
+- `const char** argv`: Array of argument strings
+
 ### `wi_state_print_backtrace`
 Print the current call stack backtrace to `stderr` <br>
 Parameters:
@@ -304,7 +311,7 @@ Expands to: `0` <br>
 Default configuration (all flags disabled)
 
 ### `WI_VERSION_STRING`
-Expands to: `"4.0.3-beta"` <br>
+Expands to: `"4.1.0-beta"` <br>
 Wi version as a string
 
 ## Constants
@@ -313,10 +320,10 @@ Wi version as a string
 Value: `4`
 
 ### `WI_VERSION_MINOR`
-Value: `0`
+Value: `1`
 
 ### `WI_VERSION_PATCH`
-Value: `3`
+Value: `0`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
