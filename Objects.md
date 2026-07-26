@@ -62,7 +62,7 @@ bob.name = "Bob";
 print(alice.name); // Alice
 print(bob.name);   // Bob
 ```
-You may notice the `obj_` prefix here, Wi has a convention that every object name should start with `obj_` to avoid the confusion between originals (templates) and its clones. <br>
+You may notice the `obj_` prefix here. Wi has a convention that every object intended to be used as a template should start with `obj_`, to avoid confusion between the template and its clones. <br>
 And of course, you can do that with methods too:
 ```js
 var obj_person = object {
