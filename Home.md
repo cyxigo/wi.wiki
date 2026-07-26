@@ -19,4 +19,5 @@
 * [FFI](https://github.com/cyxigo/wi/wiki/FFI)
 
 ## Reference
+* [Wi Standard Library Reference (WIP)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP))
 * [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
