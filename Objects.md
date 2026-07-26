@@ -49,33 +49,34 @@ We talked about how Wi relies on **cloning**, and we talked about the `new` oper
 
 Here's an example:
 ```js
-var person = object {
+var obj_person = object {
     name = "";
 };
 
-var alice = new person;
+var alice = new obj_person;
 alice.name = "Alice";
 
-var bob = new person;
+var bob = new obj_person;
 bob.name = "Bob";
 
 print(alice.name); // Alice
 print(bob.name);   // Bob
 ```
+You may notice the `obj_` prefix here, Wi has a convention that every object name should start with `obj_` to avoid the confusion between originals and its clones. <br>
 And of course, you can do that with methods too:
 ```js
-var person = object {
+var obj_person = object {
     name = "";
     greet = function(self) {
         print("Hello " .. self.name .. "!");
     }; 
 };
 
-var alice = new person;
+var alice = new obj_person;
 alice.name = "Alice";
 alice->greet(); // Hello Alice!
 
-var bob = new person;
+var bob = new obj_person;
 bob.name = "Bob";
 bob->greet(); // Hello Bob!
 ```
