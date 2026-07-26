@@ -2,15 +2,17 @@
 
 Every language has a standard library, Wi has one too. This page is a reference to it. 
 
-[`base` (built-in globals)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#base-built-in-globals) <br>
-[`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os) <br>
-[`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) <br>
-[`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#utf8) <br>
-[`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#string) <br>
-[`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#array) <br>
-[`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#map) <br>
+| Library                                                                            | Description                             | Constants         | Functions                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------- | --------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`base`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#base)     | Built-in global functions               |                   | `print`, `input`, `load_foreign`, `is_main`, `exit`, `error`, `assert`, `try`, `type`, `is_real`, `is_null`, `is_bool`, `is_string`, `is_array`, `is_map`, `is_foreign`, `is_function`, `is_object`, `is_userdata`, `is_falsy`, `to_real`, `to_bool`, `to_string`,  `has_field`, `fields` |               
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)         | OS utility functions                    |                   | `clock`, `time`, `get_env`                                                                                                                                                                                                                                                                |
+| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math)     | Math constants and functions            | `E`, `PI`, `HUGE` | `abs`, `acos`, `asin`, `atan`, `ceil`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `random`, `round`, `sin`, `sqrt`, `tan`                                                                                                                     |
+| [`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#utf8)     | UTF-8 aware string functions            |                   | `len`, `at`                                                                                                                                                                                                                                                                               |                                           
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#string) | String manipulation functions           |                   | `sub`, `upper`, `lower`, `trim`, `has`, `starts_with`, `ends_with`, `replace`, `split`, `reverse`                                                                                                                                                                                         |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#array)   | Array manipulation functions            |                   | `copy`, `clear`, `capacity`, `count`, `equals`, `reverse`, `reversed`, `add`, `has`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`                                                                                                                                              |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#map)       | Map manipulation functions              |                   | `copy`, `clear`, `capacity`, `count`, `equals`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`                                                                                                                                                                               |
 
-# `base` (built-in globals)
+# `base`
 
 ## Functions
 
