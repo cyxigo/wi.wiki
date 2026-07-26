@@ -2,10 +2,10 @@
 
 Every language has a standard library, Wi has one too. This page is a reference to it. 
 
-[`base` (built-in globals)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#base-built-in-globals)
-[`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#os)
-[`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#math)
-[`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#utf8)
+[`base` (built-in globals)](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#base-built-in-globals) <br>
+[`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#os) <br>
+[`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#math) <br>
+[`utf8`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference-(WIP)#utf8) <br>
 
 # `base` (built-in globals)
 
