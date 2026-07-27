@@ -5,19 +5,20 @@
 </div>
 
 ## Pages in order
-* [Home](https://github.com/cyxigo/wi/wiki)
-* [Getting Started](https://github.com/cyxigo/wi/wiki/Getting-Started)
-* [Syntax](https://github.com/cyxigo/wi/wiki/Syntax)
-* [Values](https://github.com/cyxigo/wi/wiki/Values)
-* [Variables](https://github.com/cyxigo/wi/wiki/Variables)
-* [Operators](https://github.com/cyxigo/wi/wiki/Operators)
-* [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
-* [Functions](https://github.com/cyxigo/wi/wiki/Functions)
-* [Objects](https://github.com/cyxigo/wi/wiki/Objects)
-* [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
-* [Require](https://github.com/cyxigo/wi/wiki/Require)
-* [FFI](https://github.com/cyxigo/wi/wiki/FFI)
+If you want to learn Wi, follow these pages in order:
+- [Home](https://github.com/cyxigo/wi/wiki)
+- [Getting Started](https://github.com/cyxigo/wi/wiki/Getting-Started)
+- [Syntax](https://github.com/cyxigo/wi/wiki/Syntax)
+- [Values](https://github.com/cyxigo/wi/wiki/Values)
+- [Variables](https://github.com/cyxigo/wi/wiki/Variables)
+- [Operators](https://github.com/cyxigo/wi/wiki/Operators)
+- [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
+- [Functions](https://github.com/cyxigo/wi/wiki/Functions)
+- [Objects](https://github.com/cyxigo/wi/wiki/Objects)
+- [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
+- [Require](https://github.com/cyxigo/wi/wiki/Require)
+- [FFI](https://github.com/cyxigo/wi/wiki/FFI)
 
 ## Reference
-* [Wi Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference)
-* [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
+- [Wi Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference)
+- [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
