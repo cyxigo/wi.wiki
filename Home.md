@@ -22,3 +22,5 @@ If you want to learn Wi, follow these pages in order:
 ## Reference
 - [Wi Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference)
 - [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
+
+Have suggestions? Feel free to [open an issue](https://github.com/cyxigo/wi/issues)!
