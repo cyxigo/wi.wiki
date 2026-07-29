@@ -137,15 +137,17 @@ It also works with value types that have a respective module in the standard lib
 # `new`
 The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
 ```js
-var person = object {
+var obj_person = object {
     name = "";
 };
 
-var alice = new person;
-alice.name = "Alice";
+var alice = new obj_person {
+    name = "Alice";
+};
 
-var bob = new person;
-bob.name = "Bob";
+var bob = new obj_person {
+    name = "Bob";
+};
 
 print(alice.name); // Alice
 print(bob.name);   // Bob
