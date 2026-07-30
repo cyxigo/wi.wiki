@@ -68,8 +68,11 @@ var a = 10;
 var a = 20;
 ```
 ```
-runtime error: variable a is already defined
-   --> file.wi:2 in main function
+compile error: variable a is already defined
+   | 
+ 2 | var a = 20;
+   |     ^
+   --> file.wi:2:5
 ```
 But Wi allows **shadowing** - inner scopes can declare a variable with the same name as one in the outer scope:
 ```js
