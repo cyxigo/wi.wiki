@@ -311,7 +311,7 @@ Expands to: `0` <br>
 Default configuration (all flags disabled)
 
 ### `WI_VERSION_STRING`
-Expands to: `"4.1.0-beta"` <br>
+Expands to: `"4.1.1-beta"` <br>
 Wi version as a string
 
 ## Constants
@@ -323,7 +323,7 @@ Value: `4`
 Value: `1`
 
 ### `WI_VERSION_PATCH`
-Value: `0`
+Value: `1`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
@@ -346,8 +346,8 @@ Value: `255` <br>
 Maximum number of upvalues in a function (closure)
 
 ### `WI_GC_MIN_HEAP`
-Value: `1048576` <br>
-Initial heap size before first collection
+Value: `10485760` <br>
+Initial heap size before first collection (`10MB`)
 
 ### `WI_GC_HEAP_GROW_FACTOR`
 Value: `2` <br>
