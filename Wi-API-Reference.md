@@ -311,7 +311,7 @@ Expands to: `0` <br>
 Default configuration (all flags disabled)
 
 ### `WI_VERSION_STRING`
-Expands to: `"4.1.1-beta"` <br>
+Expands to: `"4.1.2-beta"` <br>
 Wi version as a string
 
 ## Constants
@@ -323,7 +323,7 @@ Value: `4`
 Value: `1`
 
 ### `WI_VERSION_PATCH`
-Value: `1`
+Value: `2`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
