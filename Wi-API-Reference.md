@@ -43,6 +43,10 @@ Foreign (C) function pointer, called from Wi scripts
 ### `wi_userdata_finalizer_fn_t`
 Userdata finalizer - function called when the userdata gets collected by GC
 
+### `wi_load_require_fn_t`
+Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example).
+Must return Wi code
+
 ## Functions
 
 ### `wi_def_std`
@@ -122,6 +126,12 @@ Returns: `wi_state_t*` Created Wi state instance
 Delete a Wi state instance and free all associated memory <br>
 Parameters:
 - `wi_state_t* state`: Wi state instance
+
+### `wi_state_set_require_load_fn`
+Set the `require` load callback <br>
+Parameters:
+- `wi_state_t* state`: Wi state instance
+- `wi_load_require_fn_t fn`: Load callback function
 
 ### `wi_state_set_args`
 Set the command line arguments that will be available to Wi scripts via `os.args` <br>
@@ -261,6 +271,15 @@ Parameters:
 
 Returns: `char*` String stored in a slot
 
+### `wi_slot_get_string_len`
+Get the string length from a string slot. <br>
+This exists because Wi strings support the `\0` escape sequence; `strlen()` will give the wrong length <br>
+Parameters:
+- `wi_state_t* state`: Wi state instance
+- `int slot`: Slot index (0-[arg_count])
+
+Returns: `int` String length
+
 ### `wi_slot_get_userdata`
 Get userdata from a slot <br>
 Parameters:
@@ -293,6 +312,14 @@ Parameters:
 
 Returns: `char*` String stored in a slot
 
+### `wi_slot_check_string_len`
+Get the string length from a slot with type-checking <br>
+Parameters:
+- `wi_state_t* state`: Wi state instance
+- `int slot`: Slot index (0-[arg_count])
+
+Returns: `int` String length
+
 ### `wi_slot_check_userdata`
 Get userdata from a slot with type-checking <br>
 Parameters:
@@ -311,7 +338,7 @@ Expands to: `0` <br>
 Default configuration (all flags disabled)
 
 ### `WI_VERSION_STRING`
-Expands to: `"4.1.2-beta"` <br>
+Expands to: `"4.2.0-beta"` <br>
 Wi version as a string
 
 ## Constants
@@ -320,10 +347,10 @@ Wi version as a string
 Value: `4`
 
 ### `WI_VERSION_MINOR`
-Value: `1`
+Value: `2`
 
 ### `WI_VERSION_PATCH`
-Value: `2`
+Value: `0`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
