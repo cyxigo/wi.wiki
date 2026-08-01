@@ -44,7 +44,7 @@ Foreign (C) function pointer, called from Wi scripts
 Userdata finalizer - function called when the userdata gets collected by GC
 
 ### `wi_load_require_fn_t`
-Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example).
+Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example). <br>
 Must return Wi code
 
 ## Functions
