@@ -41,7 +41,7 @@ Opaque Wi state handle
 Foreign (C) function pointer, called from Wi scripts
 
 ### `wi_userdata_finalizer_fn_t`
-Userdata finalizer - function called when the state is deleted (freed)
+Userdata finalizer - function called when the userdata gets collected by GC.
 
 ## Functions
 
