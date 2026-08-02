@@ -47,6 +47,10 @@ Userdata finalizer - function called when the userdata gets collected by GC
 Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example). <br>
 Must return Wi code
 
+### `wi_require_exists_fn_t`
+Function used to check whether a `require`d file exists, called at compile time. <br>
+Must return whether a file exists
+
 ## Functions
 
 ### `wi_def_std`
@@ -132,6 +136,12 @@ Set the `require` load callback <br>
 Parameters:
 - `wi_state_t* state`: Wi state instance
 - `wi_load_require_fn_t fn`: Load callback function
+
+### `wi_state_set_require_exists_fn`
+Set the `require` existence check callback <br>
+Parameters:
+- `wi_state_t* state`: Wi state instance
+- `wi_require_exists_fn_t fn`: Existence check callback function
 
 ### `wi_state_set_args`
 Set the command line arguments that will be available to Wi scripts via `os.args` <br>
