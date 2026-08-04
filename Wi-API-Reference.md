@@ -196,7 +196,7 @@ printf("%g\n", sum); /* Print it */
 ```
 
 ### `wi_find_function`
-Find a *global* function and push it onto the stack <br>
+Find a **global** function and push it onto the stack <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `const char *name`: Function name
