@@ -186,7 +186,7 @@ Returns: `wi_run_result` Run result
 ## Function calling API
 Example:
 ```c
-wi_find_function(state, "sum"); /*Find the global function "sum" and push it onto the stack */
+wi_find_function(state, "sum"); /* Find the global function "sum" and push it onto the stack */
 
 wi_push_real(state, 10); /* Push argument 1 */ wi_push_real(state, 20); /* Push argument 2 */
 wi_call(state, 2); /* Call function with `2` arguments, is protected */
