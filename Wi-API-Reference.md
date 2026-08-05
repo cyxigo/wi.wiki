@@ -497,13 +497,13 @@ Expands to: `0` <br>
 Default configuration (all flags disabled)
 
 ### `WI_VERSION_STRING`
-Expands to: `"5.0.0-beta"` <br>
+Expands to: `"6.0.0-beta"` <br>
 Wi version as a string
 
 ## Constants
 
 ### `WI_VERSION_MAJOR`
-Value: `5`
+Value: `6`
 
 ### `WI_VERSION_MINOR`
 Value: `0`
@@ -539,17 +539,17 @@ Initial heap size before first collection (`10MB`)
 Value: `2` <br>
 Heap growth factor per garbage collection run
 
-### `WI_CALL_FRAMES_COUNT`
-Value: `16384` <br>
-Maximum number of call frames
-
-### `WI_STACK_COUNT`
-Value: `65535` <br>
-Maximum number of values on the VM stack
-
 ### `WI_C_CALL_STACK_MAX`
 Value: `200` <br>
 Maximum depth of nested `wi_state_call` and of recoveries
+
+### `WI_STACK_MIN`
+Value: `20` <br>
+Minimum number of values on the VM stack
+
+### `WI_STACK_COUNT`
+Value: `1000000` <br>
+Maximum number of values on the VM stack
 
 ## Types
 
