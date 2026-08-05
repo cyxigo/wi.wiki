@@ -17,9 +17,8 @@ var if else null true false while for break continue function return new object 
 ```
 
 # Names
-Names in Wi can include `_`, numbers, and `@`:
+Names in Wi can include `_`, and numbers:
 ```js
-@name
 _name
 abc123
 _1name
