@@ -14,7 +14,7 @@ var x = 10;
 We want that `x` variable to be used from `a.wi`. So, we **require** a `b.wi` file!
 ```js
 // a.wi
-require "b.wi" = b;
+require b = "b.wi";
 print(b.x); // 10
 ```
 So when we write `require "b.wi" = b;`, we tell Wi to:
@@ -29,15 +29,15 @@ It's also worth mentioning that freshly created object `b` is just like any othe
 Wi checks for file existence at compile time:
 ```js
 // a.wi
-require "c.wi" = c;
+require c = "c.wi";
 ```
 This results in a compile error:
 ```
 compile error: file c.wi does not exist
    | 
- 1 | require "c.wi" = c;
-   |         ^^^^^^
-   --> a.wi:1:9
+ 1 | require c = "c.wi";
+   |             ^^^^^^
+   --> a.wi:1:13
 ```
 
 Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
