@@ -17,7 +17,7 @@ We want that `x` variable to be used from `a.wi`. So, we **require** a `b.wi` fi
 require b = "b.wi";
 print(b.x); // 10
 ```
-So when we write `require "b.wi" = b;`, we tell Wi to:
+So when we write `require b = "b.wi";`, we tell Wi to:
 - Load file `b.wi` and execute it.
 - Store its global variables into a new global object named `b`.
 
