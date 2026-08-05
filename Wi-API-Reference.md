@@ -539,7 +539,7 @@ Initial heap size before first collection (`10MB`)
 Value: `2` <br>
 Heap growth factor per garbage collection run
 
-### `WI_C_CALL_STACK_MAX`
+### `WI_CSTACK_MAX`
 Value: `200` <br>
 Maximum depth of nested `wi_state_call` and of recoveries
 
@@ -547,7 +547,7 @@ Maximum depth of nested `wi_state_call` and of recoveries
 Value: `20` <br>
 Minimum number of values on the VM stack
 
-### `WI_STACK_COUNT`
+### `WI_STACK_MAX`
 Value: `1000000` <br>
 Maximum number of values on the VM stack
 
