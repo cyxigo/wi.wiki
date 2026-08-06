@@ -9,7 +9,7 @@ This little guide will help you install Wi and print your very first "Hello, Wor
 ```bash
 wi --version
 ```
-4. If you see `Wi 1.0.0 Copyright (C) 2026 cyxigo`, installation is complete.
+4. If you see `Wi 6.0.0-beta Copyright (C) 2026 cyxigo`, installation is complete.
 
 ## Linux
 1. Download the interpreter from the [latest release](https://github.com/cyxigo/wi/releases/latest)
