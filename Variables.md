@@ -4,6 +4,7 @@ Variables store values. You can create a variable with `var`:
 var my_var = 10;
 ```
 Wi is dynamically typed - no type annotations needed. Just `var`, name, `=`, and value.
+It's important to note that a value is **any expression**. We'll talk about them in the next page, when we talk about operators.
 
 # Declaration and Definition
 Before looking further into scopes, first I want to make some terminology clear: 
