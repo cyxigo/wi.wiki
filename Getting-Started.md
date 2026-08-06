@@ -18,7 +18,7 @@ wi --version
 ```bash
 wi --version
 ```
-4. If you see `Wi 1.0.0 Copyright (C) 2026 cyxigo`, installation is complete.
+4. If you see `Wi 6.0.0-beta Copyright (C) 2026 cyxigo`, installation is complete.
 
 # Hello World
 Create a new file and name it `hello.wi`, then, in file, type simply:
