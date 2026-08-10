@@ -27,3 +27,5 @@ compile error: cannot reassign <const> variable a
    |   ^
    --> file.wi:2:3
 ```
+
+Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
