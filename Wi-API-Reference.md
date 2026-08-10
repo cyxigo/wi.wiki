@@ -155,7 +155,7 @@ Set the command line arguments that will be available to Wi scripts via `os.args
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int argc`: Number of arguments
-- `const char** argv`: Array of argument strings
+- `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behaviour)
 
 ### `wi_state_error`
 Throw a runtime error in the state <br>
@@ -261,7 +261,7 @@ Parameters:
 Push a string value onto the stack <br>
 Parameters:
 - `wi_state* state`: Wi state instance
-- `const char* string`: String
+- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
 
 ### `wi_push_userdata`
 Push userdata onto the stack <br>
@@ -396,6 +396,7 @@ Store a real value in a slot <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
+- `wi_real real`: Real
 
 ### `wi_slot_set_null`
 Store a null value in a slot <br>
@@ -408,12 +409,14 @@ Store a boolean value in a slot <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
+- `bool boolean`: Boolean
 
 ### `wi_slot_set_string`
 Store a string value in a slot <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
+- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
 
 ### `wi_slot_set_userdata`
 Store userdata in a slot <br>
@@ -498,7 +501,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.0.0-beta"` <br>
+Expands to: `"7.1.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -515,7 +518,7 @@ Default configuration (all flags disabled)
 Value: `7`
 
 ### `WI_VERSION_MINOR`
-Value: `0`
+Value: `1`
 
 ### `WI_VERSION_PATCH`
 Value: `0`
