@@ -22,6 +22,9 @@ Parameters:
 
 ### `input`
 Read a line from standard input <br>
+Parameters:
+- `any ...prompt`: A prompt to print before input (up to `1`)
+
 Returns: `string` read line, or `null` on end of input
 
 ### `load_foreign`
