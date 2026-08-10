@@ -40,4 +40,4 @@ compile error: file c.wi does not exist
    --> a.wi:1:13
 ```
 
-Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
+Next: [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
