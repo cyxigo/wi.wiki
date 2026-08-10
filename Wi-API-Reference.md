@@ -190,7 +190,7 @@ wi_find_function(state, "sum"); /* Find the global function "sum" and push it on
 
 wi_push_real(state, 10); /* Push argument 1 */ 
 wi_push_real(state, 20); /* Push argument 2 */
-wi_call(state, 2); /* Call function with `2` arguments, is protected */
+wi_call(state, 2); /* Call function with 2 arguments, is protected */
 
 wi_real sum = wi_check_real(state); /* Get the function result, with type-checking */
 printf("%g\n", sum); /* Print it */
