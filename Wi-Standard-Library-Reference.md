@@ -389,6 +389,7 @@ Parameters:
 Returns: `string` single codepoint
 
 # `string`
+**Known issue**: this part of the library **is not** UTF-8 aware.
 
 ## Functions
 
