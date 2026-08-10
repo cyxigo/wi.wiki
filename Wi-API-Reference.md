@@ -293,7 +293,8 @@ Returns: `bool`
 Pop a string value from the stack <br>
 Parameters:
 - `wi_state* state`: Wi state instance
-- `int* len`: Optional pointer to store the string length, can be `NULL`
+- `int* count`: Optional pointer to store the string byte count, can be `NULL`
+- `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
 Returns: `char*`
 
@@ -322,7 +323,8 @@ Returns: `bool`
 Pop a string value from the stack with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
-- `int* len`: Optional pointer to store the string length, can be `NULL`
+- `int* count`: Optional pointer to store the string byte count, can be `NULL`
+- `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
 Returns: `char*`
 
@@ -442,7 +444,8 @@ Get a string value from a slot <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
-- `int* len`: Optional pointer to store the string length, can be `NULL`
+- `int* count`: Optional pointer to store the string byte count, can be `NULL`
+- `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
 Returns: `char*` String stored in a slot
 
@@ -475,7 +478,8 @@ Get a string value from a slot with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
-- `int* len`: Optional pointer to store the string length, can be `NULL`
+- `int* count`: Optional pointer to store the string byte count, can be `NULL`
+- `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
 Returns: `char*` String stored in a slot
 
@@ -492,18 +496,22 @@ Returns: `void*` Userdata stored in a slot
 
 ## Macros
 
+### `WI_VERSION_STRING`
+Expands to: `"7.0.0-beta"` <br>
+Wi version as a string
+
+### `WI_REAL_FORMAT`
+Expands to: `"%.15g"` <br>
+Format that Wi uses to print any real
+
 ### `WI_DEFAULT_CONF`
 Expands to: `0` <br>
 Default configuration (all flags disabled)
 
-### `WI_VERSION_STRING`
-Expands to: `"6.0.0-beta"` <br>
-Wi version as a string
-
 ## Constants
 
 ### `WI_VERSION_MAJOR`
-Value: `6`
+Value: `7`
 
 ### `WI_VERSION_MINOR`
 Value: `0`
