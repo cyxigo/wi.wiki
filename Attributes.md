@@ -3,10 +3,8 @@ Attributes are **metadata for Wi compiler** - an additional information that can
 ```js
 var name <attr> = value;
 ```
-Also can be used with `require` and with function parameters:
+Also can be used with function parameters:
 ```js
-require name <attr> = "path";
-
 var f = function(x <attr>) {
 };
 ```
