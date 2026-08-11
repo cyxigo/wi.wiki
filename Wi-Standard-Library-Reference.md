@@ -392,7 +392,6 @@ Parameters:
 Returns: `string` single codepoint
 
 # `string`
-**Known issue**: this part of the library **is not** UTF-8 aware.
 
 ## Functions
 
@@ -410,14 +409,16 @@ Convert a string to uppercase <br>
 Parameters:
 - `string str`: String
 
-Returns: `string`
+Returns: `string` <br>
+Note: is **not** UTF-8 aware (will only work on ASCII, everything else - no op)
 
 ### `lower`
 Convert a string to lowercase <br>
 Parameters:
 - `string str`: String
 
-Returns: `string`
+Returns: `string` <br>
+Note: is **not** UTF-8 aware (will only work on ASCII, everything else - no op)
 
 ### `trim`
 Remove leading and trailing whitespace from a string <br>
