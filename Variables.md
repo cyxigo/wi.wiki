@@ -3,7 +3,7 @@ Variables store values. You can create a variable with `var`:
 ```js
 var my_var = 10;
 ```
-Wi is dynamically typed - no type annotations needed. Just `var`, name, `=`, and value.
+Wi is dynamically typed - no type annotations needed. Just `var`, name, `=`, and value. It's also, the **only** way to create a variable in Wi!
 
 It's important to note that a value is **any expression**. We'll talk about them in the next page, when we talk about operators.
 
