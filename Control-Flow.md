@@ -89,7 +89,7 @@ You can use `for` to go through array elements:
 ```js
 var a = [1, 2, 3, 4];
 
-for (var i = 0; i < a->count(); i = i + 1) {
+for (var i = 0; i < #a; i = i + 1) {
     print(a[i]);
 }
 ```
