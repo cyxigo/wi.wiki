@@ -15,6 +15,7 @@ If you want to learn Wi, follow these pages in order:
 - [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
 - [Functions](https://github.com/cyxigo/wi/wiki/Functions)
 - [Objects](https://github.com/cyxigo/wi/wiki/Objects)
+- [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
 - [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
 - [Require](https://github.com/cyxigo/wi/wiki/Require)
 - [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
