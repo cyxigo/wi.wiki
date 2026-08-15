@@ -105,4 +105,4 @@ bob->greet(); // Hello Bob!
 ```
 Does that look familiar? Yeah, it's the example from the Wi repository `README.md`!
 
-Next: [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
+Next: [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
