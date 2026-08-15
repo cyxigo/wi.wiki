@@ -501,7 +501,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.1.0-beta"` <br>
+Expands to: `"7.3.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -518,7 +518,7 @@ Default configuration (all flags disabled)
 Value: `7`
 
 ### `WI_VERSION_MINOR`
-Value: `1`
+Value: `3`
 
 ### `WI_VERSION_PATCH`
 Value: `0`
