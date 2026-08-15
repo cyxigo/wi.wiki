@@ -138,6 +138,13 @@ Parameters:
 
 Returns: `const char*` Error message, `NULL` if none occurred
 
+### `wi_state_was_eof_error`
+Checks if the last compile error occurred at **EOF** <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+
+Returns: `bool`
+
 ### `wi_state_set_require_load_fn`
 Set the `require` load callback <br>
 Parameters:
@@ -501,7 +508,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.3.0-beta"` <br>
+Expands to: `"7.4.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -518,7 +525,7 @@ Default configuration (all flags disabled)
 Value: `7`
 
 ### `WI_VERSION_MINOR`
-Value: `3`
+Value: `4`
 
 ### `WI_VERSION_PATCH`
 Value: `0`
