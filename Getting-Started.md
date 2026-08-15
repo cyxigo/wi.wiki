@@ -9,7 +9,7 @@ This little guide will help you install Wi and print your very first "Hello, Wor
 ```bash
 wi --version
 ```
-4. If you see `Wi 7.3.0-beta Copyright (C) 2026 cyxigo`, installation is complete.
+4. If you see `Wi 7.4.0-beta Copyright (C) 2026 cyxigo`, installation is complete!
 
 ## Linux
 1. Download the interpreter from the [latest release](https://github.com/cyxigo/wi/releases/latest)
@@ -18,7 +18,7 @@ wi --version
 ```bash
 wi --version
 ```
-4. If you see `Wi 7.3.0-beta Copyright (C) 2026 cyxigo`, installation is complete.
+4. If you see `Wi 7.4.0-beta Copyright (C) 2026 cyxigo`, installation is complete!
 
 # Hello World
 Create a new file and name it `hello.wi`, then, in file, type simply:
