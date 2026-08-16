@@ -508,7 +508,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.4.0-beta"` <br>
+Expands to: `"7.4.1-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -528,7 +528,7 @@ Value: `7`
 Value: `4`
 
 ### `WI_VERSION_PATCH`
-Value: `0`
+Value: `1`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
