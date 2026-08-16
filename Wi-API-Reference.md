@@ -1,6 +1,6 @@
 ## Using Wi API to create a library
 
-If you're using Wi API to create a library, your library must have a `wi_foreign_init` function marked as `WI_FOREIGN_INIT` with `1` parameter being `wi_state* state`.
+If you're using Wi API to create a library, your library must have an entry point function `WI_FOREIGN_INIT void wi_foreign_init(wi_state* state)`.
 
 # `wi.h`
 
