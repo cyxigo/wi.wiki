@@ -2,19 +2,10 @@ This little guide will help you install Wi and print your very first "Hello, Wor
 
 # Installation
 
-## Windows
+Windows or Linux, it doesn't matter: steps to install Wi are **identical** on both:
 1. Download the interpreter from the [latest release](https://github.com/cyxigo/wi/releases/latest)
 2. Put it anywhere you want and add it to `PATH`
 3. Open `cmd.exe` (or your favorite terminal) and type:
-```bash
-wi --version
-```
-4. If you see `Wi 7.4.0-beta Copyright (C) 2026 cyxigo`, installation is complete!
-
-## Linux
-1. Download the interpreter from the [latest release](https://github.com/cyxigo/wi/releases/latest)
-2. Put it in `/usr/bin`
-3. Open your favorite terminal and type:
 ```bash
 wi --version
 ```
