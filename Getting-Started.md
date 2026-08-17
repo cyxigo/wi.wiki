@@ -9,7 +9,7 @@ Windows or Linux, it doesn't matter - steps to install Wi are **identical** on b
 ```bash
 wi --version
 ```
-4. If you see `Wi 7.4.2-beta Copyright (C) 2026 cyxigo`, installation is complete!
+4. If you see `Wi 7.4.3-beta Copyright (C) 2026 cyxigo`, installation is complete!
 
 # Hello World
 Create a new file and name it `hello.wi`, then, in file, type simply:
