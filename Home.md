@@ -1,5 +1,5 @@
 <div align="center">
-    <img width="200" alt="wi" src="https://github.com/user-attachments/assets/08b5ac26-ad63-47e9-b654-dcaf081de906" />
+    <img width="200" alt="wi" src="https://github.com/user-attachments/assets/7c25acaf-bb2a-4ae7-ac22-2542f7b64676" />
     <h1> Welcome to the Wi wiki! </h1>
     If you're visiting this page for the first time, maybe go and <a href="https://github.com/cyxigo/wi/wiki/Getting-Started">get started</a>!
 </div>
