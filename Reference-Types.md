@@ -59,6 +59,9 @@ print(map1); // <map 0x5600da265e50>
 print(map2); // <map 0x5600da265e90> <--- Different!
 ```
 
+# Why?
+Because `new` (and `array.copy`/`map.copy`) are what we call **shallow** in programming. They do create new boxes and copy their data, but their data can contain **reference types** too! And that data can contain data too, and that data... and so on! An opposite of that would be **deep copy** - Wi doesn't provide you with that and it's up to you whether you need it or not.
+
 # Equality
 It's very very worth mentioning that when you write:
 ```js
