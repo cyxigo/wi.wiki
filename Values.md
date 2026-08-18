@@ -79,7 +79,7 @@ var m = {};
 print(m["x"]);
 ```
 ```
-runtime error: key error
+runtime error: map has no key x
    --> file.wi:1 in main function
 ```
 
