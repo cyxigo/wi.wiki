@@ -30,7 +30,7 @@ print(o.x); // 1
 A **method** is a function associated with a specific object. To create a method, we simply define a function field:
 ```js
 var o = object {
-    my_method = function(self) {
+    my_method = |self| {
     };
 };
 ```
@@ -86,7 +86,7 @@ And of course, cloning works with methods too:
 ```js
 var obj_person = object {
     name = "";
-    greet = function(self) {
+    greet = |self| => {
         print("Hello " .. self.name .. "!");
     }; 
 };
@@ -104,5 +104,19 @@ var bob = new obj_person {
 bob->greet(); // Hello Bob!
 ```
 Does that look familiar? Yeah, it's the example from the Wi repository `README.md`!
+
+# Standard Method Library (STM)
+You may have noticed that before we called methods on strings, arrays, and maps too! But how? They are not some undercover objects right?! Yeah of course they are not. It's the work of something called **Standard Method Library** or **STM** in Wi. Let's say we had a hypothetical `array` library. Typing something like:
+```js
+var a = [1, 2, 3];
+array.add(a, 4);
+```
+Would be horrible, especially in large programs. So Wi, when you type:
+```js
+a->add(4);
+``` 
+Somewhere, under the hood, maps this call to a method in STM in an internal table `stm_array`! 
+
+But why STM is separated from **STD** (**Standard Library**)? Because they are different things, **STD** is a bunch of libraries and useful **functions**, STM is a bunch of methods for builtin types that you access only via `->` on builtin types.
 
 Next: [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
