@@ -28,11 +28,6 @@ Parameters:
 
 Returns: `string` read line, or `null` on end of input
 
-### `load_foreign`
-Load foreign library <br>
-Parameters:
-- `string path`: Foreign library path (relative to `foreign` folder)
-
 ### `is_main`
 Check if current script is the main one, i.e. the script used to start program execution <br>
 Returns: `bool`
