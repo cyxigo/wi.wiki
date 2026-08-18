@@ -30,7 +30,7 @@ print(o.x); // 1
 A **method** is a function associated with a specific object. To create a method, we simply define a function field:
 ```js
 var o = object {
-    my_method = |self| {
+    my_method = |self| => {
     };
 };
 ```
