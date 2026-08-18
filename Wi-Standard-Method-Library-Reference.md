@@ -2,11 +2,11 @@
 
 This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference), but for **Standard Method Library**.
 
-| Type                                                                                      | Methods                                                                                                                            |
-| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `starts_with`, `ends_with`, `replace`, `split`, `reverse`                                  |
-| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each` |
-| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`                                  |
+| Type                                                                                      | Methods                                                                                                                                                           |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `starts_with`, `ends_with`, `replace`, `split`, `reverse`                                                                 |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `index_of`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`, `select`, `where` |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`, `select`, `where`                                              |
 
 # `string`
 
@@ -152,6 +152,14 @@ Parameters:
 
 Returns: `bool`
 
+### `index_of`
+Get the index of the first occurrence of a value in an array <br>
+Parameters:
+- `array arr`: Array
+- `any value`: Value to search for
+
+Returns: `real` index of the value, or `-1` if not found
+
 ### `remove`
 Remove the first occurrence of a value from an array <br>
 Parameters:
@@ -196,6 +204,22 @@ Call a function for each item in an array <br>
 Parameters:
 - `array arr`: Array
 - `function fn`: Function called with `(item)` for each item
+- 
+### `select`
+Create a new array by transforming each item with a function <br>
+Parameters:
+- `array arr`: Array
+- `function fn`: Function called with `(item)` for each item, its return value is added to the result array
+
+Returns: `array` new array of transformed items
+
+### `where`
+Create a new array containing only the items for which a function returns a truthy value <br>
+Parameters:
+- `array arr`: Array
+- `function fn`: Function called with `(item)` for each item
+
+Returns: `array` new array of items for which `fn` returned truthy
 
 # `map`
 
@@ -271,3 +295,20 @@ Call a function for each entry in a map <br>
 Parameters:
 - `map m`: Map
 - `function fn`: Function called with `(key, value)` for each entry
+
+### `select`
+Create a new map by transforming each key and value with functions <br>
+Parameters:
+- `map m`: Map
+- `function key_fn`: Function called with `(key)` for each entry, its return value becomes the new key
+- `function value_fn`: Function called with `(value)` for each entry, its return value becomes the new value
+
+Returns: `map` new map of transformed entries
+
+### `where`
+Create a new map containing only the entries for which a function returns a truthy value <br>
+Parameters:
+- `map m`: Map
+- `function fn`: Function called with `(key, value)` for each entry
+
+Returns: `map` new map of entries for which `fn` returned truthy
