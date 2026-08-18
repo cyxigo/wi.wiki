@@ -49,7 +49,7 @@ Arrays **can** be mutated:
 var a = [1, 2, 3];
 a[0] = 10; // [10, 2, 3]
 ```
-Or using built-in functions:
+Or using built-in methods:
 ```js
 var a = [1, 2, 3];
 a->add(10); // [1, 2, 3, 10]
