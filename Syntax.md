@@ -11,7 +11,7 @@ And block comments start with `/*` and end with `*/`:
 ```
 
 # Keywords (Reserved words)
-Wi has only **15* keywords:
+Wi has only **15** keywords:
 ```js
 var if else null true false while for break continue return new object require load
 ```
