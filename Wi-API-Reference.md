@@ -54,7 +54,13 @@ Must return whether a file exists
 ## Functions
 
 ### `wi_def_std`
-Define the standard library in a state <br>
+Define the standard library (**STD**) in a state <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+
+### `wi_def_stm`
+Define the standard method library (**STM**) in a state - methods for builtin types: <br>
+`string`, `array`, `map`. Only reachable via the `->` method-call operator <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 
@@ -508,7 +514,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.4.3-beta"` <br>
+Expands to: `"7.5.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -525,10 +531,10 @@ Default configuration (all flags disabled)
 Value: `7`
 
 ### `WI_VERSION_MINOR`
-Value: `4`
+Value: `5`
 
 ### `WI_VERSION_PATCH`
-Value: `3`
+Value: `0`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
