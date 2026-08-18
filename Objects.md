@@ -117,6 +117,6 @@ a->add(4);
 ``` 
 Somewhere, under the hood, Wi redirects this call to a method in STM! 
 
-But why STM is separated from **STD** (**Standard Library**)? Because they are different things, **STD** is a bunch of libraries and useful **functions**, STM is a bunch of **methods for builtin types** that you access only via `->` on builtin types.
+But why STM is separated from **STD** (**Standard Library**)? Because they are different things, **STD** is a bunch of libraries and useful **functions**, STM is a bunch of **methods for builtin types** that you access only via `->` on builtin types. If you want to read all about them check out [Wi Standard Method Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference)!
 
 Next: [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
