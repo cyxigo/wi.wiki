@@ -6,7 +6,7 @@ While you were reading, my dear friend, you may have noticed `compile` and `runt
 
 What if you know some code **can** cause a runtime error? For example:
 ```js
-var select = function(n, ...args) {
+var select = |n, ...args| => {
     return args[n];
 };
 
@@ -20,7 +20,7 @@ runtime error: array index out of range: 2
 ```
 But we can use a handy built-in function called `try` - it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
 ```js
-var select = function(n, ...args) {
+var select = |n, ...args| => {
     return args[n];
 };
 
@@ -34,7 +34,7 @@ if (!result.ok) {
 ```
 `try` returns an object with fields `ok`, `value`, and `error` - pretty obvious what they do except `error` may be confusing, it's just an error message, what **actually** happened, if we were to print it:
 ```js
-var select = function(n, ...args) {
+var select = |n, ...args| => {
     return args[n];
 };
 
@@ -53,9 +53,9 @@ array index out of range: 2
 ```
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
 ```js
-var select = function(n, ...args) {
+var select = |n, ...args| => {
     var result = null;
-    try(function() {
+    try(|| => {
         result = args[n];
     });
     return result;
