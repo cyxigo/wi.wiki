@@ -11,6 +11,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 | [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#array)   | Array manipulation functions  |                   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`                                                                                                                                                  |
 | [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#map)       | Map manipulation functions    |                   | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`                                                                                                                                                                                   |
 
+
 # `base`
 
 ## Functions
@@ -26,6 +27,11 @@ Parameters:
 - `any ...prompt`: A prompt to print before input (up to `1`)
 
 Returns: `string` read line, or `null` on end of input
+
+### `load_foreign`
+Load foreign library <br>
+Parameters:
+- `string path`: Foreign library path (relative to `foreign` folder)
 
 ### `is_main`
 Check if current script is the main one, i.e. the script used to start program execution <br>
@@ -374,25 +380,6 @@ Parameters:
 - `real x`: Angle, in radians
 
 Returns: `real`
-
-# `utf8`
-
-## Functions
-
-### `len`
-Get the number of the UTF-8 codepoints in a string <br>
-Parameters:
-- `string str`: String
-
-Returns: `real`
-
-### `at`
-Get the UTF-8 codepoint at the given index <br>
-Parameters:
-- `string str`: String
-- `real index`: Codepoint index
-
-Returns: `string` single codepoint
 
 # `string`
 
