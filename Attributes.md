@@ -5,7 +5,7 @@ var name <attr> = value;
 ```
 Also can be used with function parameters:
 ```js
-var f = function(x <attr>) {
+var f = |x <attr>| => {
 };
 ```
 
