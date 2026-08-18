@@ -117,15 +117,15 @@ my_object.x; // 10
 ```
 
 # Invoke
-The invocation operator `->` is used to call a function on an object and pass object as the first argument. So instead of:
+The invocation operator `->` is used to call a method on an object and pass object as the first argument. So instead of:
 ```js
-object.function(object, argument);
+object.method(object, argument);
 ```
 You write:
 ```js
-object->function(argument);
+object->method(argument);
 ```
-Everything about objects and functions will make more sense later after you read about them.
+Everything about objects and methods will make more sense later after you read about them.
 
 It also works with value types that have a respective module in the standard library, such as arrays, maps, or strings:
 ```js
