@@ -36,6 +36,7 @@ if (!result.ok) {
 - `ok`: a boolean value, `true` if no errors or `false` otherwise
 - `value`: function's returned value or `null` if any error occurred
 - `error`: error message, what **actually** has happened
+
 Another example:
 ```js
 var select = |n, ...args| => {
