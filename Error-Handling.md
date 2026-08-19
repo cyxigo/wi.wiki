@@ -32,7 +32,11 @@ if (!result.ok) {
     print(result.value);
 }
 ```
-`try` returns an object with fields `ok`, `value`, and `error` - pretty obvious what they do except `error` may be confusing, it's just an error message, what **actually** happened, if we were to print it:
+`try` returns an object with fields `ok`, `value`, and `error`:
+- `ok`: a boolean value, `true` if no errors or `false` otherwise
+- `value`: function's returned value or `null` if any error occurred
+- `error`: error message, what **actually** has happened
+Another example:
 ```js
 var select = |n, ...args| => {
     return args[n];
@@ -54,14 +58,10 @@ array index out of range: 2
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
 ```js
 var select = |n, ...args| => {
-    var result = null;
-    try(|| => {
-        result = args[n];
-    });
-    return result;
+    return try(|x| => args[x], n).value || -1;
 };
 
-print(select(2)); // null
+print(select(2)); // -1
 print(select(2, 3, 4, 5)); // 5
 ```
 
