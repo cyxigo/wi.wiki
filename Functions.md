@@ -92,7 +92,12 @@ You can also make one-line functions that implicitly return a value! Let's say w
 var add = |a, b| => a + b;
 print(add(2, 2)); // 4
 ```
-As I said earlier function's body is optional exactly because of this, pretty useful when you know function can be boiled down to exactly one simple expression.
+Or another example:
+```js
+var say_hi = |name| => print("Hi " .. name .. "!");
+say_hi("Bob"); // Hi Bob!
+```
+As I said earlier function's body is optional exactly because of this, pretty useful when you know function can be boiled down to exactly one simple line.
 
 # Recursion
 A function can call itself. This is called **recursion**. 
