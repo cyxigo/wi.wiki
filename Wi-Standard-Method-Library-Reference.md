@@ -204,7 +204,7 @@ Call a function for each item in an array <br>
 Parameters:
 - `array arr`: Array
 - `function fn`: Function called with `(item)` for each item
-- 
+
 ### `select`
 Create a new array by transforming each item with a function <br>
 Parameters:
