@@ -1,6 +1,6 @@
 # Introduction
 
-Keeping all the code in one file is not a good idea. Programming projects tend to be organized into multiple files. Wi has that ability too - using the `require` expression.
+Keeping all the code in one file is not a good idea. Programming projects tend to be organized into multiple files. Wi has that ability too – using the `require` expression.
 
 # Usage
 Let's imagine there are **2** files: `a.wi` and `b.wi`.
