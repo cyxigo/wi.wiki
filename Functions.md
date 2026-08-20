@@ -87,7 +87,7 @@ In this example, if the passed argument is 4, we won't print it. This program wi
 ```
 `return` without an expression will return `null`.
 
-You can also make one-line functions that implicitly return a value! Let's say we have a function called `add` and we want it to do exactly what it should do - add two numbers:
+You can also make one-line functions that implicitly return a value! Let's say we have a function called `add` and we want it to do exactly what it should do – add two numbers:
 ```js
 var add = |a, b| => a + b;
 print(add(2, 2)); // 4
@@ -116,7 +116,7 @@ print(factorial(5)); // 120
 ```
 Let's analyze what's happening here.
 
-When we call `factorial(5)`, it checks if `n` is less than or equal to `1`. This is a **safeguard** here to prevent **infinite recursion** - if we didn't have it, the function would call itself forever, eventually causing a stack overflow error. Since `5` is not `<= 1`, it returns `5 * factorial(4)`.
+When we call `factorial(5)`, it checks if `n` is less than or equal to `1`. This is a **safeguard** here to prevent **infinite recursion** – if we didn't have it, the function would call itself forever, eventually causing a stack overflow error. Since `5` is not `<= 1`, it returns `5 * factorial(4)`.
 - `factorial(4)` returns `4 * factorial(3)`.
 - `factorial(3)` returns `3 * factorial(2)`.
 - `factorial(2)` returns `2 * factorial(1)`.
