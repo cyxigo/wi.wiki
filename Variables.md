@@ -3,7 +3,7 @@ Variables store values. You can create a variable with `var`:
 ```js
 var my_var = 10;
 ```
-Wi is dynamically typed - no type annotations needed. Just `var`, name, `=`, and value. It's also, the **only** way to create a variable in Wi!
+Wi is dynamically typed – no type annotations needed. Just `var`, name, `=`, and value. It's also, the **only** way to create a variable in Wi!
 
 It's important to note that a value is **any expression**. We'll talk about them in the next page, when we talk about operators.
 
@@ -25,7 +25,7 @@ my_var = 20;
 ```
 
 # Scopes
-A scope is a region of code where a variable is visible and can be accessed. Wi has **block scope** - variables only exist inside the block `{}` where they were created. 
+A scope is a region of code where a variable is visible and can be accessed. Wi has **block scope** – variables only exist inside the block `{}` where they were created. 
 
 For example:
 ```js
@@ -35,7 +35,7 @@ For example:
 
 print(a);
 ```
-`a` is called a **local variable**. This will cause a runtime error because `print(a)` is not in the same scope as `a` itself - it simply does not exist there.
+`a` is called a **local variable**. This will cause a runtime error because `print(a)` is not in the same scope as `a` itself – it simply does not exist there.
 
 # Global scope
 Any variable defined at the **top-level code** (outside any block) is a **global variable** and can be accessed by any scope:
@@ -59,7 +59,7 @@ var x = 10;
 ```
 Here, for scope where `b` lives ("b" scope), outer scope is where `a` lives ("a" scope). 
 
-**"b" scope can access** all variables defined in "a" scope, because "a" is its **outer scope**. This is the same reason all scopes can access globals - globals are always an outer scope.
+**"b" scope can access** all variables defined in "a" scope, because "a" is its **outer scope**. This is the same reason all scopes can access globals – globals are always an outer scope.
 
 **"a" scope cannot access** "b" scope variables. They do not exist for "a" scope. For "a" scope, "b" scope is the **inner scope**. 
 
@@ -76,7 +76,7 @@ compile error: variable a is already defined
    |     ^
    --> file.wi:2:5
 ```
-But Wi allows **shadowing** - inner scopes can declare a variable with the same name as one in the outer scope:
+But Wi allows **shadowing** – inner scopes can declare a variable with the same name as one in the outer scope:
 ```js
 var a = 10;
 
