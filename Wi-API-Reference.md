@@ -37,17 +37,21 @@ The result of running Wi code
 ### `wi_state`
 Opaque Wi state handle
 
-### `wi_foreign_fn`
+### `wi_foreign_fn(wi_state* state, int arg_count)`
 Foreign (C) function pointer, called from Wi scripts
 
-### `wi_userdata_finalizer_fn`
+### `wi_userdata_finalizer_fn(void* data)`
 Userdata finalizer - function called when the userdata gets collected by GC
 
-### `wi_load_require_fn`
+### `wi_on_compile_fn(wi_state* state)`
+Function called right after a successful compilation of a script. <br>
+Use example: print all warnings
+
+### `wi_load_require_fn(wi_state* state, const char* path)`
 Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example). <br>
 Must return Wi code
 
-### `wi_require_exists_fn`
+### `wi_require_exists_fn(wi_state* state, const char* path)`
 Function used to check whether a `require`d file exists, called at compile time. <br>
 Must return whether a file exists
 
@@ -144,12 +148,27 @@ Parameters:
 
 Returns: `const char*` Error message, `NULL` if none occurred
 
+### `wi_state_get_warnings`
+Get compiler warnings collected during the last `wi_state_run` call. <br>
+Warnings from every function and every `require`d script compiled during that call are concatenated into one string <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+
+Returns: `const char*` Warning messages, `NULL` if none occurred
+
 ### `wi_state_was_eof_error`
 Checks if the last compile error occurred at **EOF** <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
+
+### `wi_state_set_on_compile_fn`
+Set the callback invoked right after a successful compilation of a script (main script or a `require`d one). <br>
+Useful for e.g. printing warnings via `wi_state_get_warnings` <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+- `wi_on_compile_fn fn`: Callback function
 
 ### `wi_state_set_require_load_fn`
 Set the `require` load callback <br>
@@ -514,7 +533,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.5.1-beta"` <br>
+Expands to: `"7.6.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -531,10 +550,10 @@ Default configuration (all flags disabled)
 Value: `7`
 
 ### `WI_VERSION_MINOR`
-Value: `5`
+Value: `6`
 
 ### `WI_VERSION_PATCH`
-Value: `1`
+Value: `0`
 
 ### `WI_CONSTANT_MAX`
 Value: `65535` <br>
