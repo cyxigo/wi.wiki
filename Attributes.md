@@ -1,5 +1,5 @@
 # Introduction
-Attributes are **metadata for Wi compiler** - an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
+Attributes are **metadata for Wi compiler** – an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
 ```js
 var name <attr> = value;
 ```
@@ -9,10 +9,10 @@ var f = |x <attr>| => {
 };
 ```
 
-Now let's go over each one (there's only one, for now, welp...)
+Now let's go over each one!
 
 # `<const>`
-Marks variable as **read-only** - any attempt to reassign it will cause a compile error, e.g.:
+Marks variable as **read-only** – any attempt to reassign it will cause a compile error
 ```js
 var a <const> = 10;
 a = 20;
@@ -24,6 +24,41 @@ compile error: cannot reassign <const> variable a
  2 | a = 20;
    |   ^
    --> file.wi:2:3
+```
+
+# `<unused>`
+Suppress unused **local** (or a function parameter) warning
+```js
+var f = |x| => {
+};
+```
+```
+compile warning: local variable x was defined but not used
+   | 
+ 1 | var f = |x| => {
+   |          ^
+   --> file.wi:1:10
+```
+With `<unused>`:
+```js
+var f = |x <unused>| => {
+};
+```
+(No warnings)
+
+# `<deprecated>`
+Mark variable as deprecated and warn on every use
+```js
+var x <deprecated> = "hi";
+print(x);
+```
+```
+compile warning: use of deprecated variable x
+   | 
+ 2 | print(x);
+   |       ^
+   --> file.wi:2:7
+hi
 ```
 
 Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
