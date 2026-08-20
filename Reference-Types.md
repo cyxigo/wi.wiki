@@ -1,5 +1,5 @@
 # Introduction
-By now we know every single value type Wi has to offer, but they are represented differently in the Wi's interpreter! I won't go much into detail how Wi represents values, but one thing you need to know - some of them are represented as "boxes": values that need to be allocated and managed by Wi's garbage collector, and these values are passed by **reference in memory**: strings, arrays, maps, foreigns, functions, objects, and userdata. That means when you write:
+By now we know every single value type Wi has to offer, but they are represented differently in the Wi's interpreter! I won't go much into detail how Wi represents values, but one thing you need to know – some of them are represented as "boxes": values that need to be allocated and managed by Wi's garbage collector, and these values are passed by **reference in memory**: strings, arrays, maps, foreigns, functions, objects, and userdata. That means when you write:
 ```js
 var a = [];
 var b = a;
@@ -60,14 +60,14 @@ print(map2); // <map 0x5600da265e90> <--- Different!
 ```
 
 # Why?
-Because `new` (and `array.copy`/`map.copy`) are what we call **shallow** in programming. They do create new boxes and copy their data, but their data can contain **reference types** too! And that data can contain data too, and that data... and so on! An opposite of that would be **deep copy** - Wi doesn't provide you with that and it's up to you whether you need it or not.
+Because `new` (and `array.copy`/`map.copy`) are what we call **shallow** in programming. They do create new boxes and copy their data, but their data can contain **reference types** too! And that data can contain data too, and that data... and so on! An opposite of that would be **deep copy** – Wi doesn't provide you with that and it's up to you whether you need it or not.
 
 # Equality
 It's very very worth mentioning that when you write:
 ```js
 a == b;
 ```
-And both of them are **reference types** - Wi compares them by reference, not by what they actually are. Lucky for us, Wi's standard library comes to rescue again with the `equals` function!
+And both of them are **reference types** – Wi compares them by reference, not by what they actually are. Lucky for us, Wi's standard library comes to rescue again with the `equals` function!
 ```js
 var a = [1, 2, 3];
 var b = [1, 2, 3];
@@ -75,6 +75,6 @@ var b = [1, 2, 3];
 print(a == b); // false
 print(equals(a, b)); // true
 ```
-You may notice though that strings are an exception. That's because Wi does something called **string interning** - strings with the same contents are also the same boxes in memory.
+You may notice though that strings are an exception. That's because Wi does something called **string interning** – strings with the same contents are also the same boxes in memory.
 
 Next: [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
