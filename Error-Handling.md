@@ -18,7 +18,7 @@ runtime error: array index out of range: 2
    --> file.wi:2 in select()
    --> file.wi:5 in main function
 ```
-But we can use a handy built-in function called `try` - it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
+But we can use a handy built-in function called `try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
 ```js
 var select = |n, ...args| => {
     return args[n];
