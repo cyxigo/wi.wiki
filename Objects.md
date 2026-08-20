@@ -34,7 +34,7 @@ var o = object {
     };
 };
 ```
-You may notice the parameter `self` - this is the object reference parameter. It's here so we can actually access the object's fields within its method.
+You may notice the parameter `self` – this is the object reference parameter. It's here so we can actually access the object's fields within its method.
 
 Now, remember the invocation operator `->` we talked about earlier? That's why it exists. If you access a method via the field operator `.` you need to pass `self` explicitly, but `->` passes self implicitly!
 ```js
