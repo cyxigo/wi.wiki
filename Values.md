@@ -18,7 +18,7 @@ A real number is any number. In Wi's implementation, it uses double-precision fl
 0b01010101
 ```
 # Null
-`null` represents nothing - an absence of a value.
+`null` represents nothing – an absence of a value.
 ```js
 null
 ```
@@ -40,7 +40,7 @@ Accessing characters:
 "Hello"[0]; // H
 "Hello"[4]; // o
 ```
-All string functions in Wi's standard library return **a new string** - they never modify the original.
+All string functions in Wi's standard library return **a new string** – they never modify the original.
 # Array
 An array is a linear collection of data. Items are accessed via `[i]`, where `i` is the index (0-based). 
 
