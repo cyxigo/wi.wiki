@@ -6,7 +6,7 @@ To load a library you use the `load` statement:
 ```js
 load "mylib";
 ```
-You don't need to write an extension, `.dll` or `.so` - Wi handles these extensions internally depending on the platform you're running it on.
+You don't need to write an extension, `.dll` or `.so` – Wi handles these extensions internally depending on the platform you're running it on.
 
 It will search in the `foreign` folder right next to the Wi executable.
 
