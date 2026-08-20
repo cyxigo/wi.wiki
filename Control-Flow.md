@@ -5,7 +5,7 @@ Control flow is used to decide what blocks of code will execute and how many tim
 **Statement** is a piece of code that does not produce any side expressions or values. All control flow constructs are statements. Also **blocks** and **variable declarations via `var`** (which we talked about in the very beginning) are statements themselves.
 
 # If
-The simplest statement: if condition is truthy - execute a statement; if not - don't.
+The simplest statement: if condition is truthy – execute a statement; if not – don't.
 ```js
 if (1 < 0) {
     print("Won't execute");
