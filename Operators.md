@@ -4,10 +4,10 @@ Operators let you do specific operations on a pair of values (or a single value)
 
 # Expressions
 Before we start, we need to talk about something called **expressions**. Every value itself and the results of operators are expressions, so:
-- `[1, 2, 3]` - this is **array literal expression**.
-- `1.0` - this is **real literal expression**.
-- `2 + 2` - this is **binary term expression**.
-- `f()` - this is **call expression**.
+- `[1, 2, 3]` – this is **array literal expression**.
+- `1.0` – this is **real literal expression**.
+- `2 + 2` – this is **binary term expression**.
+- `f()` – this is **call expression**.
 
 This works with any value type, including functions and objects (we haven't talked about them yet but remember this part) too.
 
@@ -32,7 +32,7 @@ true .. null; // truenull
 10 - 5; // 5 (subtraction)
 10 * 5; // 50 (multiplication)
 10 / 5; // 2 (division)
-10 % 3; // 1 (modulo - calculates the remainder of the division)
+10 % 3; // 1 (modulo – calculates the remainder of the division)
 2 ** 3; // 8 (power)
 
 // Comparison
@@ -45,21 +45,21 @@ true .. null; // truenull
 ```
 
 # Logical
-`&&` means logical AND - the result is truthy **if and only if** both operands are truthy.
+`&&` means logical AND – the result is truthy **if and only if** both operands are truthy.
 ```js
 true && false; // false
 true && true; // true
 false && true; // false
 false && false; // false
 ```
-`||` means logical OR - the result is truthy **if and only if** at least one of operands is truthy.
+`||` means logical OR – the result is truthy **if and only if** at least one of operands is truthy.
 ```js
 true || false; // true
 true || true; // true
 false || true; // true
 false || false; // false
 ```
-`!` means logical NOT - the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
+`!` means logical NOT – the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
 ```js
 !true; // false
 !false; // true
@@ -73,11 +73,11 @@ These operators work on comparison expressions because comparison results in a b
 (1 > 2) && (2 >= 2); // false
 (1 < 2) || (2 <= 2); // true
 ```
-It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` is falsy - everything else is truthy.
+It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` is falsy – everything else is truthy.
 
 # Bitwise
 Bitwise operators work on the **binary representation** of numbers. They operate on the individual bits (0s and 1s).
-I won't talk much about binary math here because you should know or should learn about it yourself - it isn't **that** important to Wi programming.
+I won't talk much about binary math here because you should know or should learn about it yourself – it isn't **that** important to Wi programming.
 ```js
 5 | 3; // 7 (bitwise OR)
 5 ^ 3; // 6 (bitwise XOR)
@@ -102,7 +102,7 @@ my_function(arg1, arg2);
 ```
 
 # Subscript
-Subscript operator `[]` is used to access elements of collections - strings, arrays and maps.
+Subscript operator `[]` is used to access elements of collections – strings, arrays and maps.
 ```js
 [1, 2, 3][0]; // 1
 "Hello"[0]; // H
@@ -125,14 +125,13 @@ You write:
 ```js
 object->method(argument);
 ```
-Everything about objects and methods will make more sense later after you read about them.
-
-It also works with value types that have a respective module in the standard library, such as arrays, maps, or strings:
+It also works with built-in types:
 ```js
 "string"->sub(1, 4); // tri
 [10]->count(); // 1
 { "a": 1, "b": 2 }->keys(); // ["a", "b"]
 ```
+Everything about objects and methods will make more sense later after you read about them.
 
 # `new`
 The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
