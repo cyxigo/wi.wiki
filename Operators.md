@@ -13,21 +13,21 @@ This works with any value type, including functions and objects (we haven't talk
 
 # Assignment
 As you've read in [Variables](https://github.com/cyxigo/wi/wiki/Variables), this operator modifies the variable.
-```js
+```scala
 var a = 10;
 a = 20; // a is now 20
 ```
 
 # Concatenation
 Concatenation means combining separate pieces of text into one. In Wi, concatenation supports all value types.
-```js
+```scala
 var a = 10;
 "a" .. "b" .. a .. true .. null; // ab10truenull
 true .. null; // truenull
 ```
 
 # Arithmetic 
-```js
+```scala
 10 + 5; // 15 (addition)
 10 - 5; // 5 (subtraction)
 10 * 5; // 50 (multiplication)
@@ -46,28 +46,28 @@ true .. null; // truenull
 
 # Logical
 `&&` means logical AND – the result is truthy **if and only if** both operands are truthy.
-```js
+```scala
 true && false; // false
 true && true; // true
 false && true; // false
 false && false; // false
 ```
 `||` means logical OR – the result is truthy **if and only if** at least one of operands is truthy.
-```js
+```scala
 true || false; // true
 true || true; // true
 false || true; // true
 false || false; // false
 ```
 `!` means logical NOT – the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
-```js
+```scala
 !true; // false
 !false; // true
 !0; // true
 !1; // false
 ```
 These operators work on comparison expressions because comparison results in a boolean value:
-```js
+```scala
 !(10 == 10); // false
 !(10 != 10); // true
 (1 > 2) && (2 >= 2); // false
@@ -78,7 +78,7 @@ It is worth mentioning that in Wi you can check falsiness of **every** value typ
 # Bitwise
 Bitwise operators work on the **binary representation** of numbers. They operate on the individual bits (0s and 1s).
 I won't talk much about binary math here because you should know or should learn about it yourself – it isn't **that** important to Wi programming.
-```js
+```scala
 5 | 3; // 7 (bitwise OR)
 5 ^ 3; // 6 (bitwise XOR)
 5 & 3; // 1 (bitwise AND)
@@ -89,7 +89,7 @@ I won't talk much about binary math here because you should know or should learn
 
 # Length
 Length operator `#` is used to get the length of an indexable value (strings, arrays, and maps):
-```js
+```scala
 print(#[1, 2, 3]); // 3
 print(#"string"); // 6
 print(#{ "x": 10, "y": 20 }); // 2
@@ -97,13 +97,13 @@ print(#{ "x": 10, "y": 20 }); // 2
 
 # Call
 Call operator `()` is used to call functions. We'll talk about them soon. It accepts arguments separated by `,`:
-```js
+```scala
 my_function(arg1, arg2);
 ```
 
 # Subscript
 Subscript operator `[]` is used to access elements of collections – strings, arrays and maps.
-```js
+```scala
 [1, 2, 3][0]; // 1
 "Hello"[0]; // H
 { "x": 10 }["x"]; // 10
@@ -111,22 +111,22 @@ Subscript operator `[]` is used to access elements of collections – strings, a
 
 # Field
 The field operator `.` is used to access fields of an object.
-```js
-my_object.x = 10;
-my_object.x; // 10
+```scala
+obj.x = 10;
+obj.x; // 10
 ```
 
 # Invoke
 The invocation operator `->` is used to call a method on an object and pass object as the first argument. So instead of:
-```js
-object.method(object, argument);
+```scala
+obj.method(obj, argument);
 ```
 You write:
-```js
-object->method(argument);
+```scala
+obj->method(argument);
 ```
 It also works with built-in types:
-```js
+```scala
 "string"->sub(1, 4); // tri
 [10]->count(); // 1
 { "a": 1, "b": 2 }->keys(); // ["a", "b"]
@@ -135,7 +135,7 @@ Everything about objects and methods will make more sense later after you read a
 
 # `new`
 The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
-```js
+```scala
 var obj_person = object {
     name = "";
 };
