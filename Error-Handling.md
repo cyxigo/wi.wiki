@@ -5,7 +5,7 @@ While you were reading, my dear friend, you may have noticed `compile` and `runt
 # `try`
 
 What if you know some code **can** cause a runtime error? For example:
-```js
+```scala
 var select = |n, ...args| => {
     return args[n];
 };
@@ -19,7 +19,7 @@ runtime error: array index out of range: 2
    --> file.wi:5 in main function
 ```
 But we can use a handy built-in function called `try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
-```js
+```scala
 var select = |n, ...args| => {
     return args[n];
 };
@@ -38,7 +38,7 @@ if (!result.ok) {
 - `error`: error message, what **actually** has happened
 
 Another example:
-```js
+```scala
 var select = |n, ...args| => {
     return args[n];
 };
@@ -57,7 +57,7 @@ oops! this happened:
 array index out of range: 2
 ```
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
-```js
+```scala
 var select = |n, ...args| => {
     return try(|x| => args[x], n).value || -1;
 };
