@@ -2,23 +2,23 @@ Wi's syntax is C-like, meaning it feels familiar to anyone who has used C, C++, 
 
 # Comments
 Wi comments are just like in other C-like languages – single line comments start with `//`:
-```js
+```scala
 // This is a single line comment.
 ```
 And block comments start with `/*` and end with `*/`:
-```js
+```scala
 /* This is an amazing block comment. */
 ```
 
 # Keywords (Reserved words)
 Wi has only **15** keywords:
-```js
+```scala
 var if else null true false while for break continue return new object require load
 ```
 
 # Names
 Names in Wi can include `_`, and numbers:
-```js
+```scala
 _name
 abc123
 _1name
@@ -30,7 +30,7 @@ PascalCase
 
 # Blocks
 Code in Wi is organized into blocks. A block begins with `{` and ends with `}`
-```js
+```scala
 {
     var a = 10;
     var b = "b";
