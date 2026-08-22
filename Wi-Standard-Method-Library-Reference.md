@@ -2,11 +2,11 @@
 
 This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference), but for **Standard Method Library**.
 
-| Type                                                                                      | Methods                                                                                                                                                           |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `starts_with`, `ends_with`, `replace`, `split`, `reverse`                                                                 |
-| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `index_of`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`, `select`, `where` |
-| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`, `select`, `where`                                              |
+| Type                                                                                      | Methods                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `index_of`, `starts_with`, `ends_with`, `compare`, `replace`, `split`, `reverse`                                                  |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `index_of`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`, `select`, `where`, `sort` |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`, `select`, `where`                                                      |
 
 # `string`
 
@@ -52,6 +52,14 @@ Parameters:
 
 Returns: `bool`
 
+### `index_of`
+Get the index of the first occurrence of a substring in a string <br>
+Parameters:
+- `string str`: String
+- `string target`: Substring to search for
+
+Returns: `real` index of the substring, or `-1` if not found
+
 ### `starts_with`
 Check if a string starts with a prefix <br>
 Parameters:
@@ -67,6 +75,14 @@ Parameters:
 - `string suffix`: Suffix to check for
 
 Returns: `bool`
+
+### `compare`
+Check if a string is **lexicographically** less than another <br>
+Parameters:
+- `string a`: String A
+- `string b`: String B
+
+Returns: `bool` whether `a` sorts before `b`
 
 ### `replace`
 Replace all occurrences of a substring with another string <br>
@@ -220,6 +236,14 @@ Parameters:
 - `function fn`: Function called with `(item)` for each item
 
 Returns: `array` new array of items for which `fn` returned truthy
+
+### `sort`
+Sort an array **in place** using a comparator function <br>
+Parameters:
+- `array arr`: Array
+- `function fn`: Function called with `(a, b)` for each comparison, should return truthy if `a` should be ordered before `b`
+
+Returns: `array` the same array, sorted
 
 # `map`
 
