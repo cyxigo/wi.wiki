@@ -6,13 +6,13 @@ Control flow is used to decide what blocks of code will execute and how many tim
 
 # If
 The simplest statement: if condition is truthy – execute a statement; if not – don't.
-```js
+```scala
 if (1 < 0) {
     print("Won't execute");
 }
 ```
 But we can also provide an `else` clause. **If** condition of `if` is not truthy, the `else` branch executes:
-```js
+```scala
 if (1 < 0) {
     print("Won't execute");
 } else {
@@ -20,7 +20,7 @@ if (1 < 0) {
 }
 ```
 You can also combine `else` with `if`, because both `if` and `else` expect a statement:
-```js
+```scala
 if (1 < 0) {
     print("Won't execute");
 } else if (1 > 0) {
@@ -33,7 +33,7 @@ You can create many branches with this.
 
 # While
 The simplest looping statement: **while** condition is truthy, execute the statement.
-```js
+```scala
 var i = 0;
 
 while (i < 10) {
@@ -59,11 +59,11 @@ This will print:
 The `for` statement is a looping statement which consists of three parts: an **initializer**, a **condition** and an **increment**.
 
 Syntax:
-```js
+```scala
 for (initializer; condition; increment)
 ```
 For example, our `while` example can be written as a `for` statement more gracefully:
-```js
+```scala
 for (var i = 0; i < 10; i = i + 1) {
     print(i);
 }
@@ -86,7 +86,7 @@ Will print:
 - `i = i + 1` is the **increment**. 
 
 You can use `for` to go through array elements:
-```js
+```scala
 var a = [1, 2, 3, 4];
 
 for (var i = 0; i < #a; i = i + 1) {
@@ -103,7 +103,7 @@ Will print:
 
 # Break
 Sometimes you want to end the loop right from inside the loop itself. That's what `break` does:
-```js
+```scala
 for (var i = 0; i < 10; i = i + 1) {
     if (i == 4) {
         break;
@@ -122,7 +122,7 @@ Will print only:
 
 # Continue
 Sometimes you want to **skip** one iteration of the loop. That's what `continue` does:
-```js
+```scala
 for (var i = 0; i < 10; i = i + 1) {
     if (i == 4) {
         continue;
