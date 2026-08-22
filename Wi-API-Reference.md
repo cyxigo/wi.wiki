@@ -533,7 +533,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.6.0-beta"` <br>
+Expands to: `"7.7.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -550,7 +550,7 @@ Default configuration (all flags disabled)
 Value: `7`
 
 ### `WI_VERSION_MINOR`
-Value: `6`
+Value: `7`
 
 ### `WI_VERSION_PATCH`
 Value: `0`
@@ -585,7 +585,7 @@ Heap growth factor per garbage collection run
 
 ### `WI_CSTACK_MAX`
 Value: `200` <br>
-Maximum depth of nested `wi_state_call` and of recoveries
+Maximum depth of nested expressions, `wi_state_call`, and of recoveries
 
 ### `WI_STACK_MIN`
 Value: `20` <br>
