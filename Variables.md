@@ -1,6 +1,6 @@
 # Introduction
 Variables store values. You can create a variable with `var`:
-```js
+```scala
 var my_var = 10;
 ```
 Wi is dynamically typed – no type annotations needed. Just `var`, name, `=`, and value. It's also, the **only** way to create a variable in Wi!
@@ -13,14 +13,14 @@ Before looking further into scopes, first I want to make some terminology clear:
 - **Defining** a variable means providing an actual value for it
 
 So in:
-```js
+```scala
 var my_var = 10;
 ```
 `var my_var` is the declaration, and `= 10` is the definition.
 
 # Modifying variables
 It's simple. Just variable name, `=`, and new value:
-```js
+```scala
 my_var = 20;
 ```
 
@@ -28,7 +28,7 @@ my_var = 20;
 A scope is a region of code where a variable is visible and can be accessed. Wi has **block scope** – variables only exist inside the block `{}` where they were created. 
 
 For example:
-```js
+```scala
 {
     var a = 10;
 }
@@ -39,7 +39,7 @@ print(a);
 
 # Global scope
 Any variable defined at the **top-level code** (outside any block) is a **global variable** and can be accessed by any scope:
-```js
+```scala
 var x = 10;
 
 {
@@ -48,7 +48,7 @@ var x = 10;
 ```
 
 # Outer scopes
-```js
+```scala
 {
     var a = 1;
 
@@ -65,7 +65,7 @@ Here, for scope where `b` lives ("b" scope), outer scope is where `a` lives ("a"
 
 # Shadowing
 Wi does not allow creating multiple variables with the same name in the **same scope**:
-```js
+```scala
 var a = 10;
 var a = 20;
 ```
@@ -77,7 +77,7 @@ compile error: variable a is already defined
    --> file.wi:2:5
 ```
 But Wi allows **shadowing** – inner scopes can declare a variable with the same name as one in the outer scope:
-```js
+```scala
 var a = 10;
 
 {
