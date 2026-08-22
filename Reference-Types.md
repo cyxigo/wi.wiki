@@ -1,18 +1,18 @@
 # Introduction
 By now we know every single value type Wi has to offer, but they are represented differently in the Wi's interpreter! I won't go much into detail how Wi represents values, but one thing you need to know – some of them are represented as "boxes": values that need to be allocated and managed by Wi's garbage collector, and these values are passed by **reference in memory**: strings, arrays, maps, foreigns, functions, objects, and userdata. That means when you write:
-```js
+```scala
 var a = [];
 var b = a;
 ```
 They are now referencing the **same box** in memory. So when you write:
-```js
+```scala
 b->add(1);
 ```
 Not only `b` becomes `[1]`, but so does `a`: they are the **same box**.
 
 # Importance of knowing this
 This is important because when you use objects and clone them you need to be careful about reference types. Just writing:
-```js
+```scala
 var obj_a = object {
     x = [];
 };
@@ -20,7 +20,7 @@ var obj_a = object {
 var a = new obj_a;
 ```
 Is a bad idea since `a` will have the same exact array as `obj_a`, let's even check:
-```js
+```scala
 var obj_a = object {
     x = [];
 };
@@ -33,7 +33,7 @@ print(a.x); // <array 0x55caf51ae8b0> ...Huh?!
 a.x->add(1); // <--- BAD!!! obj_a.x is now [1] too!!
 ```
 So YOU better write:
-```js
+```scala
 var obj_a = object {
     x = [];
 };
@@ -49,7 +49,7 @@ Or even BETTER...!
 # Constructor functions
 Re-assigning reference typed fields in every `new` works yes, but you will hate it once your object has more than um **1** reference typed field, so a good pattern is defining a **constructor** function, which does everything for you:
 
-```js
+```scala
 var obj_a = object {
     x = [];
 };
@@ -71,7 +71,7 @@ a3.x->add(3); // Amazing!!! obj_a is untouched!
 ```
 
 You can not worry about strings since they're immutable and stuff, but you need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard library offers us `copy` functions for arrays and maps:
-```js
+```scala
 var array1 = [1, 2, 3];
 var array2 = array1->copy();
 
@@ -90,11 +90,11 @@ Because `new` (and `array.copy`/`map.copy`) are what we call **shallow** in prog
 
 # Equality
 It's very very worth mentioning that when you write:
-```js
+```scala
 a == b;
 ```
 And both of them are **reference types** – Wi compares them by reference, not by what they actually are. Lucky for us, Wi's standard library comes to rescue again with the `equals` function!
-```js
+```scala
 var a = [1, 2, 3];
 var b = [1, 2, 3];
 
