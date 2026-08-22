@@ -6,7 +6,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 | ------------------------------------------------------------------------------ | ---------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`base`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#base) | Built-in global functions    |                   | `print`, `input`,  `is_main`, `exit`, `error`, `assert`, `try`, `type`, `is_real`, `is_null`, `is_bool`, `is_string`, `is_array`, `is_map`, `is_foreign`, `is_function`, `is_object`, `is_userdata`, `is_falsy`, `to_real`, `to_bool`, `to_string`, `has_field`, `fields`, `equals` |
 | [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                   | `clock`, `time`, `get_env`, `args`                                                                                                                                                                                                                                                  |
-| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE` | `abs`, `acos`, `asin`, `atan`, `ceil`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `random`, `round`, `sin`, `sqrt`, `tan`                                                                                                               |
+| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE` | `abs`, `acos`, `asin`, `atan`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `random`, `round`, `sin`, `sign` `sqrt`, `tan`                                                                                               |
 
 # `base`
 
@@ -253,6 +253,15 @@ Parameters:
 
 Returns: `real`
 
+### `clamp`
+Clamp a number between a minimum and maximum value <br>
+Parameters:
+- `real x`: Value
+- `real min`: Minimum value
+- `real max`: Maximum value
+
+Returns: `real`
+
 ### `cos`
 Get the cosine of an angle given in radians <br>
 Parameters:
@@ -341,7 +350,7 @@ Parameters:
 Returns: `real` angle, in radians
 
 ### `random`
-Get a pseudo-random real number in the range `[0, 1)` <br>
+Get a pseudo-random number in the range `[0, 1)` <br>
 Returns: `real`
 
 ### `round`
@@ -357,6 +366,13 @@ Parameters:
 - `real x`: Angle, in radians
 
 Returns: `real`
+
+### `sign`
+Get the sign of a number <br>
+Parameters:
+- `real x`: Value
+  
+Returns: `real` `1` if positive, `-1` if negative, or `0` if zero
 
 ### `sqrt`
 Get the square root of a number <br>
