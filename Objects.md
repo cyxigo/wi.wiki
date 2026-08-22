@@ -105,6 +105,36 @@ bob->greet(); // Hello Bob!
 ```
 Does that look familiar? Yeah, it's the example from the Wi repository `README.md`!
 
+# Merging
+`new` can also be used to **merge** multiple objects into one clone! This is called **merging** in Wi. For example this:
+```js
+var obj_contact = object {
+    email = "";
+    phone = "";
+};
+
+var obj_address = object {
+    street = "";
+    city = "";
+};
+
+var obj_person = new obj_contact, obj_address {
+    name = "";
+    show_info = |self| => {
+        print(self.name .. " lives in " .. self.city .. ", email: " .. self.email);
+    };
+};
+
+var alice = new obj_person {
+    name = "Alice";
+    email = "alice@work.com";
+    city = "New York";
+};
+
+alice->show_info(); // Alice lives in New York, email: alice@work.com
+```
+Quite a big example, but I don't have anything else, welp... To merge multiple objects, simply list them after `new`, separated by commas. If a name collision occurs between the merged objects, the rightmost object takes precedence.
+
 # Standard Method Library (STM)
 You may have noticed that before we called methods on strings, arrays, and maps too! But how? They are not some undercover objects right?! Yeah of course they are not. It's the work of something called the **Standard Method Library** or **STM** in Wi. Let's say we had a hypothetical `array` library. Typing something like:
 ```js
