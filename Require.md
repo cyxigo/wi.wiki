@@ -4,15 +4,15 @@ Keeping all the code in one file is not a good idea. Programming projects tend t
 
 # Usage
 Let's imagine there are **2** files: `a.wi` and `b.wi`.
-```js
+```scala
 // b.wi
 var x = 10;
 ```
-```js
+```scala
 // a.wi
 ```
 We want that `x` variable to be used from `a.wi`. So, we **require** a `b.wi` file!
-```js
+```scala
 // a.wi
 var b = require "b.wi";
 print(b.x); // 10
@@ -25,14 +25,14 @@ So when we write `var b = require "b.wi";`, we tell Wi to:
 It's also worth mentioning that the created object is cached, meaning when you require one script multiple times, you get the **same object**.
 
 And you can do this:
-```js
+```scala
 require "b.wi";
 ```
 Which will just... execute `b.wi`. Well it may not seem useful but may be in the future!
 
 # Errors
 Wi checks for file existence at compile time:
-```js
+```scala
 // a.wi
 var c = require "c.wi";
 ```
