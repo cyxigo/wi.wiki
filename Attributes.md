@@ -1,10 +1,10 @@
 # Introduction
 Attributes are **metadata for Wi compiler** – an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
-```js
+```scala
 var name <attr> = value;
 ```
 Also can be used with function parameters:
-```js
+```scala
 var f = |x <attr>| => {
 };
 ```
@@ -13,7 +13,7 @@ Now let's go over each one!
 
 # `<const>`
 Marks variable as **read-only** – any attempt to reassign it will cause a compile error
-```js
+```scala
 var a <const> = 10;
 a = 20;
 ```
@@ -28,7 +28,7 @@ compile error: cannot reassign <const> variable a
 
 # `<unused>`
 Suppress unused **local** (or a function parameter) warning
-```js
+```scala
 var f = |x| => {
 };
 ```
@@ -40,7 +40,7 @@ compile warning: local variable x was defined but not used
    --> file.wi:1:10
 ```
 With `<unused>`:
-```js
+```scala
 var f = |x <unused>| => {
 };
 ```
@@ -48,7 +48,7 @@ var f = |x <unused>| => {
 
 # `<deprecated>`
 Mark variable as deprecated and warn on every use
-```js
+```scala
 var x <deprecated> = "hi";
 print(x);
 ```
