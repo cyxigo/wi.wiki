@@ -5,19 +5,19 @@ Instead of classes, Wi has **objects**. You create an object, and then you can *
 
 # Object definition
 Objects, just like functions, are expressions. So to define an object you need to declare a variable and define it with the `object` expression:
-```js
+```scala
 var o = object {
 };
 ```
 Objects are just bags of data. How do you define that data? You define **fields**:
-```js
+```scala
 var o = object {
     x = 0;
 };
 ```
 
 Now object `o` has a field called `x` with the value `0`. To access that field, we use the field operator `.`:
-```js
+```scala
 var o = object {
     x = 0;
 };
@@ -28,7 +28,7 @@ print(o.x); // 1
 
 # Methods
 A **method** is a function associated with a specific object. To create a method, we simply define a function field:
-```js
+```scala
 var o = object {
     my_method = |self| => {
     };
@@ -37,7 +37,7 @@ var o = object {
 You may notice the parameter `self` – this is the object reference parameter. It's here so we can actually access the object's fields within its method.
 
 Now, remember the invocation operator `->` we talked about earlier? That's why it exists. If you access a method via the field operator `.` you need to pass `self` explicitly, but `->` passes self implicitly!
-```js
+```scala
 o.my_method(o); // bad (explicit self)
 o->my_method(); // good (implicit self)
 ```
@@ -48,7 +48,7 @@ We talked about how Wi relies on **cloning**, and we talked about the `new` oper
 > The new operator is used to clone an object. It creates a new object that is a copy of the original.
 
 Here's an example:
-```js
+```scala
 var obj_person = object {
     name = "";
 };
@@ -65,25 +65,25 @@ print(bob.name);   // Bob
 You may notice the `obj_` prefix here. Wi has a convention that every object intended to be used as a template should start with `obj_`, to avoid confusion between the template and its clones. <br>
 
 But writing:
-```js
+```scala
 var bob = new obj_person;
 bob.name = "Bob";
 ```
 Can become very much of a hustle if you got more than one field, that's why Wi supports this useful syntax:
-```js
+```scala
 var bob = new obj_person {
     name = "Bob";
 };
 ```
 You can even add new fields there:
-```js
+```scala
 var bob = new obj_person {
     name = "Bob";
     job = "unemployed";
 };
 ```
 And of course, cloning works with methods too:
-```js
+```scala
 var obj_person = object {
     name = "";
     greet = |self| => {
@@ -107,7 +107,7 @@ Does that look familiar? Yeah, it's the example from the Wi repository `README.m
 
 # Merging
 `new` can also be used to **merge** multiple objects into one clone! This is called **merging** in Wi. For example this:
-```js
+```scala
 var obj_contact = object {
     email = "";
     phone = "";
@@ -137,12 +137,12 @@ Quite a big example, but I don't have anything else, welp... To merge multiple o
 
 # Standard Method Library (STM)
 You may have noticed that before we called methods on strings, arrays, and maps too! But how? They are not some undercover objects right?! Yeah of course they are not. It's the work of something called the **Standard Method Library** or **STM** in Wi. Let's say we had a hypothetical `array` library. Typing something like:
-```js
+```scala
 var a = [1, 2, 3];
 array.add(a, 4);
 ```
 Would be horrible, especially in large programs. So, when you type:
-```js
+```scala
 a->add(4);
 ``` 
 Somewhere, under the hood, Wi redirects this call to a method in STM! 
