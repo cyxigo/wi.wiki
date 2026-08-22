@@ -13,7 +13,7 @@ wi --version
 
 # Hello World
 Create a new file and name it `hello.wi`, then, in file, type simply:
-```js
+```scala
 print("Hello, World!");
 ```
 Run it with:
