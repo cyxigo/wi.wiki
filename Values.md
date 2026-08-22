@@ -6,7 +6,7 @@ Let's go through each one.
 
 # Real
 A real number is any number. In Wi's implementation, it uses double-precision floating point format.
-```js
+```scala
 0
 1234
 0.4321
@@ -19,44 +19,44 @@ A real number is any number. In Wi's implementation, it uses double-precision fl
 ```
 # Null
 `null` represents nothing – an absence of a value.
-```js
+```scala
 null
 ```
 # Bool
 Bool (short for **boolean**) can store only two values: `true` or `false`. They are used to indicate whether a condition is truthy or falsy.
-```js
+```scala
 true
 false
 ```
 # String
 A string is an **immutable** array of characters. Once created, you can access its characters via `[]`, but you **cannot** mutate it.
-```js
+```scala
 "Hello World!"
 "I love Wi"
 "Meow"
 ```
 Accessing characters:
-```js
+```scala
 "Hello"[0]; // H
 "Hello"[4]; // o
 ```
-All string functions in Wi's standard library return **a new string** – they never modify the original.
+All string functions in Wi's standard method library return **a new string** – they never modify the original.
 # Array
 An array is a linear collection of data. Items are accessed via `[i]`, where `i` is the index (0-based). 
 
 Arrays **can** be mutated:
-```js
+```scala
 var a = [1, 2, 3];
 a[0] = 10; // [10, 2, 3]
 ```
 Or using built-in methods:
-```js
+```scala
 var a = [1, 2, 3];
 a->add(10); // [1, 2, 3, 10]
 a->remove(2); // [1, 3, 10]
 ```
 Accessing an index out of range will cause a runtime error:
-```js
+```scala
 var a = [];
 a[0];
 ```
@@ -66,7 +66,7 @@ runtime error: array index out of range: 0
 ```
 # Map
 Map is a non-linear collection of key-value pairs. Access values with `[key]`:
-```js
+```scala
 var m = { "x": 10 };
 print(m["x"]); // 10
 
@@ -74,7 +74,7 @@ m["y"] = 20;
 print(m["y"]); // 20
 ```
 Accessing a key that does not exist will cause a runtime error:
-```js
+```scala
 var m = {};
 print(m["x"]);
 ```
