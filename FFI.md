@@ -3,7 +3,7 @@
 
 # Loading a library
 To load a library you use the `load` statement:
-```js
+```scala
 load "mylib";
 ```
 You don't need to write an extension, `.dll` or `.so` – Wi handles these extensions internally depending on the platform you're running it on.
