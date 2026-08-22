@@ -44,6 +44,32 @@ var a = new obj_a {
 
 a.x->add(1); // Amazing! obj_a is untouched!
 ```
+Or even BETTER...!
+
+# Constructor functions
+Re-assigning reference typed fields in every `new` works yes, but you will hate it once your object has more than um **1** reference typed field, so a good pattern is defining a **constructor** function, which does everything for you:
+
+```js
+var obj_a = object {
+    x = [];
+};
+
+// You can also add parameters to set fields as and much more to these!
+var new_a = || => {
+    return new obj_a {
+        x = [];
+    };
+};
+
+var a1 = new_a();
+var a2 = new_a();
+var a3 = new_a();
+
+a1.x->add(1); // Amazing! obj_a is untouched!
+a2.x->add(2); // Amazing!! obj_a is untouched!
+a3.x->add(3); // Amazing!!! obj_a is untouched!
+```
+
 You can not worry about strings since they're immutable and stuff, but you need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard library offers us `copy` functions for arrays and maps:
 ```js
 var array1 = [1, 2, 3];
