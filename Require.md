@@ -17,7 +17,7 @@ We want that `x` variable to be used from `a.wi`. So, we **require** a `b.wi` fi
 b := require "b.wi";
 print(b.x); // 10
 ```
-So when we write `var b = require "b.wi";`, we tell Wi to:
+So when we write `b := require "b.wi";`, we tell Wi to:
 - Load file `b.wi` and execute it.
 - Store its global variables into a new object named `b`.
 - Store that object into a variable!
