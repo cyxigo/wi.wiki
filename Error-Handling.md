@@ -6,10 +6,7 @@ While you were reading, my dear friend, you may have noticed `compile` and `runt
 
 What if you know some code **can** cause a runtime error? For example:
 ```scala
-var select = |n, ...args| => {
-    return args[n];
-};
-
+select := |n, ...args| => args[n];
 print(select(2));
 ```
 This **will** cause a runtime error:
@@ -20,11 +17,8 @@ runtime error: array index out of range: 2
 ```
 But we can use a handy built-in function called `try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
 ```scala
-var select = |n, ...args| => {
-    return args[n];
-};
-
-var result = try(select, 2);
+select := |n, ...args| => args[n];
+result := try(select, 2);
 
 if (!result.ok) {
     print("oops!");
@@ -39,11 +33,8 @@ if (!result.ok) {
 
 Another example:
 ```scala
-var select = |n, ...args| => {
-    return args[n];
-};
-
-var result = try(select, 2);
+select := |n, ...args| => args[n];
+result := try(select, 2);
 
 if (!result.ok) {
     print("oops! this happened:", result.error);
@@ -58,10 +49,7 @@ array index out of range: 2
 ```
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
 ```scala
-var select = |n, ...args| => {
-    return try(|x| => args[x], n).value || -1;
-};
-
+select := |n, ...args| => try(|x| => args[x], n).value || -1;
 print(select(2)); // -1
 print(select(2, 3, 4, 5)); // 5
 ```
