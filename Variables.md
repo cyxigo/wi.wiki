@@ -1,9 +1,9 @@
 # Introduction
-Variables store values. You can create a variable with `var`:
+Variables store values. You can create a variable with `:=`:
 ```scala
-var my_var = 10;
+my_var := 10;
 ```
-Wi is dynamically typed – no type annotations needed. Just `var`, name, `=`, and value. It's also, the **only** way to create a variable in Wi!
+Wi is dynamically typed – no type annotations needed. Just name, `:=`, and a value. It's also, the **only** way to create a variable in Wi!
 
 It's important to note that a value is **any expression**. We'll talk about them in the next page, when we talk about operators.
 
@@ -14,9 +14,9 @@ Before looking further into scopes, first I want to make some terminology clear:
 
 So in:
 ```scala
-var my_var = 10;
+my_var := 10;
 ```
-`var my_var` is the declaration, and `= 10` is the definition.
+`my_var` is the declaration, and `:= 10` is the definition.
 
 # Modifying variables
 It's simple. Just variable name, `=`, and new value:
@@ -30,7 +30,7 @@ A scope is a region of code where a variable is visible and can be accessed. Wi 
 For example:
 ```scala
 {
-    var a = 10;
+    a := 10;
 }
 
 print(a);
@@ -40,7 +40,7 @@ print(a);
 # Global scope
 Any variable defined at the **top-level code** (outside any block) is a **global variable** and can be accessed by any scope:
 ```scala
-var x = 10;
+x := 10;
 
 {
     print(x); // 10
@@ -50,10 +50,10 @@ var x = 10;
 # Outer scopes
 ```scala
 {
-    var a = 1;
+    a := 1;
 
     {
-        var b = 2;
+        b := 2;
     }
 }
 ```
@@ -66,22 +66,22 @@ Here, for scope where `b` lives ("b" scope), outer scope is where `a` lives ("a"
 # Shadowing
 Wi does not allow creating multiple variables with the same name in the **same scope**:
 ```scala
-var a = 10;
-var a = 20;
+a := 10;
+a := 20;
 ```
 ```
 compile error: variable a is already defined
    | 
- 2 | var a = 20;
-   |     ^
-   --> file.wi:2:5
+ 2 | a := 20;
+   | ^
+   --> file.wi:2:1
 ```
 But Wi allows **shadowing** – inner scopes can declare a variable with the same name as one in the outer scope:
 ```scala
-var a = 10;
+a := 10;
 
 {
-    var a = 20;
+    a := 20;
     print(a); // 20
 }
 
