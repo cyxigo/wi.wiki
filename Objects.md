@@ -6,20 +6,20 @@ Instead of classes, Wi has **objects**. You create an object, and then you can *
 # Object definition
 Objects, just like functions, are expressions. So to define an object you need to declare a variable and define it with the `object` expression:
 ```scala
-var o = object {
+o := object {
 };
 ```
 Objects are just bags of data. How do you define that data? You define **fields**:
 ```scala
-var o = object {
-    x = 0;
+o := object {
+    x: 0;
 };
 ```
 
 Now object `o` has a field called `x` with the value `0`. To access that field, we use the field operator `.`:
 ```scala
-var o = object {
-    x = 0;
+o := object {
+    x: 0;
 };
 
 o.x = 1;
@@ -29,8 +29,8 @@ print(o.x); // 1
 # Methods
 A **method** is a function associated with a specific object. To create a method, we simply define a function field:
 ```scala
-var o = object {
-    my_method = |self| => {
+o := object {
+    my_method: |self| => {
     };
 };
 ```
@@ -49,14 +49,14 @@ We talked about how Wi relies on **cloning**, and we talked about the `new` oper
 
 Here's an example:
 ```scala
-var obj_person = object {
-    name = "";
+obj_person := object {
+    name: "";
 };
 
-var alice = new obj_person;
+alice := new obj_person;
 alice.name = "Alice";
 
-var bob = new obj_person;
+bob := new obj_person;
 bob.name = "Bob";
 
 print(alice.name); // Alice
@@ -66,39 +66,39 @@ You may notice the `obj_` prefix here. Wi has a convention that every object int
 
 But writing:
 ```scala
-var bob = new obj_person;
+bob := new obj_person;
 bob.name = "Bob";
 ```
 Can become very much of a hustle if you got more than one field, that's why Wi supports this useful syntax:
 ```scala
-var bob = new obj_person {
-    name = "Bob";
+bob := new obj_person {
+    name: "Bob";
 };
 ```
 You can even add new fields there:
 ```scala
-var bob = new obj_person {
-    name = "Bob";
-    job = "unemployed";
+bob := new obj_person {
+    name: "Bob";
+    job: "unemployed";
 };
 ```
 And of course, cloning works with methods too:
 ```scala
-var obj_person = object {
-    name = "";
-    greet = |self| => {
-        print("Hello " .. self.name .. "!");
+obj_person := object {
+    name: "";
+    greet: |self| => {
+        print("Hello ${self.name}!");
     }; 
 };
 
-var alice = new obj_person {
-    name = "Alice";
+alice := new obj_person {
+    name: "Alice";
 };
 
 alice->greet(); // Hello Alice!
 
-var bob = new obj_person {
-    name = "Bob";
+bob := new obj_person {
+    name: "Bob";
 };
 
 bob->greet(); // Hello Bob!
@@ -108,27 +108,27 @@ Does that look familiar? Yeah, it's the example from the Wi repository `README.m
 # Merging
 `new` can also be used to **merge** multiple objects into one clone! This is called **merging** in Wi. For example this:
 ```scala
-var obj_contact = object {
-    email = "";
-    phone = "";
+obj_contact := object {
+    email: "";
+    phone: "";
 };
 
-var obj_address = object {
-    street = "";
-    city = "";
+obj_address := object {
+    street: "";
+    city: "";
 };
 
-var obj_person = new obj_contact, obj_address {
-    name = "";
-    show_info = |self| => {
-        print(self.name .. " lives in " .. self.city .. ", email: " .. self.email);
+obj_person := new obj_contact, obj_address {
+    name: "";
+    show_info: |self| => {
+        print("${self.name} lives in ${self.city}, email: ${self.email}");
     };
 };
 
-var alice = new obj_person {
-    name = "Alice";
-    email = "alice@work.com";
-    city = "New York";
+alice := new obj_person {
+    name: "Alice";
+    email: "alice@work.com";
+    city: "New York";
 };
 
 alice->show_info(); // Alice lives in New York, email: alice@work.com
@@ -138,7 +138,7 @@ Quite a big example, but I don't have anything else, welp... To merge multiple o
 # Standard Method Library (STM)
 You may have noticed that before we called methods on strings, arrays, and maps too! But how? They are not some undercover objects right?! Yeah of course they are not. It's the work of something called the **Standard Method Library** or **STM** in Wi. Let's say we had a hypothetical `array` library. Typing something like:
 ```scala
-var a = [1, 2, 3];
+a := [1, 2, 3];
 array.add(a, 4);
 ```
 Would be horrible, especially in large programs. So, when you type:
