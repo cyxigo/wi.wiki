@@ -11,9 +11,9 @@ And block comments start with `/*` and end with `*/`:
 ```
 
 # Keywords (Reserved words)
-Wi has only **15** keywords:
+Wi has only **14** keywords:
 ```scala
-var if else null true false while for break continue return new object require load
+if else null true false while for break continue return new object require load
 ```
 
 # Names
@@ -32,8 +32,8 @@ PascalCase
 Code in Wi is organized into blocks. A block begins with `{` and ends with `}`
 ```scala
 {
-    var a = 10;
-    var b = "b";
+    a := 10;
+    b := "b";
     // and some other code...
 }
 ```
