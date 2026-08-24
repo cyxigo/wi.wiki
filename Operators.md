@@ -1,6 +1,8 @@
 # Introduction
 
-Operators let you do specific operations on a pair of values (or a single value) and result in a new value. By now (if you read everything in order) you've seen three operators: `=`, `..`, and `[]`. Let's go through each category.
+Operators let you do specific operations on a pair of values (or a single value) and result in a new value. By now (if you read everything in order) you've seen two operators: `=` and `[]`. But there are way more! Let's go through each category.
+
+(If you thought about `:=`, well, technically it's a **statement**, not an operator!)
 
 # Expressions
 Before we start, we need to talk about something called **expressions**. Every value itself and the results of operators are expressions, so:
@@ -14,16 +16,8 @@ This works with any value type, including functions and objects (we haven't talk
 # Assignment
 As you've read in [Variables](https://github.com/cyxigo/wi/wiki/Variables), this operator modifies the variable.
 ```scala
-var a = 10;
+a := 10;
 a = 20; // a is now 20
-```
-
-# Concatenation
-Concatenation means combining separate pieces of text into one. In Wi, concatenation supports all value types.
-```scala
-var a = 10;
-"a" .. "b" .. a .. true .. null; // ab10truenull
-true .. null; // truenull
 ```
 
 # Arithmetic 
@@ -136,16 +130,16 @@ Everything about objects and methods will make more sense later after you read a
 # `new`
 The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
 ```scala
-var obj_person = object {
-    name = "";
+obj_person := object {
+    name: "";
 };
 
-var alice = new obj_person {
-    name = "Alice";
+alice := new obj_person {
+    name: "Alice";
 };
 
-var bob = new obj_person {
-    name = "Bob";
+bob := new obj_person {
+    name: "Bob";
 };
 
 print(alice.name); // Alice
@@ -184,7 +178,6 @@ Full precedence table, from **tightest** to **loosest**:
 |            | `a != b`   | Inequality            |                 |
 | 12         | `a && b`   | Logical AND           | Left-to-right → |
 | 13         | `a \|\| b` | Logical OR            | Left-to-right → |
-| 14         | `a .. b`   | String concatenation  | Left-to-right → |
-| 15         | `a = b`    | Assignment            | Right-to-left ← |
+| 14         | `a = b`    | Assignment            | Right-to-left ← |
 
 Next: [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
