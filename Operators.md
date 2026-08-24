@@ -153,7 +153,7 @@ Full precedence table, from **tightest** to **loosest**:
 | 1          | `a()`      | Function call         | Left-to-right → |
 |            | `a[]`      | Subscript             |                 |
 |            | `a.b`      | Field access          |                 |
-|            | `a->b`     | Method invoke         |                 |
+|            | `a->b()`   | Method invoke         |                 |
 | 2          | `#a`       | Length                | Right-to-left ← |
 |            | `-a`       | Negation              |                 |
 |            | `~a`       | Bitwise NOT           |                 |
