@@ -2,7 +2,7 @@
 Control flow is used to decide what blocks of code will execute and how many times. 
 
 # Statements
-**Statement** is a piece of code that does not produce any side expressions or values. All control flow constructs are statements. Also **blocks** and **variable declarations via `var`** (which we talked about in the very beginning) are statements themselves.
+**Statement** is a piece of code that does not produce any side expressions or values. All control flow constructs are statements. Also **blocks** and **variable declarations via `:=`** (which we talked about in the very beginning) are statements themselves.
 
 # If
 The simplest statement: if condition is truthy – execute a statement; if not – don't.
@@ -34,7 +34,7 @@ You can create many branches with this.
 # While
 The simplest looping statement: **while** condition is truthy, execute the statement.
 ```scala
-var i = 0;
+i := 0;
 
 while (i < 10) {
     print(i);
@@ -64,7 +64,7 @@ for (initializer; condition; increment)
 ```
 For example, our `while` example can be written as a `for` statement more gracefully:
 ```scala
-for (var i = 0; i < 10; i = i + 1) {
+for (i := 0; i < 10; i = i + 1) {
     print(i);
 }
 ```
@@ -81,15 +81,15 @@ Will print:
 8
 9
 ```
-- `var i = 0;` is the **initializer**
+- `i := 0;` is the **initializer**
 - `i < 10` is the **condition**
 - `i = i + 1` is the **increment**. 
 
 You can use `for` to go through array elements:
 ```scala
-var a = [1, 2, 3, 4];
+a := [1, 2, 3, 4];
 
-for (var i = 0; i < #a; i = i + 1) {
+for (i := 0; i < #a; i = i + 1) {
     print(a[i]);
 }
 ```
@@ -104,7 +104,7 @@ Will print:
 # Break
 Sometimes you want to end the loop right from inside the loop itself. That's what `break` does:
 ```scala
-for (var i = 0; i < 10; i = i + 1) {
+for (i := 0; i < 10; i = i + 1) {
     if (i == 4) {
         break;
     }
@@ -123,7 +123,7 @@ Will print only:
 # Continue
 Sometimes you want to **skip** one iteration of the loop. That's what `continue` does:
 ```scala
-for (var i = 0; i < 10; i = i + 1) {
+for (i := 0; i < 10; i = i + 1) {
     if (i == 4) {
         continue;
     }
