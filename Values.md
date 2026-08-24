@@ -46,18 +46,18 @@ An array is a linear collection of data. Items are accessed via `[i]`, where `i`
 
 Arrays **can** be mutated:
 ```scala
-var a = [1, 2, 3];
+a := [1, 2, 3];
 a[0] = 10; // [10, 2, 3]
 ```
 Or using built-in methods:
 ```scala
-var a = [1, 2, 3];
+a := [1, 2, 3];
 a->add(10); // [1, 2, 3, 10]
 a->remove(2); // [1, 3, 10]
 ```
 Accessing an index out of range will cause a runtime error:
 ```scala
-var a = [];
+a := [];
 a[0];
 ```
 ```
@@ -67,7 +67,7 @@ runtime error: array index out of range: 0
 # Map
 Map is a non-linear collection of key-value pairs. Access values with `[key]`:
 ```scala
-var m = { "x": 10 };
+m := { "x": 10 };
 print(m["x"]); // 10
 
 m["y"] = 20;
@@ -75,7 +75,7 @@ print(m["y"]); // 20
 ```
 Accessing a key that does not exist will cause a runtime error:
 ```scala
-var m = {};
+m := {};
 print(m["x"]);
 ```
 ```
