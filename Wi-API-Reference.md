@@ -533,7 +533,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"7.7.0-beta"` <br>
+Expands to: `"8.0.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -547,10 +547,10 @@ Default configuration (all flags disabled)
 ## Constants
 
 ### `WI_VERSION_MAJOR`
-Value: `7`
+Value: `8`
 
 ### `WI_VERSION_MINOR`
-Value: `7`
+Value: `0`
 
 ### `WI_VERSION_PATCH`
 Value: `0`
@@ -567,13 +567,21 @@ Maximum jump offset
 Value: `65535` <br>
 Maximum loop offset
 
-### `WI_LOCALS_MAX`
+### `WI_LOCAL_MAX`
 Value: `255` <br>
 Maximum number of local variables in a function
 
-### `WI_UPVALUES_MAX`
+### `WI_UPVALUE_MAX`
 Value: `255` <br>
 Maximum number of upvalues in a function (closure)
+
+### `WI_PARAMETER_MAX`
+Value: `255` <br>
+Maximum number of parameters in a function and arguments in a call
+
+### `WI_INTERP_MAX`
+Value: `8` <br>
+Maximum depth of string interpolation
 
 ### `WI_GC_MIN_HEAP`
 Value: `10485760` <br>
