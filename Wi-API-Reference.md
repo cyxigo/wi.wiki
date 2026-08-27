@@ -129,6 +129,14 @@ Parameters:
 - `int arity`: Function's arity (number of arguments it expects)
 - `bool is_variadic`: Whether function is variadic or not
 
+### `wi_tune_gc`
+Tune the garbage collector's generational thresholds. Call right after `wi_new_state`, before any `wi_state_run`. For default settings, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#constants) <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+- `size_t min_heap`: Total heap size before the first major collection
+- `size_t heap_grow_factor`: Heap growth factor per major collection
+- `size_t young_max`: Young generation size before a minor collection
+
 ### `wi_new_state`
 Create a new Wi state instance <br>
 Parameters:
@@ -304,55 +312,25 @@ Parameters:
 - `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
 
 ### `wi_pop_real`
-Pop a real value from the stack <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-
-Returns: `wi_real`
-
-### `wi_pop_null`
-Pop a null value from the stack <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-
-### `wi_pop_bool`
-Pop a boolean value from the stack <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-
-Returns: `bool`
-
-### `wi_pop_string`
-Pop a string value from the stack <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-- `int* count`: Optional pointer to store the string byte count, can be `NULL`
-- `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
-
-Returns: `char*`
-
-### `wi_pop_userdata`
-Pop userdata from the stack <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-
-Returns: `void*`
-
-### `wi_check_real`
 Pop a real value from the stack with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 
 Returns: `wi_real`
 
-### `wi_check_bool`
+### `wi_pop_null`
+Pop a null value from the stack with type-checking <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+
+### `wi_pop_bool`
 Pop a boolean value from the stack with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
-### `wi_check_string`
+### `wi_pop_string`
 Pop a string value from the stack with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
@@ -361,7 +339,7 @@ Parameters:
 
 Returns: `char*`
 
-### `wi_check_userdata`
+### `wi_pop_userdata`
 Pop userdata from the stack with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
@@ -420,6 +398,7 @@ Check if a slot contains userdata <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
+- `const char* name`: Userdata name, used for type-checking
 
 Returns: `bool`
 
@@ -460,40 +439,6 @@ Parameters:
 - `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
 
 ### `wi_slot_get_real`
-Get a real value from a slot <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-- `int slot`: Slot index (0-[arg_count])
-
-Returns: `wi_real` Real stored in a slot
-
-### `wi_slot_get_bool`
-Get a boolean value from a slot <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-- `int slot`: Slot index (0-[arg_count])
-
-Returns: `bool` Boolean stored in a slot
-
-### `wi_slot_get_string`
-Get a string value from a slot <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-- `int slot`: Slot index (0-[arg_count])
-- `int* count`: Optional pointer to store the string byte count, can be `NULL`
-- `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
-
-Returns: `char*` String stored in a slot
-
-### `wi_slot_get_userdata`
-Get userdata from a slot <br>
-Parameters:
-- `wi_state* state`: Wi state instance
-- `int slot`: Slot index (0-[arg_count])
-
-Returns: `void*` Userdata stored in a slot
-
-### `wi_slot_check_real`
 Get a real value from a slot with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
@@ -501,7 +446,15 @@ Parameters:
 
 Returns: `wi_real` Real stored in a slot
 
-### `wi_slot_check_bool`
+### `wi_slot_get_null`
+Type-check if a slot has null value <br>
+Parameters:
+- `wi_state* state`: Wi state instance
+- `int slot`: Slot index (0-[arg_count])
+
+Returns: `bool`
+
+### `wi_slot_get_bool`
 Get a boolean value from a slot with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
@@ -509,7 +462,7 @@ Parameters:
 
 Returns: `bool` Boolean stored in a slot
 
-### `wi_slot_check_string`
+### `wi_slot_get_string`
 Get a string value from a slot with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
@@ -519,12 +472,12 @@ Parameters:
 
 Returns: `char*` String stored in a slot
 
-### `wi_slot_check_userdata`
+### `wi_slot_get_userdata`
 Get userdata from a slot with type-checking <br>
 Parameters:
 - `wi_state* state`: Wi state instance
 - `int slot`: Slot index (0-[arg_count])
-- `const char* name`: Userdata name, used for type-checking
+- `const char* name`:  Userdata name, used for type-checking
 
 Returns: `void*` Userdata stored in a slot
 
@@ -533,7 +486,7 @@ Returns: `void*` Userdata stored in a slot
 ## Macros
 
 ### `WI_VERSION_STRING`
-Expands to: `"8.0.0-beta"` <br>
+Expands to: `"8.1.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -546,62 +499,24 @@ Default configuration (all flags disabled)
 
 ## Constants
 
-### `WI_VERSION_MAJOR`
-Value: `8`
-
-### `WI_VERSION_MINOR`
-Value: `0`
-
-### `WI_VERSION_PATCH`
-Value: `0`
-
-### `WI_CONSTANT_MAX`
-Value: `65535` <br>
-Maximum number of constants in a function
-
-### `WI_JUMP_MAX`
-Value: `65535` <br>
-Maximum jump offset
-
-### `WI_LOOP_MAX`
-Value: `65535` <br>
-Maximum loop offset
-
-### `WI_LOCAL_MAX`
-Value: `255` <br>
-Maximum number of local variables in a function
-
-### `WI_UPVALUE_MAX`
-Value: `255` <br>
-Maximum number of upvalues in a function (closure)
-
-### `WI_PARAMETER_MAX`
-Value: `255` <br>
-Maximum number of parameters in a function and arguments in a call
-
-### `WI_INTERP_MAX`
-Value: `8` <br>
-Maximum depth of string interpolation
-
-### `WI_GC_MIN_HEAP`
-Value: `10485760` <br>
-Initial heap size before first collection (`10MB`)
-
-### `WI_GC_HEAP_GROW_FACTOR`
-Value: `2` <br>
-Heap growth factor per garbage collection run
-
-### `WI_CSTACK_MAX`
-Value: `200` <br>
-Maximum depth of nested expressions, `wi_state_call`, and of recoveries
-
-### `WI_STACK_MIN`
-Value: `20` <br>
-Minimum number of values on the VM stack
-
-### `WI_STACK_MAX`
-Value: `1000000` <br>
-Maximum number of values on the VM stack
+| Category            | Name                     | Value      | Description                                                             |
+| ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
+| Version numbers     | `WI_VERSION_MAJOR`       | `8`        |                                                                         |
+|                     | `WI_VERSION_MINOR`       | `1`        |                                                                         |
+|                     | `WI_VERSION_PATCH`       | `0`        |                                                                         |
+| Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
+|                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
+|                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                     |
+|                     | `WI_LOCAL_MAX`           | `255`      |                                                                         |
+|                     | `WI_UPVALUE_MAX`         | `255`      | Maximum number of upvalues in a function (closure)                      |
+|                     | `WI_PARAMETER_MAX`       | `255`      | Maximum number of parameters in a function and arguments in a call      |
+|                     | `WI_INTERP_MAX`          | `8`        | Maximum depth of string interpolation                                   |
+| Default GC settings | `WI_GC_MIN_HEAP`         | `10485760` | Total heap size before the first major collection (`10MB`)              |
+|                     | `WI_GC_HEAP_GROW_FACTOR` | `2`        | Heap growth factor per major collection                                 |
+|                     | `WI_GC_YOUNG_MAX`        | `1048576`  | Young generation size before a minor collection (`1MB`)                 |
+| VM limits           | `WI_CSTACK_MAX`          | `200`      | Maximum depth of nested expressions, `wi_state_call`, and of recoveries |
+|                     | `WI_STACK_MIN`           | `20`       | Minimum number of values on the VM stack                                |
+|                     | `WI_STACK_MAX`           | `1000000`  | Maximum number of values on the VM stack                                |
 
 ## Types
 
