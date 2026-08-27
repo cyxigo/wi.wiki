@@ -4,7 +4,7 @@ This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki
 
 | Type                                                                                      | Methods                                                                                                                                                                   |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `index_of`, `starts_with`, `ends_with`, `compare`, `replace`, `split`, `reverse`                                                  |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `index_of`, `starts_with`, `ends_with`, `compare`, `replace`, `split`, `reverse`, `each`, `select`, `where`                       |
 | [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `index_of`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`, `select`, `where`, `sort` |
 | [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`, `select`, `where`                                                      |
 
@@ -107,6 +107,27 @@ Parameters:
 - `string str`: String
 
 Returns: `string`
+
+### `each`
+Call a function for each character in a string <br>
+Parameters:
+- `string str`: String
+- `function fn`: Function called with `(char)` for each character
+
+### `select`
+Create a new string by transforming each character with a function <br>
+- `string str`: String
+- `function fn`: Function called with `(char)` for each character, its return value is concatenated to the result string, return value **must** be a string
+
+Returns: `string` new string of transformed characters
+
+### `where`
+Create a new string containing only the characters for which a function returns a truthy value <br>
+Parameters:
+- `string str`: String
+- `function fn`: Function called with `(char)` for each character
+
+Returns: `string` new string for which `fn` returned truthy
 
 # `array`
 
