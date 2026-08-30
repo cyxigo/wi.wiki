@@ -15,7 +15,7 @@ We want that `x` variable to be used from `a.wi`. So, we **require** a `b.wi` fi
 ```scala
 // a.wi
 b := require "b.wi";
-print(b.x); // 10
+puts(b.x); // 10
 ```
 So when we write `b := require "b.wi";`, we tell Wi to:
 - Load file `b.wi` and execute it.
