@@ -27,8 +27,8 @@ obj_a := object {
 
 a := new obj_a;
 
-print(obj_a.x); // <array 0x55caf51ae8b0>
-print(a.x); // <array 0x55caf51ae8b0> ...Huh?!
+puts(obj_a.x); // <array 0x55caf51ae8b0>
+puts(a.x); // <array 0x55caf51ae8b0> ...Huh?!
 
 a.x->add(1); // <--- BAD!!! obj_a.x is now [1] too!!
 ```
@@ -73,14 +73,14 @@ You can not worry about strings since they're immutable and stuff, but you need 
 array1 := [1, 2, 3];
 array2 := array1->copy();
 
-print(array1); // <array 0x5642ae2a8940>
-print(array2); // <array 0x5642ae2a89a0> <--- Different!
+puts(array1); // <array 0x5642ae2a8940>
+puts(array2); // <array 0x5642ae2a89a0> <--- Different!
 
 map1 := { "x": 10 };
 map2 := map1->copy();
 
-print(map1); // <map 0x5600da265e50>
-print(map2); // <map 0x5600da265e90> <--- Different!
+puts(map1); // <map 0x5600da265e50>
+puts(map2); // <map 0x5600da265e90> <--- Different!
 ```
 
 # Why?
@@ -96,8 +96,8 @@ And both of them are **reference types** – Wi compares them by reference, not 
 a := [1, 2, 3];
 b := [1, 2, 3];
 
-print(a == b); // false
-print(equals(a, b)); // true
+puts(a == b); // false
+puts(equals(a, b)); // true
 ```
 You may notice though that strings are an exception. That's because Wi does something called **string interning** – strings with the same contents are also the same boxes in memory.
 
