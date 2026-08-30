@@ -84,9 +84,9 @@ I won't talk much about binary math here because you should know or should learn
 # Length
 Length operator `#` is used to get the length of an indexable value (strings, arrays, and maps):
 ```scala
-print(#[1, 2, 3]); // 3
-print(#"string"); // 6
-print(#{ "x": 10, "y": 20 }); // 2
+puts(#[1, 2, 3]); // 3
+puts(#"string"); // 6
+puts(#{ "x": 10, "y": 20 }); // 2
 ```
 
 # Call
@@ -142,8 +142,8 @@ bob := new obj_person {
     name: "Bob";
 };
 
-print(alice.name); // Alice
-print(bob.name);   // Bob
+puts(alice.name); // Alice
+puts(bob.name);   // Bob
 ```
 `new` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
 
