@@ -14,7 +14,7 @@ wi --version
 # Hello World
 Create a new file and name it `hello.wi`, then, in file, type simply:
 ```scala
-print("Hello, World!");
+puts("Hello, World!");
 ```
 Run it with:
 ```bash
