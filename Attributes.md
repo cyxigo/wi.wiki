@@ -50,14 +50,14 @@ f := |x @unused| => {
 Mark variable as deprecated and warn on every use
 ```scala
 x @deprecated := "hi";
-print(x);
+puts(x);
 ```
 ```
 compile warning: use of deprecated variable x
    | 
- 2 | print(x);
-   |       ^
-   --> file.wi:2:7
+ 2 | puts(x);
+   |      ^
+   --> file.wi:2:6
 hi
 ```
 
