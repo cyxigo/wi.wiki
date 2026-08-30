@@ -68,15 +68,15 @@ runtime error: array index out of range: 0
 Map is a non-linear collection of key-value pairs. Access values with `[key]`:
 ```scala
 m := { "x": 10 };
-print(m["x"]); // 10
+puts(m["x"]); // 10
 
 m["y"] = 20;
-print(m["y"]); // 20
+puts(m["y"]); // 20
 ```
 Accessing a key that does not exist will cause a runtime error:
 ```scala
 m := {};
-print(m["x"]);
+puts(m["x"]);
 ```
 ```
 runtime error: map has no key x
