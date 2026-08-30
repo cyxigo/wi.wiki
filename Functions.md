@@ -49,7 +49,7 @@ Every function **returns** some value. Think of returning a value as the answer.
 f := |x| => {
 };
 
-print(f(10));
+puts(f(10));
 ```
 We would see:
 ```
@@ -61,7 +61,7 @@ f := |x| => {
     return x;
 };
 
-print(f(10));
+puts(f(10));
 ```
 Now when we call our `f`, it answers with `x`, its parameter, and since we passed `10` into `x` we see:
 ```
@@ -75,7 +75,7 @@ f := |x| => {
         return;
     }
 
-    print(x);
+    puts(x);
 };
 
 f(4);
@@ -90,11 +90,11 @@ In this example, if the passed argument is 4, we won't print it. This program wi
 You can also make one-line functions that implicitly return a value! Let's say we have a function called `add` and we want it to do exactly what it should do – add two numbers:
 ```scala
 add := |a, b| => a + b;
-print(add(2, 2)); // 4
+puts(add(2, 2)); // 4
 ```
 Or another example:
 ```scala
-say_hi := |name| => print("Hi ${name}!");
+say_hi := |name| => puts("Hi ${name}!");
 say_hi("Bob"); // Hi Bob!
 ```
 As I said earlier function's body is optional exactly because of this, pretty useful when you know function can be boiled down to exactly one simple line.
@@ -112,7 +112,7 @@ factorial := |n| => {
     return n * factorial(n - 1);
 };
 
-print(factorial(5)); // 120
+puts(factorial(5)); // 120
 ```
 Let's analyze what's happening here.
 
