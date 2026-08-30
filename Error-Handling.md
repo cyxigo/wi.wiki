@@ -5,17 +5,22 @@ While you were reading, my dear friend, you may have noticed `compile` and `runt
 # `try`
 
 What if you know some code **can** cause a runtime error? For example:
+
 ```scala
 select := |n, ...args| => args[n];
 puts(select(2));
 ```
+
 This **will** cause a runtime error:
+
 ```
 runtime error: array index out of range: 2
    --> file.wi:2 in select()
    --> file.wi:5 in main function
 ```
+
 But we can use a handy built-in function called `try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
+
 ```scala
 select := |n, ...args| => args[n];
 result := try(select, 2);
@@ -26,12 +31,15 @@ if (!result.ok) {
     puts(result.value);
 }
 ```
+
 `try` returns an object with fields `ok`, `value`, and `error`:
+
 - `ok`: a boolean value, `true` if no errors or `false` otherwise
 - `value`: function's returned value or `null` if any error occurred
 - `error`: error message, what **actually** has happened
 
 Another example:
+
 ```scala
 select := |n, ...args| => args[n];
 result := try(select, 2);
@@ -42,18 +50,22 @@ if (!result.ok) {
     puts(result.value);
 }
 ```
+
 We'd get:
+
 ```
 oops! this happened:
 array index out of range: 2
 ```
+
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
+
 ```scala
 select := |n, ...args| => try(|x| => args[x], n).value || -1;
 puts(select(2)); // -1
 puts(select(2, 3, 4, 5)); // 5
 ```
 
-Of course, this is all examples, `try` catches **any** runtime error. 
+Of course, this is all examples, `try` catches **any** runtime error.
 
 Next: [Require](https://github.com/cyxigo/wi/wiki/Require)

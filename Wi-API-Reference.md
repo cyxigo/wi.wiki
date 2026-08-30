@@ -7,14 +7,18 @@ If you're using Wi API to create a library, your library must have an entry poin
 ## Macros
 
 ### `WI_API`
+
 Expands to:
+
 - `#ifdef _WIN32`: `__declspec(dllexport)`
 - `#else`: `   `
 
 Used to mark all public API functions
 
 ### `WI_FOREIGN_INIT`
+
 Expands to:
+
 - `#ifdef _WIN32`: `__declspec(dllexport)`
 - `#else`: `   `
 
@@ -23,106 +27,137 @@ Used to mark foreign library entry point (`wi_foreign_init`)
 ## Types
 
 ### `wi_real`
+
 Wi's number type
 
 ### `wi_object`
+
 Opaque Wi object handle
 
 ### `wi_state`
+
 Opaque Wi state handle
 
 ### `wi_run_result`
+
 The result of running Wi code
+
 - `WI_RUN_OK`: No errors occurred
 - `WI_RUN_ERROR`: A runtime error or a compile error occurred, also used when out of memory
 - `WI_RUN_ABORT`: Execution was aborted early via `wi_state_abort`
 
 ### `wi_print_fn(const char* format, ...)`
+
 Callback to print... something. Used by Wi for standard/error output printing
 
 ### `wi_on_compile_fn(wi_state* state)`
+
 Function called right after a successful compilation of a script. <br>
 Use example: print all warnings
 
 ### `wi_load_require_fn(wi_state* state, const char* path)`
+
 Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example). <br>
 Must return Wi code
 
 ### `wi_require_exists_fn(wi_state* state, const char* path)`
+
 Function used to check whether a `require`d file exists, called at compile time. <br>
 Must return whether a file exists
 
 ### `wi_foreign_fn(wi_state* state, int arg_count)`
+
 Foreign (C) function pointer, called from Wi scripts
 
 ### `wi_userdata_finalizer_fn(void* data)`
+
 Userdata finalizer - function called when the userdata gets collected by GC
 
 ## Functions
 
 ### `wi_new_state`
+
 Create a new Wi state instance <br>
 Parameters:
+
 - `wi_conf conf`: Wi configuration, see `wi_conf.h` for more
 
 Returns: `wi_state*` Created Wi state instance
 
 ### `wi_delete_state`
+
 Delete a Wi state instance and free all associated memory <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_tune_gc`
+
 Tune the garbage collector's generational thresholds. Call right after `wi_new_state`, before any `wi_state_run`. For default settings, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#constants) <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `size_t min_heap`: Total heap size before the first major collection
 - `size_t heap_grow_factor`: Heap growth factor per major collection
 - `size_t young_max`: Young generation size before a minor collection
 
 ### `wi_state_was_eof_error`
+
 Checks if the last compile error occurred at **EOF** <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
 ### `wi_state_set_callbacks`
+
 Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions <br>
+
 - `wi_state* state`: Wi state instance
 - `wi_print_fn out_fn`: Standard output callback
 - `wi_print_fn error_fn`: Error output callback
 - `wi_on_compile_fn on_compile_fn`: On compile callback
 - `wi_load_require_fn load_require_fn`: Load require callback
-- `wi_require_exists_fn require_exists_fn`: Require existence check 
+- `wi_require_exists_fn require_exists_fn`: Require existence check
 
 ### `wi_state_set_args`
+
 Set the command line arguments that will be available to Wi scripts via `os.args` <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int argc`: Number of arguments
 - `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behaviour)
 
 ### `wi_state_error`
+
 Throw a runtime error in the state <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* format`: `printf` format string
 - `...`: Format arguments
 
 ### `wi_state_abort`
+
 Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run`. Must only be called while a script is running (e.g., from a foreign (C) function). Calling it outside `wi_state_run` is undefined behavior <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_interrupt`
+
 Request the state to stop execution as soon as possible, returning `WI_RUN_ABORT` from `wi_state_run`. In contrast to `wi_state_abort`, this function is safe to call asynchronously (e.g., from a signal handler or another thread) <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_run`
+
 Execute Wi code <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* file_path`: Path to the script, used for error messages
 - `const char* src`: Code string
@@ -130,19 +165,25 @@ Parameters:
 Returns: `wi_run_result` Run result
 
 ### `wi_def_std`
+
 Define the standard library (**STD**) in a state <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_def_stm`
+
 Define the standard method library (**STM**) in a state - methods for builtin types: <br>
 `string`, `array`, `map`. Only reachable via the `->` method-call operator <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_def_foreign`
+
 Define a foreign (C) function in the state <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* name`: Function name
 - `wi_foreign_fn fn`: Pointer to the C function implementation
@@ -150,40 +191,50 @@ Parameters:
 - `bool is_variadic`: Whether function is variadic or not
 
 ### `wi_def_object`
+
 Define an object in the state (global) <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* name`: Object name
 
 Returns: `wi_object*` Pointer to the created object
 
 ### `wi_object_set_real`
+
 Set a real field on an object <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_object* object`: Target object
 - `const char* name`: Field name
 - `wi_real real`: Value to set
 
 ### `wi_object_set_bool`
+
 Set a boolean field on an object <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_object* object`: Target object
 - `const char* name`: Field name
 - `bool boolean`: Value to set
 
 ### `wi_object_set_string`
+
 Set a string field on an object <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_object* object`: Target object
 - `const char* name`: Field name
 - `const char* string`: Value to set
 
 ### `wi_object_set_userdata`
+
 Set userdata as a field on an object <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_object* object`: Target object
 - `const char* field_name`: Field name
@@ -192,8 +243,10 @@ Parameters:
 - `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
 
 ### `wi_object_set_foreign`
+
 Set a foreign (C) function as a field on an object <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_object* object`: Target object
 - `const char* name`: Field name
@@ -202,23 +255,29 @@ Parameters:
 - `bool is_variadic`: Whether function is variadic or not
 
 ### `wi_find_function`
+
 Find a **global** function and push it onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char *name`: Function name
 
 Returns: `bool`
 
 ### `wi_call`
+
 Call a Wi function that is **at the stack top** <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `uint8_t arg_count`: Argument count
 - `bool drop`: Whether to leave the return value at the stack or not
 
 ### `wi_pcall`
+
 Call a Wi function that is **at the stack top**; is protected <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `uint8_t arg_count`: Argument count
 - `bool drop`: Whether to leave the return value at the stack or not
@@ -227,99 +286,129 @@ Parameters:
 Returns: `bool`
 
 ### `wi_is_real`
+
 Check if the value at the stack top is a real value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
 ### `wi_is_null`
+
 Check if the value at the stack top is a null value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
 ### `wi_is_bool`
+
 Check if the value at the stack top is a boolean value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
 ### `wi_is_string`
+
 Check if the value at the stack top is a string value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
 ### `wi_is_userdata`
+
 Check if the value at the stack top is userdata <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `bool`
 
 ### `wi_push_real`
+
 Push a real value onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_real real`: Real
 
 ### `wi_push_null`
+
 Push a null value onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_push_bool`
+
 Push a boolean value onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `bool boolean`: Boolean
 
 ### `wi_push_string`
+
 Push a string value onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
 
 ### `wi_push_userdata`
+
 Push userdata onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
 - `void* userdata`: Pointer to userdata
 - `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
 
 ### `wi_drop`
+
 Drop a value from the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_pop_real`
+
 Pop a real value from the stack with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `wi_real`
 
 ### `wi_pop_null`
+
 Pop a null value from the stack with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 ### `wi_pop_bool`
+
 Pop a boolean value from the stack with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
 ### `wi_pop_string`
+
 Pop a string value from the stack with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int* count`: Optional pointer to store the string byte count, can be `NULL`
 - `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
@@ -327,53 +416,67 @@ Parameters:
 Returns: `char*`
 
 ### `wi_pop_userdata`
+
 Pop userdata from the stack with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `void*`
 
 ### `wi_arg_is_real`
+
 Check if argument is a real value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool`
 
 ### `wi_arg_is_null`
+
 Check if argument is a null value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool`
 
 ### `wi_arg_is_bool`
+
 Check if argument is a boolean value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool`
 
 ### `wi_arg_is_string`
+
 Check if argument is a string value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool`
 
 ### `wi_arg_is_function`
+
 Check if argument is a function value <br>
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 ### `wi_arg_is_userdata`
+
 Check if argument is userdata <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 - `const char* name`: Userdata name, used for type-checking
@@ -381,30 +484,38 @@ Parameters:
 Returns: `bool`
 
 ### `wi_arg_real`
+
 Get a real argument with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `wi_real` Real argument
 
 ### `wi_arg_null`
+
 Type-check if argument is a null value <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 ### `wi_arg_bool`
+
 Get a boolean argument with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool` Boolean argument
 
 ### `wi_arg_string`
+
 Get a string argument with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 - `int* count`: Optional pointer to store the string byte count, can be `NULL`
@@ -413,18 +524,22 @@ Parameters:
 Returns: `char*` String argument
 
 ### `wi_arg_function`
+
 Check if argument is a function, check it's arity, and push it onto the stack <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 - `uint8_t arity`: Function arity
 
 ### `wi_arg_userdata`
+
 Get userdata argument with type-checking <br>
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
-- `const char* name`:  Userdata name, used for type-checking
+- `const char* name`: Userdata name, used for type-checking
 
 Returns: `void*` Userdata argument
 
@@ -433,14 +548,17 @@ Returns: `void*` Userdata argument
 ## Macros
 
 ### `WI_VERSION_STRING`
+
 Expands to: `"8.2.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
+
 Expands to: `"%.15g"` <br>
 Format that Wi uses to print any real
 
 ### `WI_DEFAULT_CONF`
+
 Expands to: `0` <br>
 Default configuration (all flags disabled)
 
@@ -468,7 +586,9 @@ Default configuration (all flags disabled)
 ## Types
 
 ### `wi_conf_flag`
+
 Configuration flags for the Wi state
+
 - `WI_CONF_PRINT_CODE`: Print bytecode after compilation
 - `WI_CONF_STRESS_GC`: Run garbage collection on every allocation
 - `WI_CONF_LOG_GC`: Log garbage collection
@@ -476,19 +596,24 @@ Configuration flags for the Wi state
 - `WI_CONF_REPL`: Set Wi in REPL mode
 
 ### `wi_conf`
+
 Configuration bitmask type
 
 ## Functions
 
 ### `wi_conf_set`
+
 Set a configuration flag <br>
 Parameters:
+
 - `wi_conf* conf`: Configuration bitmask
 - `wi_conf_flag flag`: Configuration flag
 
 ### `wi_conf_is_set`
+
 Check if a configuration flag is set <br>
 Parameters:
+
 - `wi_conf* conf`: Configuration bitmask
 - `wi_conf_flag flag`: Configuration flag
 

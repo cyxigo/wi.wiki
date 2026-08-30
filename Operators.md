@@ -5,7 +5,9 @@ Operators let you do specific operations on a pair of values (or a single value)
 (If you thought about `:=`, well, technically it's a **statement**, not an operator!)
 
 # Expressions
+
 Before we start, we need to talk about something called **expressions**. Every value itself and the results of operators are expressions, so:
+
 - `[1, 2, 3]` – this is **array literal expression**.
 - `1.0` – this is **real literal expression**.
 - `2 + 2` – this is **binary term expression**.
@@ -14,13 +16,16 @@ Before we start, we need to talk about something called **expressions**. Every v
 This works with any value type, including functions and objects (we haven't talked about them yet but remember this part) too.
 
 # Assignment
+
 As you've read in [Variables](https://github.com/cyxigo/wi/wiki/Variables), this operator modifies the variable.
+
 ```scala
 a := 10;
 a = 20; // a is now 20
 ```
 
-# Arithmetic 
+# Arithmetic
+
 ```scala
 10 + 5; // 15 (addition)
 10 - 5; // 5 (subtraction)
@@ -39,39 +44,50 @@ a = 20; // a is now 20
 ```
 
 # Logical
+
 `&&` means logical AND – the result is truthy **if and only if** both operands are truthy.
+
 ```scala
 true && false; // false
 true && true; // true
 false && true; // false
 false && false; // false
 ```
+
 `||` means logical OR – the result is truthy **if and only if** at least one of operands is truthy.
+
 ```scala
 true || false; // true
 true || true; // true
 false || true; // true
 false || false; // false
 ```
+
 `!` means logical NOT – the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
+
 ```scala
 !true; // false
 !false; // true
 !0; // true
 !1; // false
 ```
+
 These operators work on comparison expressions because comparison results in a boolean value:
+
 ```scala
 !(10 == 10); // false
 !(10 != 10); // true
 (1 > 2) && (2 >= 2); // false
 (1 < 2) || (2 <= 2); // true
 ```
+
 It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` is falsy – everything else is truthy.
 
 # Bitwise
+
 Bitwise operators work on the **binary representation** of numbers. They operate on the individual bits (0s and 1s).
 I won't talk much about binary math here because you should know or should learn about it yourself – it isn't **that** important to Wi programming.
+
 ```scala
 5 | 3; // 7 (bitwise OR)
 5 ^ 3; // 6 (bitwise XOR)
@@ -82,7 +98,9 @@ I won't talk much about binary math here because you should know or should learn
 ```
 
 # Length
+
 Length operator `#` is used to get the length of an indexable value (strings, arrays, and maps):
+
 ```scala
 puts(#[1, 2, 3]); // 3
 puts(#"string"); // 6
@@ -90,13 +108,17 @@ puts(#{ "x": 10, "y": 20 }); // 2
 ```
 
 # Call
+
 Call operator `()` is used to call functions. We'll talk about them soon. It accepts arguments separated by `,`:
+
 ```scala
 my_function(arg1, arg2);
 ```
 
 # Subscript
+
 Subscript operator `[]` is used to access elements of collections – strings, arrays and maps.
+
 ```scala
 [1, 2, 3][0]; // 1
 "Hello"[0]; // H
@@ -104,31 +126,42 @@ Subscript operator `[]` is used to access elements of collections – strings, a
 ```
 
 # Field
+
 The field operator `.` is used to access fields of an object.
+
 ```scala
 obj.x = 10;
 obj.x; // 10
 ```
 
 # Invoke
+
 The invocation operator `->` is used to call a method on an object and pass object as the first argument. So instead of:
+
 ```scala
 obj.method(obj, argument);
 ```
+
 You write:
+
 ```scala
 obj->method(argument);
 ```
+
 It also works with built-in types:
+
 ```scala
 "string"->sub(1, 4); // tri
 [10]->count(); // 1
 { "a": 1, "b": 2 }->keys(); // ["a", "b"]
 ```
+
 Everything about objects and methods will make more sense later after you read about them.
 
 # `new`
+
 The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
+
 ```scala
 obj_person := object {
     name: "";
@@ -145,39 +178,40 @@ bob := new obj_person {
 puts(alice.name); // Alice
 puts(bob.name);   // Bob
 ```
+
 `new` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
 
 Full precedence table, from **tightest** to **loosest**:
-| Precedence | Operator   | Description           | Associativity   |
+| Precedence | Operator | Description | Associativity |
 | ---------- | ---------- | --------------------- | --------------- |
-| 1          | `a()`      | Function call         | Left-to-right → |
-|            | `a[]`      | Subscript             |                 |
-|            | `a.b`      | Field access          |                 |
-|            | `a->b()`   | Method invoke         |                 |
-| 2          | `#a`       | Length                | Right-to-left ← |
-|            | `-a`       | Negation              |                 |
-|            | `~a`       | Bitwise NOT           |                 |
-|            | `!a`       | Logical NOT           |                 |
-|            | `new a`    | Cloning               |                 |
-| 3          | `a ** b`   | Power                 | Right-to-left ← |
-| 4          | `a * b`    | Multiplication        | Left-to-right → |
-|            | `a / b`    | Division              |                 |
-|            | `a % b`    | Modulo                |                 |
-| 5          | `a + b`    | Addition              | Left-to-right → |
-|            | `a - b`    | Subtraction           |                 |
-| 6          | `a >> b`   | Bitwise right shift   | Left-to-right → |
-|            | `a << b`   | Bitwise left shift    |                 |
-| 7          | `a & b`    | Bitwise AND           | Left-to-right → |
-| 8          | `a ^ b`    | Bitwise XOR           | Left-to-right → |
-| 9          | `a \| b`   | Bitwise OR            | Left-to-right → |
-| 10         | `a > b`    | Greater than          | Left-to-right → |
-|            | `a >= b`   | Greater than or equal |                 |
-|            | `a < b`    | Less than             |                 |
-|            | `a <= b`   | Less than or equal    |                 |
-| 11         | `a == b`   | Equality              | Left-to-right → |
-|            | `a != b`   | Inequality            |                 |
-| 12         | `a && b`   | Logical AND           | Left-to-right → |
-| 13         | `a \|\| b` | Logical OR            | Left-to-right → |
-| 14         | `a = b`    | Assignment            | Right-to-left ← |
+| 1 | `a()` | Function call | Left-to-right → |
+| | `a[]` | Subscript | |
+| | `a.b` | Field access | |
+| | `a->b()` | Method invoke | |
+| 2 | `#a` | Length | Right-to-left ← |
+| | `-a` | Negation | |
+| | `~a` | Bitwise NOT | |
+| | `!a` | Logical NOT | |
+| | `new a` | Cloning | |
+| 3 | `a ** b` | Power | Right-to-left ← |
+| 4 | `a * b` | Multiplication | Left-to-right → |
+| | `a / b` | Division | |
+| | `a % b` | Modulo | |
+| 5 | `a + b` | Addition | Left-to-right → |
+| | `a - b` | Subtraction | |
+| 6 | `a >> b` | Bitwise right shift | Left-to-right → |
+| | `a << b` | Bitwise left shift | |
+| 7 | `a & b` | Bitwise AND | Left-to-right → |
+| 8 | `a ^ b` | Bitwise XOR | Left-to-right → |
+| 9 | `a \| b` | Bitwise OR | Left-to-right → |
+| 10 | `a > b` | Greater than | Left-to-right → |
+| | `a >= b` | Greater than or equal | |
+| | `a < b` | Less than | |
+| | `a <= b` | Less than or equal | |
+| 11 | `a == b` | Equality | Left-to-right → |
+| | `a != b` | Inequality | |
+| 12 | `a && b` | Logical AND | Left-to-right → |
+| 13 | `a \|\| b` | Logical OR | Left-to-right → |
+| 14 | `a = b` | Assignment | Right-to-left ← |
 
 Next: [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
