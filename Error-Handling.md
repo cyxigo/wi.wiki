@@ -7,7 +7,7 @@ While you were reading, my dear friend, you may have noticed `compile` and `runt
 What if you know some code **can** cause a runtime error? For example:
 ```scala
 select := |n, ...args| => args[n];
-print(select(2));
+puts(select(2));
 ```
 This **will** cause a runtime error:
 ```
@@ -21,9 +21,9 @@ select := |n, ...args| => args[n];
 result := try(select, 2);
 
 if (!result.ok) {
-    print("oops!");
+    puts("oops!");
 } else {
-    print(result.value);
+    puts(result.value);
 }
 ```
 `try` returns an object with fields `ok`, `value`, and `error`:
@@ -37,9 +37,9 @@ select := |n, ...args| => args[n];
 result := try(select, 2);
 
 if (!result.ok) {
-    print("oops! this happened:", result.error);
+    puts("oops! this happened:", result.error);
 } else {
-    print(result.value);
+    puts(result.value);
 }
 ```
 We'd get:
@@ -50,8 +50,8 @@ array index out of range: 2
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
 ```scala
 select := |n, ...args| => try(|x| => args[x], n).value || -1;
-print(select(2)); // -1
-print(select(2, 3, 4, 5)); // 5
+puts(select(2)); // -1
+puts(select(2, 3, 4, 5)); // 5
 ```
 
 Of course, this is all examples, `try` catches **any** runtime error. 
