@@ -23,7 +23,7 @@ o := object {
 };
 
 o.x = 1;
-print(o.x); // 1
+puts(o.x); // 1
 ```
 
 # Methods
@@ -59,8 +59,8 @@ alice.name = "Alice";
 bob := new obj_person;
 bob.name = "Bob";
 
-print(alice.name); // Alice
-print(bob.name);   // Bob
+puts(alice.name); // Alice
+puts(bob.name);   // Bob
 ```
 You may notice the `obj_` prefix here. Wi has a convention that every object intended to be used as a template should start with `obj_`, to avoid confusion between the template and its clones. <br>
 
@@ -87,7 +87,7 @@ And of course, cloning works with methods too:
 obj_person := object {
     name: "";
     greet: |self| => {
-        print("Hello ${self.name}!");
+        puts("Hello ${self.name}!");
     }; 
 };
 
@@ -121,7 +121,7 @@ obj_address := object {
 obj_person := new obj_contact, obj_address {
     name: "";
     show_info: |self| => {
-        print("${self.name} lives in ${self.city}, email: ${self.email}");
+        puts("${self.name} lives in ${self.city}, email: ${self.email}");
     };
 };
 
