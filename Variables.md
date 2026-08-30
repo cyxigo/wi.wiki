@@ -33,9 +33,9 @@ For example:
     a := 10;
 }
 
-print(a);
+puts(a);
 ```
-`a` is called a **local variable**. This will cause a runtime error because `print(a)` is not in the same scope as `a` itself – it simply does not exist there.
+`a` is called a **local variable**. This will cause a runtime error because `puts(a)` is not in the same scope as `a` itself – it simply does not exist there.
 
 # Global scope
 Any variable defined at the **top-level code** (outside any block) is a **global variable** and can be accessed by any scope:
@@ -43,7 +43,7 @@ Any variable defined at the **top-level code** (outside any block) is a **global
 x := 10;
 
 {
-    print(x); // 10
+    puts(x); // 10
 }
 ```
 
@@ -82,10 +82,10 @@ a := 10;
 
 {
     a := 20;
-    print(a); // 20
+    puts(a); // 20
 }
 
-print(a); // 10, unchanged
+puts(a); // 10, unchanged
 ```
 
 Next: [Operators](https://github.com/cyxigo/wi/wiki/Operators)
