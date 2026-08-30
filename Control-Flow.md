@@ -8,25 +8,25 @@ Control flow is used to decide what blocks of code will execute and how many tim
 The simplest statement: if condition is truthy – execute a statement; if not – don't.
 ```scala
 if (1 < 0) {
-    print("Won't execute");
+    puts("Won't execute");
 }
 ```
 But we can also provide an `else` clause. **If** condition of `if` is not truthy, the `else` branch executes:
 ```scala
 if (1 < 0) {
-    print("Won't execute");
+    puts("Won't execute");
 } else {
-    print("This will execute");
+    puts("This will execute");
 }
 ```
 You can also combine `else` with `if`, because both `if` and `else` expect a statement:
 ```scala
 if (1 < 0) {
-    print("Won't execute");
+    puts("Won't execute");
 } else if (1 > 0) {
-    print("This will execute");
+    puts("This will execute");
 } else {
-    print("Won't execute");
+    puts("Won't execute");
 }
 ```
 You can create many branches with this.
@@ -37,7 +37,7 @@ The simplest looping statement: **while** condition is truthy, execute the state
 i := 0;
 
 while (i < 10) {
-    print(i);
+    puts(i);
     i = i + 1;
 }
 ```
@@ -65,7 +65,7 @@ for (initializer; condition; increment)
 For example, our `while` example can be written as a `for` statement more gracefully:
 ```scala
 for (i := 0; i < 10; i = i + 1) {
-    print(i);
+    puts(i);
 }
 ```
 Will print:
@@ -90,7 +90,7 @@ You can use `for` to go through array elements:
 a := [1, 2, 3, 4];
 
 for (i := 0; i < #a; i = i + 1) {
-    print(a[i]);
+    puts(a[i]);
 }
 ```
 Will print:
@@ -109,7 +109,7 @@ for (i := 0; i < 10; i = i + 1) {
         break;
     }
 
-    print(i);
+    puts(i);
 }
 ```
 Will print only:
@@ -128,7 +128,7 @@ for (i := 0; i < 10; i = i + 1) {
         continue;
     }
 
-    print(i);
+    puts(i);
 }
 ```
 Will print:
@@ -143,6 +143,6 @@ Will print:
 8
 9
 ```
-See? It didn't execute `print(i);` because we decided that **if `i` is 4**, we start a new iteration.
+See? It didn't execute `puts(i);` because we decided that **if `i` is 4**, we start a new iteration.
 
 Next: [Functions](https://github.com/cyxigo/wi/wiki/Functions)
