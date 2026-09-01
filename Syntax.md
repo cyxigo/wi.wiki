@@ -14,14 +14,6 @@ And block comments start with `/*` and end with `*/`:
 /* This is an amazing block comment. */
 ```
 
-# Keywords (Reserved words)
-
-Wi has only **14** keywords:
-
-```scala
-if else null true false while for break continue return new object require load
-```
-
 # Names
 
 Names in Wi can include `_`, and numbers:
@@ -32,9 +24,39 @@ abc123
 _1name
 super_duper_ultra_long_name_in_snake_case
 THIS_IS_ALL_CAPS
-camelCase
-PascalCase
+camelCaseIsBad
+PascalCaseIsEvenWorse
 ```
+
+# Keywords (Reserved words)
+
+**Keywords** (or **reserved words**) are words that are reserved for Wi and you can't use them! Wi has only **14** keywords:
+
+<div>
+<table>
+    <tr>
+        <td>if</td>
+        <td>else</td>
+        <td>null</td>
+        <td>true</td>
+        <td>false</td>
+    </tr>
+    <tr>
+        <td>while</td>
+        <td>for</td>
+        <td>break</td>
+        <td>continue</td>
+        <td>return</td>
+    </tr>
+    <tr>
+        <td>new</td>
+        <td>object</td>
+        <td>require</td>
+        <td>load</td>
+        <td></td>
+    </tr>
+</table>
+</div>
 
 # Blocks
 
