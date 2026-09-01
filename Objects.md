@@ -58,6 +58,7 @@ It's not only easier to write `->`, it's also faster in execution.
 
 We talked about how Wi relies on **cloning**, and we talked about the `new` operator earlier. Now it all comes together. But in case you forgot:
 
+> [!IMPORTANT]
 > The new operator is used to clone an object. It creates a new object that is a copy of the original.
 
 Here's an example:
@@ -77,8 +78,7 @@ puts(alice.name); // Alice
 puts(bob.name);   // Bob
 ```
 
-You may notice the `obj_` prefix here. Wi has a convention that every object intended to be used as a template should start with `obj_`, to avoid confusion between the template and its clones. <br>
-
+You may notice the `obj_` prefix here. Wi has a convention that every object intended to be used as a template should start with `obj_`, to avoid confusion between the template and its clones.  
 But writing:
 
 ```scala
