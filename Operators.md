@@ -2,7 +2,8 @@
 
 Operators let you do specific operations on a pair of values (or a single value) and result in a new value. By now (if you read everything in order) you've seen two operators: `=` and `[]`. But there are way more! Let's go through each category.
 
-(If you thought about `:=`, well, technically it's a **statement**, not an operator!)
+> [!NOTE]
+> If you thought about `:=`, well, technically it's a **statement**, not an operator!
 
 # Expressions
 
