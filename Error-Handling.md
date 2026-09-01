@@ -66,6 +66,10 @@ puts(select(2)); // -1
 puts(select(2, 3, 4, 5)); // 5
 ```
 
-Of course, this is all examples, `try` catches **any** runtime error.
+> [!NOTE]
+> If you didn't understand this cool looking one-liner: since `try` sets `value` to `null` on error AND `null` is falsy we can use `||` (logical OR) to enforce some default value in case of an error! In this case it's `-1`.
+
+> [!TIP]
+> You can even do cool stuff like combining [`error`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#error) with `try`! Surely this will come in handy...
 
 Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
