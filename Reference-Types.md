@@ -67,7 +67,6 @@ obj_a := object {
     x: [];
 };
 
-// You can also add parameters to set fields as and much more to these!
 new_a := || => new obj_a {
     x: [];
 };
@@ -80,6 +79,31 @@ a1.x->add(1); // Amazing! obj_a is untouched!
 a2.x->add(2); // Amazing!! obj_a is untouched!
 a3.x->add(3); // Amazing!!! obj_a is untouched!
 ```
+
+This is a pretty simple example but of course you can do much more with constructor functions! For example, adding some behavior or parameters to set fields as:
+```scala
+obj_a := object {
+    x: 0;
+};
+
+new_a := |x| => {
+    puts("obj_a created with x: ${x}!");
+    return new obj_a {
+        x: x;
+    };
+};
+
+a1 := new_a(1); // obj_a created with x: 1!
+a2 := new_a(2); // obj_a created with x: 2!
+a3 := new_a(3); // obj_a created with x: 3!
+
+puts(a1.x); // 1
+puts(a2.x); // 2
+puts(a3.x); // 3
+```
+
+> [!TIP]
+> You should almost always use constructor functions. They are much safer and flexible. If your object later gets a field that is a reference type you can just modify constructor function to include the new behavior, avoiding TONS of code update.
 
 You can not worry about strings since they're immutable and stuff, but you need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard library offers us `copy` functions for arrays and maps:
 
