@@ -29,7 +29,8 @@ So when we write `b := require "b.wi";`, we tell Wi to:
 - Store its global variables into a new object named `b`.
 - Store that object into a variable!
 
-It's also worth mentioning that the created object is cached, meaning when you require one script multiple times, you get the **same object**.
+> [!IMPORTANT]
+> It's also worth mentioning that the created object is cached, meaning when you require one script multiple times, you get the **same object**. That's because Wi runs a script only **one** time and then caches it.
 
 And you can do this:
 
