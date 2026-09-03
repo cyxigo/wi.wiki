@@ -11,6 +11,7 @@ If you're using Wi API to create a library, your library must have an entry poin
 Expands to:
 
 - `#ifdef _WIN32`: `__declspec(dllexport)`
+- `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
 - `#else`: `   `
 
 Used to mark all public API functions
@@ -20,6 +21,7 @@ Used to mark all public API functions
 Expands to:
 
 - `#ifdef _WIN32`: `__declspec(dllexport)`
+- `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
 - `#else`: `   `
 
 Used to mark foreign library entry point (`wi_foreign_init`)
@@ -549,7 +551,7 @@ Returns: `void*` Userdata argument
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"8.2.0-beta"` <br>
+Expands to: `"8.3.0-beta"` <br>
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -567,7 +569,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `8`        |                                                                         |
-|                     | `WI_VERSION_MINOR`       | `2`        |                                                                         |
+|                     | `WI_VERSION_MINOR`       | `3`        |                                                                         |
 |                     | `WI_VERSION_PATCH`       | `0`        |                                                                         |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
