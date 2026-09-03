@@ -54,17 +54,17 @@ Callback to print... something. Used by Wi for standard/error output printing
 
 ### `wi_on_compile_fn(wi_state* state)`
 
-Function called right after a successful compilation of a script. <br>
+Function called right after a successful compilation of a script.  
 Use example: print all warnings
 
 ### `wi_load_require_fn(wi_state* state, const char* path)`
 
-Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example). <br>
+Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example).  
 Must return Wi code
 
 ### `wi_require_exists_fn(wi_state* state, const char* path)`
 
-Function used to check whether a `require`d file exists, called at compile time. <br>
+Function used to check whether a `require`d file exists, called at compile time.  
 Must return whether a file exists
 
 ### `wi_foreign_fn(wi_state* state, int arg_count)`
@@ -79,7 +79,7 @@ Userdata finalizer - function called when the userdata gets collected by GC
 
 ### `wi_new_state`
 
-Create a new Wi state instance <br>
+Create a new Wi state instance  
 Parameters:
 
 - `wi_conf conf`: Wi configuration, see `wi_conf.h` for more
@@ -88,14 +88,14 @@ Returns: `wi_state*` Created Wi state instance
 
 ### `wi_delete_state`
 
-Delete a Wi state instance and free all associated memory <br>
+Delete a Wi state instance and free all associated memory  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_tune_gc`
 
-Tune the garbage collector's generational thresholds. Call right after `wi_new_state`, before any `wi_state_run`. For default settings, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#constants) <br>
+Tune the garbage collector's generational thresholds. Call right after `wi_new_state`, before any `wi_state_run`. For default settings, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#constants)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -105,7 +105,7 @@ Parameters:
 
 ### `wi_state_was_eof_error`
 
-Checks if the last compile error occurred at **EOF** <br>
+Checks if the last compile error occurred at **EOF**  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -114,7 +114,7 @@ Returns: `bool`
 
 ### `wi_state_set_callbacks`
 
-Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions <br>
+Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions
 
 - `wi_state* state`: Wi state instance
 - `wi_print_fn out_fn`: Standard output callback
@@ -125,7 +125,7 @@ Set the state callbacks. Safe to pass `NULL` for each. For more info about callb
 
 ### `wi_state_set_args`
 
-Set the command line arguments that will be available to Wi scripts via `os.args` <br>
+Set the command line arguments that will be available to Wi scripts via `os.args`  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -134,7 +134,7 @@ Parameters:
 
 ### `wi_state_error`
 
-Throw a runtime error in the state <br>
+Throw a runtime error in the state  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -143,21 +143,21 @@ Parameters:
 
 ### `wi_state_abort`
 
-Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run`. Must only be called while a script is running (e.g., from a foreign (C) function). Calling it outside `wi_state_run` is undefined behavior <br>
+Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run`. Must only be called while a script is running (e.g., from a foreign (C) function). Calling it outside `wi_state_run` is undefined behavior  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_interrupt`
 
-Request the state to stop execution as soon as possible, returning `WI_RUN_ABORT` from `wi_state_run`. In contrast to `wi_state_abort`, this function is safe to call asynchronously (e.g., from a signal handler or another thread) <br>
+Request the state to stop execution as soon as possible, returning `WI_RUN_ABORT` from `wi_state_run`. In contrast to `wi_state_abort`, this function is safe to call asynchronously (e.g., from a signal handler or another thread)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_run`
 
-Execute Wi code <br>
+Execute Wi code  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -168,22 +168,22 @@ Returns: `wi_run_result` Run result
 
 ### `wi_def_std`
 
-Define the standard library (**STD**) in a state <br>
+Define the standard library (**STD**) in a state  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_def_stm`
 
-Define the standard method library (**STM**) in a state - methods for builtin types: <br>
-`string`, `array`, `map`. Only reachable via the `->` method-call operator <br>
+Define the standard method library (**STM**) in a state - methods for builtin types:  
+`string`, `array`, `map`. Only reachable via the `->` method-call operator  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_def_foreign`
 
-Define a foreign (C) function in the state <br>
+Define a foreign (C) function in the state  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -194,7 +194,7 @@ Parameters:
 
 ### `wi_def_object`
 
-Define an object in the state (global) <br>
+Define an object in the state (global)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -204,7 +204,7 @@ Returns: `wi_object*` Pointer to the created object
 
 ### `wi_object_set_real`
 
-Set a real field on an object <br>
+Set a real field on an object  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -214,7 +214,7 @@ Parameters:
 
 ### `wi_object_set_bool`
 
-Set a boolean field on an object <br>
+Set a boolean field on an object  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -224,7 +224,7 @@ Parameters:
 
 ### `wi_object_set_string`
 
-Set a string field on an object <br>
+Set a string field on an object  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -234,7 +234,7 @@ Parameters:
 
 ### `wi_object_set_userdata`
 
-Set userdata as a field on an object <br>
+Set userdata as a field on an object  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -246,7 +246,7 @@ Parameters:
 
 ### `wi_object_set_foreign`
 
-Set a foreign (C) function as a field on an object <br>
+Set a foreign (C) function as a field on an object  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -258,7 +258,7 @@ Parameters:
 
 ### `wi_find_function`
 
-Find a **global** function and push it onto the stack <br>
+Find a **global** function and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -268,7 +268,7 @@ Returns: `bool`
 
 ### `wi_call`
 
-Call a Wi function that is **at the stack top** <br>
+Call a Wi function that is **at the stack top**  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -277,7 +277,7 @@ Parameters:
 
 ### `wi_pcall`
 
-Call a Wi function that is **at the stack top**; is protected <br>
+Call a Wi function that is **at the stack top**; is protected  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -289,7 +289,7 @@ Returns: `bool`
 
 ### `wi_is_real`
 
-Check if the value at the stack top is a real value <br>
+Check if the value at the stack top is a real value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -298,7 +298,7 @@ Returns: `bool`
 
 ### `wi_is_null`
 
-Check if the value at the stack top is a null value <br>
+Check if the value at the stack top is a null value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -307,7 +307,7 @@ Returns: `bool`
 
 ### `wi_is_bool`
 
-Check if the value at the stack top is a boolean value <br>
+Check if the value at the stack top is a boolean value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -316,7 +316,7 @@ Returns: `bool`
 
 ### `wi_is_string`
 
-Check if the value at the stack top is a string value <br>
+Check if the value at the stack top is a string value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -325,7 +325,7 @@ Returns: `bool`
 
 ### `wi_is_userdata`
 
-Check if the value at the stack top is userdata <br>
+Check if the value at the stack top is userdata  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -335,7 +335,7 @@ Returns: `bool`
 
 ### `wi_push_real`
 
-Push a real value onto the stack <br>
+Push a real value onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -343,14 +343,14 @@ Parameters:
 
 ### `wi_push_null`
 
-Push a null value onto the stack <br>
+Push a null value onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_push_bool`
 
-Push a boolean value onto the stack <br>
+Push a boolean value onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -358,7 +358,7 @@ Parameters:
 
 ### `wi_push_string`
 
-Push a string value onto the stack <br>
+Push a string value onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -366,7 +366,7 @@ Parameters:
 
 ### `wi_push_userdata`
 
-Push userdata onto the stack <br>
+Push userdata onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -376,14 +376,14 @@ Parameters:
 
 ### `wi_drop`
 
-Drop a value from the stack <br>
+Drop a value from the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_pop_real`
 
-Pop a real value from the stack with type-checking <br>
+Pop a real value from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -392,14 +392,14 @@ Returns: `wi_real`
 
 ### `wi_pop_null`
 
-Pop a null value from the stack with type-checking <br>
+Pop a null value from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_pop_bool`
 
-Pop a boolean value from the stack with type-checking <br>
+Pop a boolean value from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -408,7 +408,7 @@ Returns: `bool`
 
 ### `wi_pop_string`
 
-Pop a string value from the stack with type-checking <br>
+Pop a string value from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -419,7 +419,7 @@ Returns: `char*`
 
 ### `wi_pop_userdata`
 
-Pop userdata from the stack with type-checking <br>
+Pop userdata from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -429,7 +429,7 @@ Returns: `void*`
 
 ### `wi_arg_is_real`
 
-Check if argument is a real value <br>
+Check if argument is a real value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -439,7 +439,7 @@ Returns: `bool`
 
 ### `wi_arg_is_null`
 
-Check if argument is a null value <br>
+Check if argument is a null value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -449,7 +449,7 @@ Returns: `bool`
 
 ### `wi_arg_is_bool`
 
-Check if argument is a boolean value <br>
+Check if argument is a boolean value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -459,7 +459,7 @@ Returns: `bool`
 
 ### `wi_arg_is_string`
 
-Check if argument is a string value <br>
+Check if argument is a string value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -469,14 +469,14 @@ Returns: `bool`
 
 ### `wi_arg_is_function`
 
-Check if argument is a function value <br>
+Check if argument is a function value
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
 ### `wi_arg_is_userdata`
 
-Check if argument is userdata <br>
+Check if argument is userdata  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -487,7 +487,7 @@ Returns: `bool`
 
 ### `wi_arg_real`
 
-Get a real argument with type-checking <br>
+Get a real argument with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -497,7 +497,7 @@ Returns: `wi_real` Real argument
 
 ### `wi_arg_null`
 
-Type-check if argument is a null value <br>
+Type-check if argument is a null value  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -505,7 +505,7 @@ Parameters:
 
 ### `wi_arg_bool`
 
-Get a boolean argument with type-checking <br>
+Get a boolean argument with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -515,7 +515,7 @@ Returns: `bool` Boolean argument
 
 ### `wi_arg_string`
 
-Get a string argument with type-checking <br>
+Get a string argument with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -527,7 +527,7 @@ Returns: `char*` String argument
 
 ### `wi_arg_function`
 
-Check if argument is a function, check it's arity, and push it onto the stack <br>
+Check if argument is a function, check it's arity, and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -536,7 +536,7 @@ Parameters:
 
 ### `wi_arg_userdata`
 
-Get userdata argument with type-checking <br>
+Get userdata argument with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -551,17 +551,17 @@ Returns: `void*` Userdata argument
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"8.3.0-beta"` <br>
+Expands to: `"8.3.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
 
-Expands to: `"%.15g"` <br>
+Expands to: `"%.15g"`  
 Format that Wi uses to print any real
 
 ### `WI_DEFAULT_CONF`
 
-Expands to: `0` <br>
+Expands to: `0`  
 Default configuration (all flags disabled)
 
 ## Constants
@@ -605,7 +605,7 @@ Configuration bitmask type
 
 ### `wi_conf_set`
 
-Set a configuration flag <br>
+Set a configuration flag  
 Parameters:
 
 - `wi_conf* conf`: Configuration bitmask
@@ -613,7 +613,7 @@ Parameters:
 
 ### `wi_conf_is_set`
 
-Check if a configuration flag is set <br>
+Check if a configuration flag is set  
 Parameters:
 
 - `wi_conf* conf`: Configuration bitmask
