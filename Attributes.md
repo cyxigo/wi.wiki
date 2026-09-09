@@ -66,16 +66,16 @@ Mark variable as deprecated and warn on every use
 
 ```scala
 x @deprecated := "hi";
-puts(x);
+std::puts(x);
 ```
 
 ```
 compile warning: use of deprecated variable x
    |
- 2 | puts(x);
-   |      ^
-   --> file.wi:2:6
+ 2 | std::puts(x);
+   |           ^
+   --> file.wi:2:11
 hi
 ```
 
-Next: [FFI](https://github.com/cyxigo/wi/wiki/FFI)
+
