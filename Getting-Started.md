@@ -19,7 +19,7 @@ wi --version
 Create a new file and name it `hello.wi`, then, in file, type simply:
 
 ```scala
-puts("Hello, World!");
+std::puts("Hello, World!");
 ```
 
 Run it with:
