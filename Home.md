@@ -16,6 +16,7 @@ If you want to learn Wi, follow these pages in order:
 - [Functions](https://github.com/cyxigo/wi/wiki/Functions)
 - [Objects](https://github.com/cyxigo/wi/wiki/Objects)
 - [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
+- [Modules](https://github.com/cyxigo/wi/wiki/Modules)
 - [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
 - [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
 
