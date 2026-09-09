@@ -12,7 +12,7 @@ The simplest statement: if condition is truthy â€“ execute a statement; if not â
 
 ```scala
 if (1 < 0) {
-    puts("Won't execute");
+    std::puts("Won't execute");
 }
 ```
 
@@ -20,9 +20,9 @@ But we can also provide an `else` clause. **If** condition of `if` is not truthy
 
 ```scala
 if (1 < 0) {
-    puts("Won't execute");
+    std::puts("Won't execute");
 } else {
-    puts("This will execute");
+    std::puts("This will execute");
 }
 ```
 
@@ -30,11 +30,11 @@ You can also combine `else` with `if`, because both `if` and `else` expect a sta
 
 ```scala
 if (1 < 0) {
-    puts("Won't execute");
+    std::puts("Won't execute");
 } else if (1 > 0) {
-    puts("This will execute");
+    std::puts("This will execute");
 } else {
-    puts("Won't execute");
+    std::puts("Won't execute");
 }
 ```
 
@@ -48,7 +48,7 @@ The simplest looping statement: **while** condition is truthy, execute the state
 i := 0;
 
 while (i < 10) {
-    puts(i);
+    std::puts(i);
     i = i + 1;
 }
 ```
@@ -82,7 +82,7 @@ For example, our `while` example can be written as a `for` statement more gracef
 
 ```scala
 for (i := 0; i < 10; i = i + 1) {
-    puts(i);
+    std::puts(i);
 }
 ```
 
@@ -111,7 +111,7 @@ You can use `for` to go through array elements:
 a := [1, 2, 3, 4];
 
 for (i := 0; i < #a; i = i + 1) {
-    puts(a[i]);
+    std::puts(a[i]);
 }
 ```
 
@@ -134,7 +134,7 @@ for (i := 0; i < 10; i = i + 1) {
         break;
     }
 
-    puts(i);
+    std::puts(i);
 }
 ```
 
@@ -157,7 +157,7 @@ for (i := 0; i < 10; i = i + 1) {
         continue;
     }
 
-    puts(i);
+    std::puts(i);
 }
 ```
 
@@ -175,6 +175,6 @@ Will print:
 9
 ```
 
-See? It didn't execute `puts(i);` because we decided that **if `i` is 4**, we start a new iteration.
+See? It didn't execute `std::puts(i);` because we decided that **if `i` is 4**, we start a new iteration.
 
 Next: [Functions](https://github.com/cyxigo/wi/wiki/Functions)
