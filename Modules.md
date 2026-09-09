@@ -18,10 +18,8 @@ export {
 };
 ```
 
+You can export **only** global variables.  
 Only `x` and `y` will be available from outside this script, `z` won't since we didn't export it!
-
-> [!IMPORTANT]
-> You can export **only** global variables
 
 # Importing
 
