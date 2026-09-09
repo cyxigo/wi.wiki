@@ -65,7 +65,7 @@ Every function **returns** some value. Think of returning a value as the answer.
 f := |x| => {
 };
 
-puts(f(10));
+std::puts(f(10));
 ```
 
 We would see:
@@ -81,7 +81,7 @@ f := |x| => {
     return x;
 };
 
-puts(f(10));
+std::puts(f(10));
 ```
 
 Now when we call our `f`, it answers with `x`, its parameter, and since we passed `10` into `x` we see:
@@ -98,7 +98,7 @@ f := |x| => {
         return;
     }
 
-    puts(x);
+    std::puts(x);
 };
 
 f(4);
@@ -117,13 +117,13 @@ You can also make one-line functions that implicitly return a value! Let's say w
 
 ```scala
 add := |a, b| => a + b;
-puts(add(2, 2)); // 4
+std::puts(add(2, 2)); // 4
 ```
 
 Or another example:
 
 ```scala
-say_hi := |name| => puts("Hi ${name}!");
+say_hi := |name| => std::puts("Hi ${name}!");
 say_hi("Bob"); // Hi Bob!
 ```
 
@@ -144,7 +144,7 @@ factorial := |n| => {
     return n * factorial(n - 1);
 };
 
-puts(factorial(5)); // 120
+std::puts(factorial(5)); // 120
 ```
 
 Let's analyze what's happening here.
