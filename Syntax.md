@@ -51,8 +51,8 @@ PascalCaseIsEvenWorse
     <tr>
         <td>new</td>
         <td>object</td>
-        <td>require</td>
-        <td>load</td>
+        <td>export</td>
+        <td>import</td>
         <td></td>
     </tr>
 </table>
