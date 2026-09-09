@@ -19,6 +19,7 @@ If you want to learn Wi, follow these pages in order:
 - [Modules](https://github.com/cyxigo/wi/wiki/Modules)
 - [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
 - [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
+- [The End](https://github.com/cyxigo/wi/wiki/The-End)
 
 ## Reference
 
