@@ -1,6 +1,6 @@
 # Introduction
 
-Values are pieces of data in programming languages. They can be several types in Wi: **real**, **null**, **bool**, **string**, **array**, **map**, **function**, **foreign**, **object** and **userdata**.
+Values are pieces of data in programming languages. They can be several types in Wi: **real**, **null**, **bool**, **string**, **array**, **map**, **function**, **foreign**, **object**, **userdata**, and **modules**.
 
 Let's go through each one.
 
@@ -93,17 +93,17 @@ Map is a non-linear collection of key-value pairs. Access values with `[key]`:
 
 ```scala
 m := { "x": 10 };
-puts(m["x"]); // 10
+std::puts(m["x"]); // 10
 
 m["y"] = 20;
-puts(m["y"]); // 20
+std::puts(m["y"]); // 20
 ```
 
 Accessing a key that does not exist will cause a runtime error:
 
 ```scala
 m := {};
-puts(m["x"]);
+std::puts(m["x"]);
 ```
 
 ```
@@ -113,6 +113,6 @@ runtime error: map has no key x
 
 # More complex values
 
-They are **function**, **foreign**, **object**, and **userdata**. They all have their respective page because there's way more to talk about.
+They are **function**, **foreign**, **object**, **userdata**, and **modules**. They all have their respective page because there's way more to talk about.
 
 Next: [Variables](https://github.com/cyxigo/wi/wiki/Variables)
