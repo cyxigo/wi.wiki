@@ -2,13 +2,13 @@
 
 While you were reading, my dear friend, you may have noticed `compile` and `runtime` errors. While we can't do anything about the former, we actually can do something about the latter.
 
-# `try`
+# `std::try`
 
 What if you know some code **can** cause a runtime error? For example:
 
 ```scala
 select := |n, ...args| => args[n];
-puts(select(2));
+std::puts(select(2));
 ```
 
 This **will** cause a runtime error:
@@ -19,16 +19,16 @@ runtime error: array index out of range: 2
    --> file.wi:5 in main function
 ```
 
-But we can use a handy built-in function called `try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
+But we can use a handy builtin function called `std::try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
 
 ```scala
 select := |n, ...args| => args[n];
-result := try(select, 2);
+result := std::try(select, 2);
 
 if (!result.ok) {
-    puts("oops!");
+    std::puts("oops!");
 } else {
-    puts(result.value);
+    std::puts(result.value);
 }
 ```
 
@@ -42,12 +42,12 @@ Another example:
 
 ```scala
 select := |n, ...args| => args[n];
-result := try(select, 2);
+result := std::try(select, 2);
 
 if (!result.ok) {
-    puts("oops! this happened:", result.error);
+    std::puts("oops! this happened:", result.error);
 } else {
-    puts(result.value);
+    std::puts(result.value);
 }
 ```
 
@@ -61,9 +61,9 @@ array index out of range: 2
 We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
 
 ```scala
-select := |n, ...args| => try(|x| => args[x], n).value || -1;
-puts(select(2)); // -1
-puts(select(2, 3, 4, 5)); // 5
+select := |n, ...args| => std::try(|x| => args[x], n).value || -1;
+std::puts(select(2)); // -1
+std::puts(select(2, 3, 4, 5)); // 5
 ```
 
 > [!NOTE]
@@ -72,4 +72,4 @@ puts(select(2, 3, 4, 5)); // 5
 > [!TIP]
 > You can even do cool stuff like combining [`error`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#error) with `try`! Surely this will come in handy...
 
-Next: [Require](https://github.com/cyxigo/wi/wiki/Require)
+Next: [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
