@@ -57,7 +57,7 @@ Any variable defined at the **top-level code** (outside any block) is a **global
 x := 10;
 
 {
-    puts(x); // 10
+    std::puts(x); // 10
 }
 ```
 
@@ -103,10 +103,10 @@ a := 10;
 
 {
     a := 20;
-    puts(a); // 20
+    std::puts(a); // 20
 }
 
-puts(a); // 10, unchanged
+std::puts(a); // 10, unchanged
 ```
 
 Next: [Operators](https://github.com/cyxigo/wi/wiki/Operators)
