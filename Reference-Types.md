@@ -146,4 +146,4 @@ std::puts(std::equals(a, b)); // true
 
 You may notice though that strings are an exception. That's because Wi does something called **string interning** – strings with the same contents are also the same boxes in memory.
 
-Next: [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
+Next: [Modules](https://github.com/cyxigo/wi/wiki/Modules)
