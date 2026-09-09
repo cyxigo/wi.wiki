@@ -1,6 +1,7 @@
 # Introduction
 
-Before we go any further, we need to finally learn one VERY important thing – modules! They are used to organize your code into multiple files and load various libraries.
+Before we go any further, we need to finally learn one VERY important thing – modules! They are used to organize your code into multiple files and load various libraries.  
+You have already seen them: `std::puts` that we used everywhere, `std` is a module too!
 
 # Exporting
 
