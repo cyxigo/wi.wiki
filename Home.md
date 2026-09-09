@@ -17,9 +17,7 @@ If you want to learn Wi, follow these pages in order:
 - [Objects](https://github.com/cyxigo/wi/wiki/Objects)
 - [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
 - [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
-- [Require](https://github.com/cyxigo/wi/wiki/Require)
 - [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
-- [FFI](https://github.com/cyxigo/wi/wiki/FFI)
 
 ## Reference
 
