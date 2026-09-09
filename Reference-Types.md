@@ -36,8 +36,8 @@ obj_a := object {
 
 a := new obj_a;
 
-puts(obj_a.x); // <array 0x55caf51ae8b0>
-puts(a.x); // <array 0x55caf51ae8b0> ...Huh?!
+std::puts(obj_a.x); // <array 0x55caf51ae8b0>
+std::puts(a.x); // <array 0x55caf51ae8b0> ...Huh?!
 
 a.x->add(1); // <--- BAD!!! obj_a.x is now [1] too!!
 ```
@@ -81,13 +81,14 @@ a3.x->add(3); // Amazing!!! obj_a is untouched!
 ```
 
 This is a pretty simple example but of course you can do much more with constructor functions! For example, adding some behavior or parameters to set fields as:
+
 ```scala
 obj_a := object {
     x: 0;
 };
 
 new_a := |x| => {
-    puts("obj_a created with x: ${x}!");
+    std::puts("obj_a created with x: ${x}!");
     return new obj_a {
         x: x;
     };
@@ -97,9 +98,9 @@ a1 := new_a(1); // obj_a created with x: 1!
 a2 := new_a(2); // obj_a created with x: 2!
 a3 := new_a(3); // obj_a created with x: 3!
 
-puts(a1.x); // 1
-puts(a2.x); // 2
-puts(a3.x); // 3
+std::puts(a1.x); // 1
+std::puts(a2.x); // 2
+std::puts(a3.x); // 3
 ```
 
 > [!TIP]
@@ -111,14 +112,14 @@ You can not worry about strings since they're immutable and stuff, but you need 
 array1 := [1, 2, 3];
 array2 := array1->copy();
 
-puts(array1); // <array 0x5642ae2a8940>
-puts(array2); // <array 0x5642ae2a89a0> <--- Different!
+std::puts(array1); // <array 0x5642ae2a8940>
+std::puts(array2); // <array 0x5642ae2a89a0> <--- Different!
 
 map1 := { "x": 10 };
 map2 := map1->copy();
 
-puts(map1); // <map 0x5600da265e50>
-puts(map2); // <map 0x5600da265e90> <--- Different!
+std::puts(map1); // <map 0x5600da265e50>
+std::puts(map2); // <map 0x5600da265e90> <--- Different!
 ```
 
 # Why?
@@ -133,14 +134,14 @@ It's very very worth mentioning that when you write:
 a == b;
 ```
 
-And both of them are **reference types** – Wi compares them by reference, not by what they actually are. Lucky for us, Wi's standard library comes to rescue again with the `equals` function!
+And both of them are **reference types** – Wi compares them by reference, not by what they actually are. Lucky for us, Wi's standard library comes to rescue again with the `std::equals` function!
 
 ```scala
 a := [1, 2, 3];
 b := [1, 2, 3];
 
-puts(a == b); // false
-puts(equals(a, b)); // true
+std::puts(a == b); // false
+std::puts(std::equals(a, b)); // true
 ```
 
 You may notice though that strings are an exception. That's because Wi does something called **string interning** – strings with the same contents are also the same boxes in memory.
