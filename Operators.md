@@ -126,6 +126,23 @@ Subscript operator `[]` is used to access elements of collections – strings, a
 { "x": 10 }["x"]; // 10
 ```
 
+# Module access
+
+Module access operator `::` is used to access exported variables from a module.
+
+```scala
+// module.wi
+x := 20;
+
+export {
+    x
+};
+
+// main.wi
+module := import "module";
+std::puts(module::x); // 20
+```
+
 # Field
 
 The field operator `.` is used to access fields of an object.
