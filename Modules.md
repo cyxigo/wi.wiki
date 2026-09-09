@@ -60,7 +60,7 @@ runtime error: variable z was not exported from module b.wi
 ```
 
 So don't forget to export-what-you-need!  
-If you try to `import` some script that doesn't exist, Wi will try to load a **library**, searching in `lib` folder that is next to your Wi executable, you can clearly see this if you try to import an unexistent script:
+If you try to `import` some script that doesn't exist, Wi will try to load a **library**, searching in the `lib` folder that is next to your Wi executable. You can clearly see this if you try to import an unexistent script:
 
 ```scala
 // a.wi
