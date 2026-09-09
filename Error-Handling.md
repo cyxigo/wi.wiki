@@ -32,7 +32,7 @@ if (!result.ok) {
 }
 ```
 
-`try` returns an object with fields `ok`, `value`, and `error`:
+`std::try` returns an object with fields `ok`, `value`, and `error`:
 
 - `ok`: a boolean value, `true` if no errors or `false` otherwise
 - `value`: function's returned value or `null` if any error occurred
@@ -58,7 +58,7 @@ oops! this happened:
 array index out of range: 2
 ```
 
-We can also use `try` inside of the `select`, just wrap that dangerous code in a function:
+We can also use `std::try` inside of the `select`, just wrap that dangerous code in a function:
 
 ```scala
 select := |n, ...args| => std::try(|x| => args[x], n).value || -1;
@@ -67,9 +67,9 @@ std::puts(select(2, 3, 4, 5)); // 5
 ```
 
 > [!NOTE]
-> If you didn't understand this cool looking one-liner: since `try` sets `value` to `null` on error AND `null` is falsy we can use `||` (logical OR) to enforce some default value in case of an error! In this case it's `-1`.
+> If you didn't understand this cool looking one-liner: since `std::try` sets `value` to `null` on error AND `null` is falsy we can use `||` (logical OR) to enforce some default value in case of an error! In this case it's `-1`.
 
 > [!TIP]
-> You can even do cool stuff like combining [`error`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#error) with `try`! Surely this will come in handy...
+> You can even do cool stuff like combining [`std::error`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#error) with `std::try`! Surely this will come in handy...
 
 Next: [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
