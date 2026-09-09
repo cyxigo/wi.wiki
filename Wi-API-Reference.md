@@ -1,6 +1,6 @@
 ## Using Wi API to create a library
 
-If you're using Wi API to create a library, your library must have an entry point function `WI_FOREIGN_INIT void wi_foreign_init(wi_state* state)`.
+If you're using Wi API to create a library, your library must have an entry point function `WI_MODULE_EXPORT wi_module* wi_module_init(wi_state* state)`, which returns a valid Wi module.
 
 # `wi.h`
 
@@ -16,7 +16,7 @@ Expands to:
 
 Used to mark all public API functions
 
-### `WI_FOREIGN_INIT`
+### `WI_MODULE_EXPORT`
 
 Expands to:
 
@@ -24,7 +24,66 @@ Expands to:
 - `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
 - `#else`: `   `
 
-Used to mark foreign library entry point (`wi_foreign_init`)
+Used to mark a foreign library's entry point (`wi_module_init`), which **must** return a Wi module handle
+
+### `WI_DEF_FOREIGN_ALL`
+
+Define a table of foreign (C) functions as globals in one call.  
+Equivalent to calling `wi_push_foreign` + `wi_def` for each `wi_foreign_entry` in `functions`  
+Parameters:
+
+- `state`: Wi state instance
+- `functions`: A C array of `wi_foreign_entry`
+
+Expands to:
+
+```c
+for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
+    wi_foreign_entry* entry = &functions[i];
+    wi_push_foreign(state, entry->fn, entry->arity, entry->is_variadic);
+    wi_def(state, entry->name);
+}
+```
+
+### `WI_OBJECT_SET_FOREIGN_ALL`
+
+Set a table of foreign (C) functions as fields on an object in one call.  
+Equivalent to calling `wi_push_foreign` + `wi_object_set` for each `wi_foreign_entry` in `functions`  
+Parameters:
+
+- `state`: Wi state instance
+- `object`: Target object
+- `functions`: A C array of `wi_foreign_entry`
+
+Expands to:
+
+```c
+for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
+    wi_foreign_entry* entry = &functions[i];
+    wi_push_foreign(state, entry->fn, entry->arity, entry->is_variadic);
+    wi_object_set(state, object, entry->name);
+}
+```
+
+### `WI_MODULE_EXPORT_FOREIGN_ALL`
+
+Export a table of foreign (C) functions as exported variables in a module in one call.  
+Equivalent to calling `wi_push_foreign` + `wi_module_set` for each `wi_foreign_entry` in `functions`  
+Parameters:
+
+- `state`: Wi state instance
+- `module`: Target module
+- `functions`: A C array of `wi_foreign_entry`
+
+Expands to:
+
+```c
+for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
+    wi_foreign_entry* entry = &functions[i];
+    wi_push_foreign(state, entry->fn, entry->arity, entry->is_variadic);
+    wi_module_set(state, module, entry->name);
+}
+```
 
 ## Types
 
@@ -32,9 +91,21 @@ Used to mark foreign library entry point (`wi_foreign_init`)
 
 Wi's number type
 
+### `wi_array`
+
+Opaque Wi array handle
+
+### `wi_map`
+
+Opague Wi map handle
+
 ### `wi_object`
 
 Opaque Wi object handle
+
+### `wi_module`
+
+Opague Wi module handle
 
 ### `wi_state`
 
@@ -57,14 +128,14 @@ Callback to print... something. Used by Wi for standard/error output printing
 Function called right after a successful compilation of a script.  
 Use example: print all warnings
 
-### `wi_load_require_fn(wi_state* state, const char* path)`
+### `wi_import_load_fn(wi_state* state, const char* path)`
 
-Function called in the `require` statement. Use this in a custom virtual filesystem (your app, for example).  
+Function called in the `import` statement. Use this in a custom virtual filesystem (your app, for example).  
 Must return Wi code
 
-### `wi_require_exists_fn(wi_state* state, const char* path)`
+### `wi_import_exists_fn(wi_state* state, const char* path)`
 
-Function used to check whether a `require`d file exists, called at compile time.  
+Function used to check whether a `import`ed file exists, called at compile time. If it returns `false`, `import` falls back to treating the path as a foreign library.  
 Must return whether a file exists
 
 ### `wi_foreign_fn(wi_state* state, int arg_count)`
@@ -74,6 +145,10 @@ Foreign (C) function pointer, called from Wi scripts
 ### `wi_userdata_finalizer_fn(void* data)`
 
 Userdata finalizer - function called when the userdata gets collected by GC
+
+### `wi_foreign_entry`
+
+A single `{ name, function, arity, is_variadic }` row, used to register foreign (C) functions via `WI_DEF_FOREIGN_ALL`/`WI_OBJECT_SET_FOREIGN_ALL`
 
 ## Functions
 
@@ -120,8 +195,8 @@ Set the state callbacks. Safe to pass `NULL` for each. For more info about callb
 - `wi_print_fn out_fn`: Standard output callback
 - `wi_print_fn error_fn`: Error output callback
 - `wi_on_compile_fn on_compile_fn`: On compile callback
-- `wi_load_require_fn load_require_fn`: Load require callback
-- `wi_require_exists_fn require_exists_fn`: Require existence check
+- `wi_import_load_fn import_load_fn`: Load import callback
+- `wi_import_exists_fn import_exists_fn`: Import existence check callback
 
 ### `wi_state_set_args`
 
@@ -181,88 +256,22 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-### `wi_def_foreign`
+### `wi_def`
 
-Define a foreign (C) function in the state  
+Define the value at the stack top as a foreign (global) variable, popping it.  
+If the variable already exists, it is overwritten
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* name`: Function name
-- `wi_foreign_fn fn`: Pointer to the C function implementation
-- `int arity`: Function's arity (number of arguments it expects)
-- `bool is_variadic`: Whether function is variadic or not
+- `const char* name`: Variable name
 
-### `wi_def_object`
+### `wi_find`
 
-Define an object in the state (global)  
+Find a global variable and push it onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* name`: Object name
-
-Returns: `wi_object*` Pointer to the created object
-
-### `wi_object_set_real`
-
-Set a real field on an object  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `wi_object* object`: Target object
-- `const char* name`: Field name
-- `wi_real real`: Value to set
-
-### `wi_object_set_bool`
-
-Set a boolean field on an object  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `wi_object* object`: Target object
-- `const char* name`: Field name
-- `bool boolean`: Value to set
-
-### `wi_object_set_string`
-
-Set a string field on an object  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `wi_object* object`: Target object
-- `const char* name`: Field name
-- `const char* string`: Value to set
-
-### `wi_object_set_userdata`
-
-Set userdata as a field on an object  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `wi_object* object`: Target object
-- `const char* field_name`: Field name
-- `const char* name`: Userdata name, used for type-checking
-- `void* userdata`: Pointer to userdata
-- `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
-
-### `wi_object_set_foreign`
-
-Set a foreign (C) function as a field on an object  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `wi_object* object`: Target object
-- `const char* name`: Field name
-- `wi_foreign_fn fn`: Pointer to the C function implementation
-- `int arity`: Function's arity (number of arguments it expects)
-- `bool is_variadic`: Whether function is variadic or not
-
-### `wi_find_function`
-
-Find a **global** function and push it onto the stack  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `const char *name`: Function name
+- `const char *name`: Variable name
 
 Returns: `bool`
 
@@ -323,6 +332,33 @@ Parameters:
 
 Returns: `bool`
 
+### `wi_is_array`
+
+Check if the value at the stack top is an array  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `bool`
+
+### `wi_is_map`
+
+Check if the value at the stack top is a map  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `bool`
+
+### `wi_is_object`
+
+Check if the value at the stack top is an object  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `bool`
+
 ### `wi_is_userdata`
 
 Check if the value at the stack top is userdata  
@@ -330,6 +366,15 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
+
+Returns: `bool`
+
+### `wi_is_module`
+
+Check if the value at the stack top is a module
+Parameters:
+
+- `wi_state* state`: Wi state instance
 
 Returns: `bool`
 
@@ -364,6 +409,34 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
 
+### `wi_push_array`
+
+Push a new, empty array onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_array*` Pointer to the created array
+
+### `wi_push_map`
+
+Push a new, empty map onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_map*` Pointer to the created map
+
+### `wi_push_foreign`
+
+Push a foreign (C) function onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_foreign_fn fn`: Pointer to the C function implementation
+- `uint8_t arity`: Function's arity (number of arguments it expects)
+- `bool is_variadic`: Whether function is variadic or not
+
 ### `wi_push_userdata`
 
 Push userdata onto the stack  
@@ -373,6 +446,25 @@ Parameters:
 - `const char* name`: Userdata name, used for type-checking
 - `void* userdata`: Pointer to userdata
 - `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
+
+### `wi_push_object`
+
+Push a new, empty object onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_object*` Pointer to the created object
+
+### `wi_push_module`
+
+Push a new, empty module onto the stack.  
+`path` of said module will be just "foreign"  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_module*` Pointer to the created module
 
 ### `wi_drop`
 
@@ -417,6 +509,24 @@ Parameters:
 
 Returns: `char*`
 
+### `wi_pop_array`
+
+Pop an array from the stack with type-checking
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_array*`
+
+### `wi_pop_map`
+
+Pop a map from the stack with type-checking
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_map*`
+
 ### `wi_pop_userdata`
 
 Pop userdata from the stack with type-checking  
@@ -426,6 +536,24 @@ Parameters:
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `void*`
+
+### `wi_pop_object`
+
+Pop an object from the stack with type-checking
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_object*`
+
+### `wi_pop_module`
+
+Pop a module from the stack with type-checking
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_module*`
 
 ### `wi_arg_is_real`
 
@@ -467,12 +595,34 @@ Parameters:
 
 Returns: `bool`
 
+### `wi_arg_is_array`
+
+Check if argument is an array
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `bool`
+
+### `wi_arg_is_map`
+
+Check if argument is a map
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `bool`
+
 ### `wi_arg_is_function`
 
 Check if argument is a function value
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
+
+Returns: `bool`
 
 ### `wi_arg_is_userdata`
 
@@ -482,6 +632,24 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 - `const char* name`: Userdata name, used for type-checking
+
+Returns: `bool`
+
+### `wi_arg_is_object`
+
+Check if argument is an object
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `bool`
+
+### `wi_arg_is_module`
+
+Check if argument is a module
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool`
 
@@ -525,6 +693,26 @@ Parameters:
 
 Returns: `char*` String argument
 
+### `wi_arg_array`
+
+Get an array argument with type-checking  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `wi_array*` Array argument
+
+### `wi_arg_map`
+
+Get a map argument with type-checking  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `wi_map*` Map argument
+
 ### `wi_arg_function`
 
 Check if argument is a function, check it's arity, and push it onto the stack  
@@ -545,13 +733,144 @@ Parameters:
 
 Returns: `void*` Userdata argument
 
+### `wi_arg_object`
+
+Get an object argument with type-checking  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `wi_object*` Object argument
+
+### `wi_arg_module`
+
+Get a module argument with type-checking  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `wi_module*` Module argument
+
+### `wi_array_count`
+
+Get the number of items in an array  
+Parameters:
+
+- `wi_array* array`: Target array
+
+Returns: `int`
+
+### `wi_array_add`
+
+Append the value at the stack top to an array, popping it  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_array* array`: Target array
+
+### `wi_array_set`
+
+Set the value at the stack top as an array item at index, popping it.  
+Returns false if out of range  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_array* array`: Target array
+- `int index`: Item index
+
+Returns: `bool`
+
+### `wi_array_get`
+
+Get an array item by index and push it onto the stack.  
+Pushes nothing and returns false if the index is out of range  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_array* array`: Target array
+- `int index`: Item index
+
+Returns: `bool`
+
+### `wi_map_count`
+
+Get the number of entries in a map  
+Parameters:
+
+- `wi_map* map`: Target map
+
+Returns: `int`
+
+### `wi_map_set`
+
+Set map key to a value, both need to be at the stack top pushed in order key -> value  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_map* map`: Target map
+
+### `wi_map_get`
+
+Look up map key which is at the stack top.  
+Pushes nothing and returns false if key is not found  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_map* map`: Target map
+
+Returns: `bool`
+
+### `wi_object_set`
+
+Set the value at the stack top as a field on an object, popping it  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_object* object`: Target object
+- `const char* name`: Field name
+
+### `wi_object_get`
+
+Get a field from an object and push it onto the stack.  
+Pushes nothing and returns false if the field doesn't exist  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_object* object`: Target object
+- `const char* name`: Field name
+
+Returns: `bool`
+
+### `wi_module_set`
+
+Export the value at the stack top as a module variable, popping it  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_module* module`: Target module
+- `const char* name`: Export name
+
+### `wi_module_get`
+
+Get an exported variable from a module and push it onto the stack.  
+Pushes nothing and returns false if the variable doesn't exist  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_module* module`: Target module
+- `const char* name`: Export name
+
+Returns: `bool`
+
 # `wi_conf.h`
 
 ## Macros
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"8.3.0-beta"`  
+Expands to: `"9.0.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -568,9 +887,9 @@ Default configuration (all flags disabled)
 
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
-| Version numbers     | `WI_VERSION_MAJOR`       | `8`        |                                                                         |
-|                     | `WI_VERSION_MINOR`       | `3`        |                                                                         |
-|                     | `WI_VERSION_PATCH`       | `0`        |                                                                         |
+| Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
+|                     | `WI_VERSION_MINOR`       | `0`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
 |                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                     |
