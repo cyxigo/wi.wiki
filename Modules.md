@@ -1,0 +1,86 @@
+# Introduction
+
+Before we go any further, we need to finally learn one VERY important thing – modules! They are used to organize your code into multiple files and load various libraries.
+
+# Exporting
+
+Modules variables have to come from... somewhere. When you write a Wi script you need to explicitly **export** a bunch of variables via `export` statement – only they will be available when importing that script as a module. Typically, exporting is done at the end of a Wi script. Let's create a script called `b.wi`:
+
+```scala
+// b.wi
+x := 10;
+y := 20;
+z := 30;
+
+export {
+    x, y
+};
+```
+
+Only `x` and `y` will be available from outside this script, `z` won't since we didn't export it!
+
+> [!IMPORTANT]
+> You can export **only** global variables
+
+# Importing
+
+Let's create our main script, called `a.wi`, and import `b.wi` using the `import` statement:
+
+```scala
+// a.wi
+b := import "b";
+```
+
+You don't need to write `.wi` in `import`, Wi handles it automatically. Now, we can access `x` and `y` via `::`!
+
+```scala
+// a.wi
+b := import "b";
+std::puts(b::x);
+std::puts(b::y);
+```
+
+However, if we try to access `z`:
+
+```scala
+// a.wi
+b := import "b";
+std::puts(b::x);
+std::puts(b::y);
+std::puts(b::z);
+```
+
+We get an error:
+
+```
+10
+20
+runtime error: variable z was not exported from module b.wi
+   --> a.wi:5 in main function
+```
+
+So don't forget to export-what-you-need!  
+If you try to `import` some script that doesn't exist, Wi will try to load a **library**, searching in `lib` folder that is next to your Wi executable, you can clearly see this if you try to import an unexistent script:
+
+```scala
+// a.wi
+c := import "c";
+```
+
+Output is:
+
+```
+compile error: could not import c
+   no script c.wi
+   failed to load library /home/cyxigo/wi/bin/lib/c.so:
+   /home/cyxigo/wi/bin/lib/c.so: cannot open shared object file: No such file or directory
+   |
+ 2 | c := import "c";
+   |              ^
+   --> a.wi:2:14
+```
+
+> [!NOTE]
+> Wi used to have two separate syntaxes for script and library importing, being `require` and `load`!
+
+Next: [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
