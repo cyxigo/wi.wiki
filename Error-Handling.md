@@ -15,8 +15,8 @@ This **will** cause a runtime error:
 
 ```
 runtime error: array index out of range: 2
-   --> file.wi:2 in select()
-   --> file.wi:5 in main function
+   --> file.wi:1 in select()
+   --> file.wi:2 in main function
 ```
 
 But we can use a handy builtin function called `std::try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
