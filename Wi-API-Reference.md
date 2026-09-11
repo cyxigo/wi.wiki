@@ -119,7 +119,7 @@ The result of running Wi code
 - `WI_RUN_ERROR`: A runtime error or a compile error occurred, also used when out of memory
 - `WI_RUN_ABORT`: Execution was aborted early via `wi_state_abort`
 
-### `wi_print_fn(const char* format, ...)`
+### `wi_print_fn(const char* text)`
 
 Callback to print... something. Used by Wi for standard/error output printing
 
@@ -870,7 +870,7 @@ Returns: `bool`
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.0.0-beta"`  
+Expands to: `"9.1.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -888,7 +888,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `0`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_MINOR`       | `1`        | Wi MINOR version                                                        |
 |                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
