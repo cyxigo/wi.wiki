@@ -8,7 +8,7 @@ Control flow is used to decide what blocks of code will execute and how many tim
 
 # If
 
-The simplest statement: if condition is truthy – execute a statement; if not – don't.
+The simplest statement: if condition is truthy – execute a block of code; if not – don't.
 
 ```scala
 if (1 < 0) {
@@ -26,7 +26,7 @@ if (1 < 0) {
 }
 ```
 
-You can also combine `else` with `if`, because both `if` and `else` expect a statement:
+You can also combine `else` with `if`!:
 
 ```scala
 if (1 < 0) {
@@ -38,11 +38,11 @@ if (1 < 0) {
 }
 ```
 
-You can create many branches with this.
+You can create many many branches with this.
 
 # While
 
-The simplest looping statement: **while** condition is truthy, execute the statement.
+The simplest looping statement: **while** condition is truthy, execute the block of code.
 
 ```scala
 i := 0;
@@ -70,12 +70,14 @@ This will print:
 
 # For
 
-The `for` statement is a looping statement which consists of three parts: an **initializer**, a **condition** and an **increment**.
+The `for` statement is a looping statement which consists of four parts: an **initializer**, a **condition**, an **increment**, and, of course, the **block of code** to execute.
 
 Syntax:
 
 ```scala
-for (initializer; condition; increment)
+for (initializer; condition; increment) {
+    // code here
+}
 ```
 
 For example, our `while` example can be written as a `for` statement more gracefully:
@@ -104,6 +106,7 @@ Will print:
 - `i := 0;` is the **initializer**
 - `i < 10` is the **condition**
 - `i = i + 1` is the **increment**.
+- `std::puts(i);` is the **block of code**. A tiny one.
 
 You can use `for` to go through array elements:
 
