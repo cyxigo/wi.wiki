@@ -1,30 +1,21 @@
 <img width="150" alt="wi" src="https://github.com/user-attachments/assets/7c25acaf-bb2a-4ae7-ac22-2542f7b64676" />
-<h2>Welcome to the Wi wiki!</h2>
-If you're visiting this page for the first time, maybe go and <a href="https://github.com/cyxigo/wi/wiki/Getting-Started">get started</a>!
 
-## Pages in order
+# Welcome to the Wi wiki!
 
-If you want to learn Wi, follow these pages in order:
+Wi is a small, fast, prototype-based scripting language designed for speed, simplicity, and embeddability.  
+If you're visiting for the first time, [get started](https://github.com/cyxigo/wi/wiki/Getting-Started)!
 
-- [Home](https://github.com/cyxigo/wi/wiki)
-- [Getting Started](https://github.com/cyxigo/wi/wiki/Getting-Started)
-- [Syntax](https://github.com/cyxigo/wi/wiki/Syntax)
-- [Values](https://github.com/cyxigo/wi/wiki/Values)
-- [Variables](https://github.com/cyxigo/wi/wiki/Variables)
-- [Operators](https://github.com/cyxigo/wi/wiki/Operators)
-- [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
-- [Functions](https://github.com/cyxigo/wi/wiki/Functions)
-- [Objects](https://github.com/cyxigo/wi/wiki/Objects)
-- [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)
-- [Modules](https://github.com/cyxigo/wi/wiki/Modules)
-- [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
-- [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
-- [The End](https://github.com/cyxigo/wi/wiki/The-End)
+## Why should I use Wi?
 
-## Reference
+First of all I want to say: there are no objectively "better" or "worse" languages. If you want you can do X thing in Python, Lua, C, Rust or whatever. But also Wi! Wi is not a small toy – it's capable of many many many things! It's main strengths are:
+- **Speed**: Wi is fast, not the **fastest**, but very close to being one.
+- **Simplicity**: And I want to really emphasize on that. Wi is simple **period**. There is no hidden behavior or things you do not expect. Wi does exactly what you tell it to do, and it won't hide anything from you. This simplicity even shows in Wi's [FFI/API](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)!
+- **Size**: Wi is small, tiny, even! Less than 15,000 lines of **understandable** C – and that's the **[ENTIRE](https://github.com/cyxigo/wi/tree/main/src)** language, not just the core!
 
-- [Wi Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference)
-- [Wi Standard Method Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference)
-- [Wi API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference)
+Wi discourages hidden behavior, complex syntax, or useless features that are used in one specific case.  
+If you want to learn a bit about programming, you can choose Wi! Or, if you are an experienced developer already well, Wi is for you too! 
+Now, are you interested? I don't know! But I'm juuuuust going to leave here tiny tiny link here:  
+[Shhh...](https://github.com/cyxigo/wi/wiki/Getting-Started)  
+And that's DEFINITELY not the link from above! ...You can hover over the hypertext and see the link right?
 
-This wiki may not be the best, because this wiki is written by a single person – me. If something is unclear to you, or you have a suggestion, [open an issue](https://github.com/cyxigo/wi/issues).
+This wiki is written by one person – me. If something is unclear, or you have a suggestion, [open an issue](https://github.com/cyxigo/wi/issues).
