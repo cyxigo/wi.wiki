@@ -5,6 +5,10 @@
 Wi is a small, fast, prototype-based scripting language designed for speed, simplicity, and embeddability.  
 If you're visiting for the first time, [get started](https://github.com/cyxigo/wi/wiki/Getting-Started)!
 
+```scala
+std::puts("Hi Wi wiki!!!");
+```
+
 ## Why should I use Wi?
 
 First of all I want to say: there are no objectively "better" or "worse" languages. If you want you can do X thing in Python, Lua, C, Rust or whatever. But also Wi! Wi is not a small toy – it's capable of many many many things! It's main strengths are:
