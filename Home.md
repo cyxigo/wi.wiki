@@ -21,5 +21,3 @@ If you want to learn a bit about programming, you can choose Wi! Or, if you are 
 Now, are you interested? I don't know! But I'm juuuuust going to leave here tiny tiny link here:  
 [Shhh...](https://github.com/cyxigo/wi/wiki/Getting-Started)  
 And that's DEFINITELY not the link from above! ...You can hover over the hypertext and see the link right?
-
-This wiki is written by one person – me. If something is unclear, or you have a suggestion, [open an issue](https://github.com/cyxigo/wi/issues).
