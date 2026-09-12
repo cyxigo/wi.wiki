@@ -17,7 +17,7 @@ First of all I want to say: there are no objectively "better" or "worse" languag
 - **Size**: Wi is small, tiny, even! Less than 15,000 lines of **understandable** C – and that's the **[ENTIRE](https://github.com/cyxigo/wi/tree/main/src)** language, not just the core!
 
 Wi discourages hidden behavior, complex syntax, or useless features that are used in one specific case.  
-If you want to learn a bit about programming, you can choose Wi! Or, if you're already an experienced developer – well, Wi's for you too! 
+If you want to learn a bit about programming, you can choose Wi! Or, if you're already an experienced developer – well, Wi's for you too!  
 Now, are you interested? I don't know! But I'm juuuuust going to leave that tiny tiny link here:  
 [Shhh...](https://github.com/cyxigo/wi/wiki/Getting-Started)  
 And that's DEFINITELY not the link from above! ...You can hover over the hypertext and see the link right?
