@@ -5,7 +5,7 @@ You have already seen them: `std::puts` that we used everywhere, `std` is a modu
 
 # Exporting
 
-Modules variables have to come from... somewhere. When you write a Wi script you need to explicitly **export** a bunch of variables via `export` statement – only they will be available when importing that script as a module. Typically, exporting is done at the end of a Wi script. Let's create a script called `b.wi`:
+Module's variables have to come from... somewhere. When you write a Wi script you need to explicitly **export** a bunch of variables via `export` statement – only they will be available when importing that script as a module. Typically, exporting is done at the end of a Wi script. Let's create a script called `b.wi`:
 
 ```scala
 // b.wi
