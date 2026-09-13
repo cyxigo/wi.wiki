@@ -1,6 +1,6 @@
 # Introduction
 
-Attributes are **metadata for Wi compiler** – an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
+Attributes are **metadata for the Wi compiler** – an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
 
 ```scala
 name @attr := value;
