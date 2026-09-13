@@ -1,6 +1,6 @@
 # Introduction
 
-By now we know (almost) every single value type Wi has to offer, but they are represented differently in the Wi's interpreter! I won't go much into detail how Wi represents values, but one thing you need to know – some of them are represented as "boxes": values that need to be allocated and managed by Wi's garbage collector, and these values are passed by **reference in memory**: strings, arrays, maps, foreigns, functions, objects, userdata. and modules. That means when you write:
+By now we know (almost) every single value type Wi has to offer, but they are represented differently in the Wi's interpreter! I won't go much into detail how Wi represents values, but one thing you need to know – some of them are represented as "boxes": values that need to be allocated and managed by Wi's garbage collector, and these values are passed by **reference in memory**: strings, arrays, maps, foreigns, functions, objects, userdata, and modules. That means when you write:
 
 ```scala
 a := [];
