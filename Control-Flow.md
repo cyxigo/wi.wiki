@@ -180,4 +180,56 @@ Will print:
 
 See? It didn't execute `std::puts(i);` because we decided that **if `i` is 4**, we start a new iteration.
 
+# Switch
+
+Imagine you have a variable `x` and you need to check multiple **cases** of its value, if it's two or three values – `if-else` branches would suffice, but longer branches of `if-else` would become harder and harder to read. That's where `switch` comes in:
+
+```java
+switch (x) {
+    case 0: std::puts("zero");
+    case 1, 2: std::puts("one or two");
+    default: std::puts("something else");
+}
+```
+
+If `x` is `0` we print `"zero"`, if it's `1` or `2` we print `"one"`, and by `default` we print `"something else"`.
+
+`switch` compares an **expression** against its `case`s. Each `case` represents a **case** where **expression** is something, `case` expects a **statement** so, of course, you can type something like:
+
+```java
+switch (x) {
+    case 0: {
+        y := 2;
+        std::puts("zero, also did you know y is ${y}?");
+    }
+    case 1, 2: std::puts("one or two");
+    default: std::puts("something else");
+}
+```
+
+`default` is what happens if no case matches against compared expression. So it's the **default** case! It also, **must** come last, you will catch an error if you try to type something like:
+
+```java
+switch (x) {
+    case 0: {
+        y := 2;
+        std::puts("zero, also did you know y is ${y}?");
+    }
+    default: std::puts("something else");
+    case 1, 2: std::puts("one or two");
+}
+```
+
+```
+compile error: cannot have another case or default after default
+   |
+ 7 |     case 1, 2: std::puts("one or two");
+   |     ^^^^
+   --> a.wi:7:5
+```
+
+And from this error you also now know that you **cannot have multiple default cases**.
+
+You may also have noticed that one `case` can handle multiple values separated by comma, pretty useful too!
+
 Next: [Functions](https://github.com/cyxigo/wi/wiki/Functions)
