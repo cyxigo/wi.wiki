@@ -870,7 +870,7 @@ Returns: `bool`
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.1.2-beta"`  
+Expands to: `"9.2.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -888,8 +888,8 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `1`        | Wi MINOR version                                                        |
-|                     | `WI_VERSION_PATCH`       | `2`        | Wi PATCH version                                                        |
+|                     | `WI_VERSION_MINOR`       | `2`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
 |                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                     |
