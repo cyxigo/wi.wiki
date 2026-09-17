@@ -40,17 +40,20 @@ PascalCaseIsEvenWorse
         <td>null</td>
         <td>true</td>
         <td>false</td>
+        <td>while</td>
     </tr>
     <tr>
-        <td>while</td>
         <td>for</td>
         <td>break</td>
         <td>continue</td>
-        <td>return</td>
+        <td>switch</td>
+        <td>case</td>
+        <td>default</td>
     </tr>
     <tr>
-        <td>new</td>
+        <td>return</td>
         <td>object</td>
+        <td>new</td>
         <td>export</td>
         <td>import</td>
         <td></td>
