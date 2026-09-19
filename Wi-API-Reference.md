@@ -138,7 +138,7 @@ Must return Wi code
 Function used to check whether a `import`ed file exists, called at compile time. If it returns `false`, `import` falls back to treating the path as a foreign library.  
 Must return whether a file exists
 
-### `wi_foreign_fn(wi_state* state, int arg_count)`
+### `wi_foreign_fn(wi_state* state, uint8_t arg_count)`
 
 Foreign (C) function pointer, called from Wi scripts
 
@@ -870,7 +870,7 @@ Returns: `bool`
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.2.0-beta"`  
+Expands to: `"9.2.1-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -889,7 +889,7 @@ Default configuration (all flags disabled)
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
 |                     | `WI_VERSION_MINOR`       | `2`        | Wi MINOR version                                                        |
-|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
+|                     | `WI_VERSION_PATCH`       | `1`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
 |                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                     |
