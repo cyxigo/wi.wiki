@@ -30,7 +30,7 @@ PascalCaseIsEvenWorse
 
 # Keywords (Reserved words)
 
-**Keywords** (or **reserved words**) are words that are reserved for Wi and you can't use them as names! Wi has only **14** keywords:
+**Keywords** (or **reserved words**) are words that are reserved for Wi and you can't use them as names! Wi has only **17** keywords:
 
 <div>
 <table>
