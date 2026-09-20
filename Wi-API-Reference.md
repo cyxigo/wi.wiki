@@ -148,7 +148,7 @@ Userdata finalizer - function called when the userdata gets collected by GC
 
 ### `wi_foreign_entry`
 
-A single `{ name, function, arity, is_variadic }` row, used to register foreign (C) functions via `WI_DEF_FOREIGN_ALL`/`WI_OBJECT_SET_FOREIGN_ALL`
+A single `{ name, function, arity, is_variadic }` row, used to register foreign (C) functions via `WI_DEF_FOREIGN_ALL`/`WI_OBJECT_SET_FOREIGN_ALL`/`WI_MODULE_EXPORT_FOREIGN_ALL`
 
 ## Functions
 
