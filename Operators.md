@@ -40,7 +40,7 @@ a = 20; // a is now 20
 10 != 10; // false (is NOT equal to)
 1 > 2; // false (greater than)
 2 >= 2; // true (greater than OR equal to)
-1 < 2; // false (less than)
+1 < 2; // true (less than)
 2 <= 2; // true (less than OR equal to)
 ```
 
