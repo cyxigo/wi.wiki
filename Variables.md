@@ -47,7 +47,7 @@ For example:
 std::puts(a);
 ```
 
-`a` is called a **local variable**. This will cause a runtime error because `puts(a)` is not in the same scope as `a` itself – it simply does not exist there.
+`a` is called a **local variable**. This will cause a compile error because `puts(a)` is not in the same scope as `a` itself – it simply does not exist there.
 
 # Global scope
 
