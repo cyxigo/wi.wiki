@@ -170,7 +170,7 @@ Parameters:
 
 ### `wi_state_tune_gc`
 
-Tune the garbage collector's generational thresholds. Call right after `wi_new_state`, before any `wi_state_run`. For default settings, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#constants)  
+Tune the garbage collector's generational thresholds. Call right after `wi_new_state`, before any `wi_state_run`. For default settings, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
