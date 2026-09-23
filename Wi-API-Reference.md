@@ -97,7 +97,7 @@ Opaque Wi array handle
 
 ### `wi_map`
 
-Opague Wi map handle
+Opaque Wi map handle
 
 ### `wi_object`
 
@@ -105,7 +105,7 @@ Opaque Wi object handle
 
 ### `wi_module`
 
-Opague Wi module handle
+Opaque Wi module handle
 
 ### `wi_state`
 
