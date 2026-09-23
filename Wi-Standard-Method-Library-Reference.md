@@ -2,19 +2,28 @@
 
 This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference), but for **Standard Method Library**.
 
-| Type                                                                                      | Methods                                                                                                                                                                   |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `sub`, `upper`, `lower`, `trim`, `has`, `index_of`, `starts_with`, `ends_with`, `compare`, `replace`, `split`, `reverse`, `each`, `select`, `where`                       |
-| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `index_of`, `remove`, `remove_at`, `pop`, `concat`, `slice`, `each`, `select`, `where`, `sort` |
-| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `get_or_default`, `remove`, `each`, `select`, `where`                                                      |
+| Type                                                                                      | Methods                                                                                                                                                                         |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `sub`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `compare`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where`             |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort` |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`                                                              |
 
 # `string`
 
 ## Methods
 
+### `bytes`
+
+Get the byte representation of a string  
+Parameters:
+
+- `string str`: String
+
+Returns: `array` of byte values (`0`-`255`)
+
 ### `sub`
 
-Get a substring <br>
+Get a substring  
 Parameters:
 
 - `string str`: String
@@ -25,27 +34,27 @@ Returns: `string` substring from `start` to `end`
 
 ### `upper`
 
-Convert a string to uppercase <br>
+Convert a string to uppercase  
 Parameters:
 
 - `string str`: String
 
-Returns: `string` <br>
+Returns: `string`  
 Note: is **not** UTF-8 aware (will only work on ASCII, everything else - no op)
 
 ### `lower`
 
-Convert a string to lowercase <br>
+Convert a string to lowercase  
 Parameters:
 
 - `string str`: String
 
-Returns: `string` <br>
+Returns: `string`  
 Note: is **not** UTF-8 aware (will only work on ASCII, everything else - no op)
 
 ### `trim`
 
-Remove leading and trailing whitespace from a string <br>
+Remove leading and trailing whitespace from a string  
 Parameters:
 
 - `string str`: String
@@ -54,7 +63,7 @@ Returns: `string`
 
 ### `has`
 
-Check if a string contains a substring <br>
+Check if a string contains a substring  
 Parameters:
 
 - `string str`: String
@@ -62,9 +71,9 @@ Parameters:
 
 Returns: `bool`
 
-### `index_of`
+### `indexof`
 
-Get the index of the first occurrence of a substring in a string <br>
+Get the index of the first occurrence of a substring in a string  
 Parameters:
 
 - `string str`: String
@@ -72,9 +81,9 @@ Parameters:
 
 Returns: `real` index of the substring, or `-1` if not found
 
-### `starts_with`
+### `startswith`
 
-Check if a string starts with a prefix <br>
+Check if a string starts with a prefix  
 Parameters:
 
 - `string str`: String
@@ -82,9 +91,9 @@ Parameters:
 
 Returns: `bool`
 
-### `ends_with`
+### `endswith`
 
-Check if a string ends with a suffix <br>
+Check if a string ends with a suffix  
 Parameters:
 
 - `string str`: String
@@ -94,7 +103,7 @@ Returns: `bool`
 
 ### `compare`
 
-Check if a string is **lexicographically** less than another <br>
+Check if a string is **lexicographically** less than another  
 Parameters:
 
 - `string a`: String A
@@ -104,7 +113,7 @@ Returns: `bool` whether `a` sorts before `b`
 
 ### `replace`
 
-Replace all occurrences of a substring with another string <br>
+Replace all occurrences of a substring with another string  
 Parameters:
 
 - `string str`: String
@@ -115,7 +124,7 @@ Returns: `string`
 
 ### `split`
 
-Split a string by a separator <br>
+Split a string by a separator  
 Parameters:
 
 - `string str`: String
@@ -125,16 +134,26 @@ Returns: `array` of `string` parts
 
 ### `reverse`
 
-Reverse a string <br>
+Reverse a string  
 Parameters:
 
 - `string str`: String
 
 Returns: `string`
 
+### `repeat`
+
+Repeat a string a number of times  
+Parameters:
+
+- `string str`: String
+- `real times`: Number of times to repeat
+
+Returns: `string` new repeated string
+
 ### `each`
 
-Call a function for each character in a string <br>
+Call a function for each character in a string  
 Parameters:
 
 - `string str`: String
@@ -142,7 +161,7 @@ Parameters:
 
 ### `select`
 
-Create a new string by transforming each character with a function <br>
+Create a new string by transforming each character with a function
 
 - `string str`: String
 - `function fn`: Function called with `(char)` for each character, its return value is concatenated to the result string, return value **must** be a string
@@ -151,7 +170,7 @@ Returns: `string` new string of transformed characters
 
 ### `where`
 
-Create a new string containing only the characters for which a function returns a truthy value <br>
+Create a new string containing only the characters for which a function returns a truthy value  
 Parameters:
 
 - `string str`: String
@@ -165,7 +184,7 @@ Returns: `string` new string for which `fn` returned truthy
 
 ### `copy`
 
-Create a shallow copy of an array <br>
+Create a shallow copy of an array  
 Parameters:
 
 - `array arr`: Array
@@ -174,14 +193,14 @@ Returns: `array` copy
 
 ### `clear`
 
-Remove all the items from an array <br>
+Remove all the items from an array  
 Parameters:
 
 - `array arr`: Array
 
 ### `capacity`
 
-Get the current item capacity of an array <br>
+Get the current item capacity of an array  
 Parameters:
 
 - `array arr`: Array
@@ -190,7 +209,7 @@ Returns: `real`
 
 ### `count`
 
-Get the number of the items in an array <br>
+Get the number of the items in an array  
 Parameters:
 
 - `array arr`: Array
@@ -199,7 +218,7 @@ Returns: `real`
 
 ### `reverse`
 
-Reverse an array <br>
+Reverse an array  
 Parameters:
 
 - `array arr`: Array
@@ -208,7 +227,7 @@ Returns: `array` the same array, reversed
 
 ### `reversed`
 
-Get a new array with the items in reverse order <br>
+Get a new array with the items in reverse order  
 Parameters:
 
 - `array arr`: Array
@@ -217,7 +236,7 @@ Returns: `array` new reversed array
 
 ### `add`
 
-Add a value to the end of an array <br>
+Add a value to the end of an array  
 Parameters:
 
 - `array arr`: Array
@@ -227,7 +246,7 @@ Returns: `any` the added value
 
 ### `has`
 
-Check if an array contains a value <br>
+Check if an array contains a value  
 Parameters:
 
 - `array arr`: Array
@@ -235,9 +254,9 @@ Parameters:
 
 Returns: `bool`
 
-### `index_of`
+### `indexof`
 
-Get the index of the first occurrence of a value in an array <br>
+Get the index of the first occurrence of a value in an array  
 Parameters:
 
 - `array arr`: Array
@@ -247,7 +266,7 @@ Returns: `real` index of the value, or `-1` if not found
 
 ### `remove`
 
-Remove the first occurrence of a value from an array <br>
+Remove the first occurrence of a value from an array  
 Parameters:
 
 - `array arr`: Array
@@ -255,9 +274,9 @@ Parameters:
 
 Returns: `bool` whether a value was found and removed
 
-### `remove_at`
+### `removeat`
 
-Remove the item at the given index <br>
+Remove the item at the given index  
 Parameters:
 
 - `array arr`: Array
@@ -267,7 +286,7 @@ Returns: `any` the removed value
 
 ### `pop`
 
-Remove the last item of an array <br>
+Remove the last item of an array  
 Parameters:
 
 - `array arr`: Array
@@ -276,7 +295,7 @@ Returns: `any` the removed value
 
 ### `concat`
 
-Concatenate multiple arrays into a new array <br>
+Concatenate multiple arrays into a new array  
 Parameters:
 
 - `array ...arrays`: Arrays to concatenate
@@ -285,7 +304,7 @@ Returns: `array` new concatenated array
 
 ### `slice`
 
-Get a slice of an array <br>
+Get a slice of an array  
 Parameters:
 
 - `array arr`: Array
@@ -294,9 +313,19 @@ Parameters:
 
 Returns: `array` new array containing the items from `start` to `end`
 
+### `join`
+
+Join array items (converted to strings implicitly) into a single string  
+Parameters:
+
+- `array arr`: Array
+- `string sep`: Separator
+
+Returns: `string` joined string
+
 ### `each`
 
-Call a function for each item in an array <br>
+Call a function for each item in an array  
 Parameters:
 
 - `array arr`: Array
@@ -304,7 +333,7 @@ Parameters:
 
 ### `select`
 
-Create a new array by transforming each item with a function <br>
+Create a new array by transforming each item with a function  
 Parameters:
 
 - `array arr`: Array
@@ -314,7 +343,7 @@ Returns: `array` new array of transformed items
 
 ### `where`
 
-Create a new array containing only the items for which a function returns a truthy value <br>
+Create a new array containing only the items for which a function returns a truthy value  
 Parameters:
 
 - `array arr`: Array
@@ -324,7 +353,7 @@ Returns: `array` new array of items for which `fn` returned truthy
 
 ### `sort`
 
-Sort an array **in place** using a comparator function <br>
+Sort an array **in place** using a comparator function  
 Parameters:
 
 - `array arr`: Array
@@ -338,7 +367,7 @@ Returns: `array` the same array, sorted
 
 ### `copy`
 
-Create a shallow copy of a map <br>
+Create a shallow copy of a map  
 Parameters:
 
 - `map m`: Map
@@ -347,14 +376,14 @@ Returns: `map` copy
 
 ### `clear`
 
-Remove all the entries from a map <br>
+Remove all the entries from a map  
 Parameters:
 
 - `map m`: Map
 
 ### `capacity`
 
-Get the current entry capacity of a map <br>
+Get the current entry capacity of a map  
 Parameters:
 
 - `map m`: Map
@@ -363,7 +392,7 @@ Returns: `real`
 
 ### `count`
 
-Get the number of live entries in a map <br>
+Get the number of live entries in a map  
 Parameters:
 
 - `map m`: Map
@@ -372,7 +401,7 @@ Returns: `real`
 
 ### `keys`
 
-Get all the keys in a map <br>
+Get all the keys in a map  
 Parameters:
 
 - `map m`: Map
@@ -381,7 +410,7 @@ Returns: `array` of keys
 
 ### `values`
 
-Get all the values in a map <br>
+Get all the values in a map  
 Parameters:
 
 - `map m`: Map
@@ -390,7 +419,7 @@ Returns: `array` of values
 
 ### `has`
 
-Check if a map has a key <br>
+Check if a map has a key  
 Parameters:
 
 - `map m`: Map
@@ -398,9 +427,9 @@ Parameters:
 
 Returns: `bool`
 
-### `get_or_default`
+### `getordefault`
 
-Get a value from a map, or a default value if the key is not present <br>
+Get a value from a map, or a default value if the key is not present  
 Parameters:
 
 - `map m`: Map
@@ -411,7 +440,7 @@ Returns: `any`
 
 ### `remove`
 
-Remove a key from a map <br>
+Remove a key from a map  
 Parameters:
 
 - `map m`: Map
@@ -421,7 +450,7 @@ Returns: `bool` whether the key existed and was removed
 
 ### `each`
 
-Call a function for each entry in a map <br>
+Call a function for each entry in a map  
 Parameters:
 
 - `map m`: Map
@@ -429,7 +458,7 @@ Parameters:
 
 ### `select`
 
-Create a new map by transforming each key and value with functions <br>
+Create a new map by transforming each key and value with functions  
 Parameters:
 
 - `map m`: Map
@@ -440,7 +469,7 @@ Returns: `map` new map of transformed entries
 
 ### `where`
 
-Create a new map containing only the entries for which a function returns a truthy value <br>
+Create a new map containing only the entries for which a function returns a truthy value  
 Parameters:
 
 - `map m`: Map
