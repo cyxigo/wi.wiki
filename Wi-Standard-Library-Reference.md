@@ -2,12 +2,12 @@
 
 Every language has a standard library, Wi has one too. This page is a reference to it.
 
-| Module name                                                                    | Description                  | Constants         | Functions                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------------------ | ---------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                   | `print`, `puts`, `input`, `is_main`, `exit`, `error`, `assert`, `try`, `type`, `is_real`, `is_null`, `is_bool`, `is_string`, `is_array`, `is_map`, `is_foreign`, `is_function`, `is_object`, `is_userdata`, `is_falsy`, `to_real`, `to_bool`, `to_string`, `has_field`, `fields`, `equals` |
-| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                   | `clock`, `time`, `get_env`, `args`                                                                                                                                                                                                                                                         |
-| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            |                   | `open`, `close`, `write`, `read`                                                                                                                                                                                                                                                           |
-| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE` | `abs`, `acos`, `asin`, `atan`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                     |
+| Module name                                                                    | Description                  | Constants         | Functions                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------ | ---------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                   | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                   | `clock`, `date`, `time`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `cwd`, `mkdir`, `sleep`                                                                                                                                                                                       |
+| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            |                   | `exists`, `open`, `close`, `write`, `read`, `writebytes`, `readbytes`                                                                                                                                                                                                                            |
+| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE` | `abs`, `acos`, `asin`, `atan`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                   |
 
 # `std`
 
@@ -15,46 +15,55 @@ Every language has a standard library, Wi has one too. This page is a reference 
 
 ### `print`
 
-Print values to the standard output **without** a trailing newline <br>
+Print values to the standard output **without** a trailing newline  
 Parameters:
 
 - `any ...args`: Values to print
 
 ### `puts`
 
-Print values to the standard output **with** a trailing newline <br>
+Print values to the standard output **with** a trailing newline  
 Parameters:
 
 - `any ...args`: Values to print
 
 ### `input`
 
-Read a line from standard input <br>
+Read a line from standard input  
 Parameters:
 
 - `any ...prompt`: A prompt to print before input (up to `1`)
 
 Returns: `string` read line, or `null` on end of input
 
-### `is_main`
+### `ismain`
 
-Check if current script is the main one, i.e. the script used to start program execution <br>
+Check if current script is the main one, i.e. the script used to start program execution  
 Returns: `bool`
 
 ### `exit`
 
 Request the state to stop execution
 
+### `gc`
+
+Force a major garbage collection cycle
+
+### `memoryused`
+
+Get the total number of bytes currently allocated by the garbage collector  
+Returns: `real`
+
 ### `error`
 
-Raise a runtime error <br>
+Raise a runtime error  
 Parameters:
 
 - `string message`: Error message
 
 ### `assert`
 
-Raise a runtime error if the value is falsy <br>
+Raise a runtime error if the value is falsy  
 Parameters:
 
 - `any value`: Value to check
@@ -64,7 +73,7 @@ Returns: `bool`
 
 ### `try`
 
-Safely execute an error-prone function <br>
+Safely execute an error-prone function  
 Parameters:
 
 - `function fn`: Function to execute
@@ -74,142 +83,151 @@ Returns: `object` with fields `ok`, `value`, and `error`
 
 ### `type`
 
-Get value type <br>
+Get value type  
 Parameters:
 
 - `any value`: Value
 
 Returns: `string` value type
 
-### `is_real`
+### `isreal`
 
-Check if the value is a real value <br>
+Check if the value is a real value  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_null`
+### `isnull`
 
-Check if the value is a null value <br>
+Check if the value is a null value  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_bool`
+### `isbool`
 
-Check if the value is a bool value <br>
+Check if the value is a bool value  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_string`
+### `isstring`
 
-Check if the value is a string <br>
+Check if the value is a string  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_array`
+### `isarray`
 
-Check if the value is an array <br>
+Check if the value is an array  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_map`
+### `ismap`
 
-Check if the value is a map <br>
+Check if the value is a map  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_foreign`
+### `isforeign`
 
-Check if the value is a foreign function <br>
+Check if the value is a foreign function  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_function`
+### `isfunction`
 
-Check if the value is a function <br>
+Check if the value is a function  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_object`
+### `isobject`
 
-Check if the value is an object <br>
+Check if the value is an object  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_userdata`
+### `isuserdata`
 
-Check if the value is a userdata <br>
+Check if the value is a userdata  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `is_falsy`
+### `isfalsy`
 
-Check if the value is falsy <br>
+Check if the value is falsy  
 Parameters:
 
 - `any value`: Value to check
 
 Returns: `bool`
 
-### `to_real`
+### `real`
 
-Try and convert a value to a real value <br>
+Try and convert a value to a real value  
 Parameters:
 
 - `any value`: Value to convert
 
 Returns: `real` converted value
 
-### `to_bool`
+### `bool`
 
-Try and convert a value to a bool value <br>
+Try and convert a value to a bool value  
 Parameters:
 
 - `any value`: Value to convert
 
 Returns: `bool` converted value
 
-### `to_string`
+### `string`
 
-Try and convert a value to a string <br>
+Try and convert a value to a string  
 Parameters:
 
 - `any value`: Value to convert
 
 Returns: `string` converted value
 
-### `has_field`
+### `char`
 
-Check if an object has a field <br>
+Convert a codepoint to a one-character string  
+Parameters:
+
+- `real codepoint`: Unicode codepoint
+
+Returns: `string`
+
+### `hasfield`
+
+Check if an object has a field  
 Parameters:
 
 - `object obj`: Object
@@ -219,7 +237,7 @@ Returns: `bool`
 
 ### `fields`
 
-Get an object's fields as a map <br>
+Get an object's fields as a map  
 Parameters:
 
 - `object obj`: Object
@@ -228,7 +246,7 @@ Returns: `map` object fields
 
 ### `equals`
 
-Deep equality check - compared to standard `==` it compares arrays, maps, and objects **structurally** and not by their reference in memory <br>
+Deep equality check - compared to standard `==` it compares arrays, maps, and objects **structurally** and not by their reference in memory  
 Parameters:
 
 - `any a`: Value A
@@ -242,17 +260,37 @@ Returns: `bool`
 
 ### `clock`
 
-Get the number of CPU seconds elapsed since the program started <br>
+Get the number of CPU seconds elapsed since the program started  
 Returns: `real`
 
 ### `time`
 
-Get the current Unix timestamp (seconds since epoch) <br>
+Get the current Unix timestamp (seconds since epoch)  
 Returns: `real`
 
-### `get_env`
+### `date`
 
-Get the value of an environment variable <br>
+Break a Unix timestamp down into its date/time components
+Parameters:
+
+- `real timestamp`: Unix timestamp (seconds since epoch)
+
+Returns: `object` with fields `year`, `month`, `day`, `hour`, `minute`, `second`, `weekday`
+
+### `setenv`
+
+Set the value of an environment variable  
+Parameters:
+
+- `string name`: Environment variable name
+- `string value`: Value to set
+- `bool overwrite`: Whether to overwrite an existing value
+
+Returns: `bool` whether the variable was set
+
+### `getenv`
+
+Get the value of an environment variable  
 Parameters:
 
 - `string name`: Environment variable name
@@ -261,16 +299,74 @@ Returns: `string` value, or `null` if not set
 
 ### `args`
 
-Get the command line arguments passed to the script after the `--` <br>
+Get the command line arguments passed to the script after the `--`  
 Returns: `array` of string arguments
+
+### `system`
+
+Run a system shell command  
+Parameters:
+
+- `string command`: Command to run
+
+Returns: `real` exit code
+
+### `remove`
+
+Remove a file  
+Parameters:
+
+- `string path`: File path
+
+Returns: `bool` whether the file was removed
+
+### `rename`
+
+Rename (or move) a file  
+Parameters:
+
+- `string old`: Current file path
+- `string new`: New file path
+
+Returns: `bool` whether the rename succeeded
+
+### `cwd`
+
+Get the current working directory  
+Returns: `string`
+
+### `mkdir`
+
+Create a directory  
+Parameters:
+
+- `string path`: Directory path
+
+Returns: `bool` whether the directory was created
+
+### `sleep`
+
+Sleep for a number of milliseconds  
+Parameters:
+
+- `real ms`: Milliseconds to sleep
 
 # `io`
 
 ## Functions
 
+### `exists`
+
+Check if a file exists  
+Parameters:
+
+- `string path`: File path
+
+Returns: `bool`
+
 ### `open`
 
-Open a file for reading or writing <br>
+Open a file for reading or writing  
 Parameters:
 
 - `string path`: File path
@@ -280,14 +376,14 @@ Returns: `file` handle
 
 ### `close`
 
-Close an open file, no-op on already closed file <br>
+Close an open file, no-op on already closed file  
 Parameters:
 
 - `file f`: File handle
 
 ### `write`
 
-Write content (converted to string implicitly) to a file <br>
+Write content (converted to string implicitly) to a file  
 Parameters:
 
 - `file f`: File handle
@@ -295,12 +391,29 @@ Parameters:
 
 ### `read`
 
-Read the entire file content <br>
+Read the entire file content  
 Parameters:
 
 - `file f`: File handle
 
 Returns: `string` file content
+
+### `writebytes`
+
+Write an array of raw bytes to a file  
+Parameters:
+
+- `file f`: File handle
+- `array bytes`: Array of byte values (`0`-`255`)
+
+### `readbytes`
+
+Read the entire file content as raw bytes  
+Parameters:
+
+- `file f`: File handle
+
+Returns: `array` of byte values (`0`-`255`)
 
 # `math`
 
@@ -322,7 +435,7 @@ Value: `inf`
 
 ### `abs`
 
-Get the absolute value of a number <br>
+Get the absolute value of a number  
 Parameters:
 
 - `real x`: Value
@@ -331,7 +444,7 @@ Returns: `real`
 
 ### `acos`
 
-Get the arc cosine of a number, in radians <br>
+Get the arc cosine of a number, in radians  
 Parameters:
 
 - `real x`: Value
@@ -340,7 +453,7 @@ Returns: `real`
 
 ### `asin`
 
-Get the arc sine of a number, in radians <br>
+Get the arc sine of a number, in radians  
 Parameters:
 
 - `real x`: Value
@@ -349,7 +462,7 @@ Returns: `real`
 
 ### `atan`
 
-Get the arc tangent of a number, in radians <br>
+Get the arc tangent of a number, in radians  
 Parameters:
 
 - `real x`: Value
@@ -358,7 +471,7 @@ Returns: `real`
 
 ### `ceil`
 
-Round a number up to the nearest integer <br>
+Round a number up to the nearest integer  
 Parameters:
 
 - `real x`: Value
@@ -367,7 +480,7 @@ Returns: `real`
 
 ### `clamp`
 
-Clamp a number between a minimum and maximum value <br>
+Clamp a number between a minimum and maximum value  
 Parameters:
 
 - `real x`: Value
@@ -378,7 +491,7 @@ Returns: `real`
 
 ### `cos`
 
-Get the cosine of an angle given in radians <br>
+Get the cosine of an angle given in radians  
 Parameters:
 
 - `real x`: Angle, in radians
@@ -387,7 +500,7 @@ Returns: `real`
 
 ### `deg`
 
-Convert an angle from radians to degrees <br>
+Convert an angle from radians to degrees  
 Parameters:
 
 - `real x`: Angle, in radians
@@ -396,7 +509,7 @@ Returns: `real` angle, in degrees
 
 ### `exp`
 
-Get `e` raised to the given power <br>
+Get `e` raised to the given power  
 Parameters:
 
 - `real x`: Exponent
@@ -405,7 +518,7 @@ Returns: `real`
 
 ### `floor`
 
-Round a number down to the nearest integer <br>
+Round a number down to the nearest integer  
 Parameters:
 
 - `real x`: Value
@@ -414,7 +527,7 @@ Returns: `real`
 
 ### `mod`
 
-Get the floating-point remainder of `a / b` <br>
+Get the floating-point remainder of `a / b`  
 Parameters:
 
 - `real a`: Dividend
@@ -424,7 +537,7 @@ Returns: `real`
 
 ### `log`
 
-Get the logarithm of a value with the given base <br>
+Get the logarithm of a value with the given base  
 Parameters:
 
 - `real value`: Value
@@ -434,7 +547,7 @@ Returns: `real`
 
 ### `log10`
 
-Get the base-10 logarithm of a value <br>
+Get the base-10 logarithm of a value  
 Parameters:
 
 - `real x`: Value
@@ -443,7 +556,7 @@ Returns: `real`
 
 ### `ln`
 
-Get the natural logarithm (base `e`) of a value <br>
+Get the natural logarithm (base `e`) of a value  
 Parameters:
 
 - `real x`: Value
@@ -452,7 +565,7 @@ Returns: `real`
 
 ### `max`
 
-Get the largest of the given values <br>
+Get the largest of the given values  
 Parameters:
 
 - `real ...values`: Values to compare (at least one)
@@ -461,7 +574,7 @@ Returns: `real`
 
 ### `min`
 
-Get the smallest of the given values <br>
+Get the smallest of the given values  
 Parameters:
 
 - `real ...values`: Values to compare (at least one)
@@ -470,7 +583,7 @@ Returns: `real`
 
 ### `pow`
 
-Raise a number to the given power <br>
+Raise a number to the given power  
 Parameters:
 
 - `real base`: Base
@@ -480,21 +593,33 @@ Returns: `real`
 
 ### `rad`
 
-Convert an angle from degrees to radians <br>
+Convert an angle from degrees to radians  
 Parameters:
 
 - `real x`: Angle, in degrees
 
 Returns: `real` angle, in radians
 
+### `seed`
+
+Seed the pseudo-random number generator  
+Parameters:
+
+- `real x`: Seed value
+
 ### `random`
 
-Get a pseudo-random number in the range `[0, 1)` <br>
-Returns: `real`
+Get a pseudo-random number  
+Parameters:
+
+- `real min`: Optional inclusive lower bound (must be given together with `max`)
+- `real max`: Optional inclusive upper bound (must be given together with `min`)
+
+Returns: `real` a number in `[0, 1)` when called with no arguments, or a random integer in `[min, max]` when bounds are given
 
 ### `round`
 
-Round a number to the nearest integer <br>
+Round a number to the nearest integer  
 Parameters:
 
 - `real x`: Value
@@ -503,7 +628,7 @@ Returns: `real`
 
 ### `sin`
 
-Get the sine of an angle given in radians <br>
+Get the sine of an angle given in radians  
 Parameters:
 
 - `real x`: Angle, in radians
@@ -512,7 +637,7 @@ Returns: `real`
 
 ### `sign`
 
-Get the sign of a number <br>
+Get the sign of a number  
 Parameters:
 
 - `real x`: Value
@@ -521,7 +646,7 @@ Returns: `real` `1` if positive, `-1` if negative, or `0` if zero
 
 ### `sqrt`
 
-Get the square root of a number <br>
+Get the square root of a number  
 Parameters:
 
 - `real x`: Value
@@ -530,7 +655,7 @@ Returns: `real`
 
 ### `tan`
 
-Get the tangent of an angle given in radians <br>
+Get the tangent of an angle given in radians  
 Parameters:
 
 - `real x`: Angle, in radians
