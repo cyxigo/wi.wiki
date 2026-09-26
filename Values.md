@@ -73,7 +73,7 @@ All supported escape sequences are:
 "\t" // horizontal tab
 "\\" // actual backslash
 "\"" // double quotes inside a string
-"\0" // "\0" // NUL-byte – printing a string with one shows a space in its place, not the byte itself
+"\0" // NUL-byte – printing a string with one shows a space in its place, not the byte itself
 "\$" // $ is reserved for string interpolation, so this allows you to use it without starting an interpolation
 ```
 
