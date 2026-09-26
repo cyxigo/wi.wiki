@@ -2,12 +2,12 @@
 
 Every language has a standard library, Wi has one too. This page is a reference to it.
 
-| Module name                                                                    | Description                  | Constants         | Functions                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------------------------------------------ | ---------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                   | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
-| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                   | `clock`, `date`, `time`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `cwd`, `mkdir`, `sleep`                                                                                                                                                                                       |
-| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            |                   | `exists`, `open`, `close`, `write`, `read`, `writebytes`, `readbytes`                                                                                                                                                                                                                            |
-| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE` | `abs`, `acos`, `asin`, `atan`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                   |
+| Module name                                                                    | Description                  | Constants                          | Functions                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------ | ---------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                                    | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                                    | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                               |
+| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `seek`                                                                                                                                                                                                           |
+| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                  | `abs`, `acos`, `asin`, `atan`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                   |
 
 # `std`
 
@@ -43,7 +43,10 @@ Returns: `bool`
 
 ### `exit`
 
-Request the state to stop execution
+Request the state to stop execution  
+Parameters:
+
+- `real exit_code`: Optional exit code returned to the embedding host program (defaults to `0`)
 
 ### `gc`
 
@@ -263,6 +266,11 @@ Returns: `bool`
 Get the number of CPU seconds elapsed since the program started  
 Returns: `real`
 
+### `monotonic`
+
+Get the number of seconds elapsed on a monotonic clock, unaffected by system clock changes  
+Returns: `real`
+
 ### `time`
 
 Get the current Unix timestamp (seconds since epoch)  
@@ -344,6 +352,15 @@ Parameters:
 
 Returns: `bool` whether the directory was created
 
+### `listdir`
+
+List the entries in a directory  
+Parameters:
+
+- `string path`: Directory path
+
+Returns: `array` of string entry names
+
 ### `sleep`
 
 Sleep for a number of milliseconds  
@@ -352,6 +369,20 @@ Parameters:
 - `real ms`: Milliseconds to sleep
 
 # `io`
+
+## Constants
+
+### `SEEK_SET`
+
+Seek from the beginning of the file
+
+### `SEEK_CUR`
+
+Seek from the current position
+
+### `SEEK_END`
+
+Seek from the end of the file
 
 ## Functions
 
@@ -377,6 +408,13 @@ Returns: `file` handle
 ### `close`
 
 Close an open file, no-op on already closed file  
+Parameters:
+
+- `file f`: File handle
+
+### `flush`
+
+Flush a file's write buffer to disk  
 Parameters:
 
 - `file f`: File handle
@@ -414,6 +452,17 @@ Parameters:
 - `file f`: File handle
 
 Returns: `array` of byte values (`0`-`255`)
+
+### `seek`
+
+Move a file's read/write position  
+Parameters:
+
+- `file f`: File handle
+- `real offset`: Offset to seek to
+- `real whence`: Seek origin (`io::SEEK_SET`, `io::SEEK_CUR`, or `io::SEEK_END`)
+
+Returns: `real` new absolute position in the file
 
 # `math`
 
@@ -565,19 +614,19 @@ Returns: `real`
 
 ### `max`
 
-Get the largest of the given values  
+Get the largest of the given values
 Parameters:
 
-- `real ...values`: Values to compare (at least one)
+- `real ...values`: Values to compare (at least two)
 
 Returns: `real`
 
 ### `min`
 
-Get the smallest of the given values  
+Get the smallest of the given values
 Parameters:
 
-- `real ...values`: Values to compare (at least one)
+- `real ...values`: Values to compare (at least two)
 
 Returns: `real`
 
@@ -619,10 +668,11 @@ Returns: `real` a number in `[0, 1)` when called with no arguments, or a random 
 
 ### `round`
 
-Round a number to the nearest integer  
+Round a number to the nearest integer, or to a given number of decimal places  
 Parameters:
 
 - `real x`: Value
+- `real decimals`: Optional number of decimal places to round to (up to `1`)
 
 Returns: `real`
 
