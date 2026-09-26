@@ -54,6 +54,12 @@ Accessing characters:
 "Hello"[4]; // o
 ```
 
+You can also write a **raw string** using backticks (\`) instead of double quotes. Raw strings don't process escape sequences (like `\n`) and can span multiple lines:
+
+```js
+`C:\Users\no need to escape backslashes here`;
+```
+
 All string functions in Wi's standard method library return **a new string** – they never modify the original.
 
 # Array
@@ -109,6 +115,18 @@ std::puts(m["x"]);
 ```
 runtime error: map has no key x
    --> file.wi:1 in main function
+```
+
+Using NaN as a key (e.g. from `0 / 0`) will cause a runtime error, since NaN never equals itself and could never be looked up again:
+
+```scala
+m := {};
+m[0 / 0] = 10;
+```
+
+```
+runtime error: cannot use NaN as a map key
+   --> file.wi:2 in main function
 ```
 
 # More complex values
