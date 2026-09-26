@@ -16,8 +16,14 @@ A real number is any number. In Wi's implementation, it uses double-precision fl
 -0.421
 3.14159265359
 1.0
-0xcafebabe
-0b01010101
+```
+
+Wi also supports other numeric notations such as:
+
+```scala
+0xcafebabe // hex!
+0b01010101 // binary!
+0o074 // octal, even! ...who uses octal?
 ```
 
 # Null
@@ -54,13 +60,42 @@ Accessing characters:
 "Hello"[4]; // o
 ```
 
-You can also write a **raw string** using backticks (\`) instead of double quotes. Raw strings don't process escape sequences (like `\n`) and can span multiple lines:
+> [!IMPORTANT]
+> All string functions in Wi's standard method library return **a new string** – they never modify the original.
+
+## Escape sequences
+
+In programming, an escape sequence is a combination of characters in a string that starts with a backslash and converts into a special or non-printable character. For example, a newline! How are you going to write a newline? You use escape sequence `\n`!  
+All supported escape sequences are:
+
+```java
+"\n" // newline
+"\t" // horizontal tab
+"\\" // actual backslash
+"\"" // double quotes inside a string
+"\0" // "\0" // NUL-byte – printing a string with one shows a space in its place, not the byte itself
+"\$" // $ is reserved for string interpolation, so this allows you to use it without starting an interpolation
+```
+
+## String interpolation
+
+You can embed expressions directly inside a string with `${ }`:
+
+```scala
+x := 10;
+std::puts("x is ${x} and x + 1 is ${x + 1}"); // x is 10 and x + 1 is 11
+```
+
+That's called **string interpolation**.  
+Interpolation can be nested (an interpolated expression can itself contain a string with interpolation) up to a depth of 8.
+
+## Raw strings
+
+You can also write a **raw string** using backticks (\`) instead of double quotes. Raw strings don't process escape sequences (like `\n`), don't process interpolations, and can span multiple lines:
 
 ```js
 `C:\Users\no need to escape backslashes here`;
 ```
-
-All string functions in Wi's standard method library return **a new string** – they never modify the original.
 
 # Array
 
