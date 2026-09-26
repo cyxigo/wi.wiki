@@ -172,7 +172,28 @@ infinite := || => {
 infinite();
 ```
 
-The error message isn't pretty, but you'll definitely notice it.
+The error message isn't pretty, but you'll definitely notice it. Stack overflow doesn't happen with tail calls, about them...
+
+# Tail calls
+
+If a function's `return` statement returns a call expression directly – nothing wrapping it – Wi
+optimizes it into a **tail call**, reusing the current call frame instead of growing the stack:
+
+```scala
+count_down := |n| => {
+    if (n <= 0) {
+        return 0;
+    }
+
+    return count_down(n - 1); // tail call, won't overflow no matter how large n is!
+};
+
+count_down(200000000); // LARGE n!!! ...and no overflow!
+```
+
+This only applies when the call is directly in return position. `return count_down(n - 1) + 1;` or
+`return x && count_down(n - 1);` don't qualify, since the returned value isn't just the call's result.  
+So recursion has no limits? Welp, **sometimes** as you can see. Programming is confusing a bit like that.
 
 # Variadic Functions
 
@@ -248,5 +269,65 @@ runtime error: expected at least 1 arguments but got 0
 ```
 
 Variadic parameters are **optional**, you can just not pass any arguments and `args` will become `[]`.
+
+# Closures
+
+A function can reference variables from an enclosing function, even after that enclosing function has
+returned. This is called a **closure** – the function "closes over" those variables.
+
+> [!NOTE]
+> In Wi's implementation, technically every function is a closure. Key word: **"technically"**
+
+```scala
+make_counter := || => {
+    count := 0;
+    return || => {
+        count = count + 1;
+        return count;
+    };
+};
+
+counter := make_counter();
+std::puts(counter()); // 1
+std::puts(counter()); // 2
+std::puts(counter()); // 3
+```
+
+`count` lives inside `make_counter`, but the inner function keeps a live reference to it, so it can read
+and modify it long after `make_counter` itself returned. Each call to `make_counter` creates a brand
+new, independent `count`.
+
+This may be confusing a bit, but there are reasons why you should know about closures and their semantics, like...
+
+## Closures inside loops
+
+A common mistake: capturing a `for` loop's control variable directly.
+
+```scala
+fns := [];
+
+for (i := 0; i < 3; i = i + 1) {
+    fns->add(|| => i);
+}
+
+fns->each(|f| => std::puts(f())); // 3 3 3, not 0 1 2!
+```
+
+Boom! See? Told ya you should know about closures.
+
+Why does that happen? `i` is declared **once**, outside the loop body (technically), and every closure captures the **same** `i` – so by the time you call any of them, they all see its final value. To get a separate value per iteration, declare a new local inside the body and capture that instead:
+
+```scala
+fns := [];
+
+for (i := 0; i < 3; i = i + 1) {
+    j := i;
+    fns->add(|| => j);
+}
+
+fns->each(|f| => std::puts(f())); // 0 1 2, correct!
+```
+
+So my friend, **be careful** with closures.
 
 Next: [Objects](https://github.com/cyxigo/wi/wiki/Objects)
