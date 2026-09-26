@@ -218,8 +218,8 @@ Returns: `int` The exit code
 
 ### `wi_state_set_callbacks`
 
-Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions
-
+Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions  
+Parameters:
 - `wi_state* state`: Wi state instance
 - `wi_print_fn out_fn`: Standard output callback
 - `wi_print_fn error_fn`: Error output callback
@@ -229,7 +229,7 @@ Set the state callbacks. Safe to pass `NULL` for each. For more info about callb
 
 ### `wi_state_set_args`
 
-Set the command line arguments that will be available to Wi scripts via `os.args`  
+Set the command line arguments that will be available to Wi scripts via `os::args`  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -383,7 +383,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool` Type name
+Returns: `const char*` Type name
 
 ### `wi_is_real`
 
@@ -497,7 +497,7 @@ Push a bool onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `bool boolean`: Boolean
+- `bool bool_`: Bool
 
 ### `wi_push_string`
 
@@ -756,8 +756,8 @@ Returns: `bool` `true` if the argument is an object, `false` otherwise
 
 ### `wi_arg_is_module`
 
-Check if argument is a module
-
+Check if argument is a module  
+Parameters:
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
@@ -993,7 +993,7 @@ Parameters:
 
 ### `wi_module_get`
 
-Get an exported variable from a module and push it onto the stack  
+Get a global variable from a module and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -1009,7 +1009,7 @@ Each call that finds a live variable entry pushes its name then value and advanc
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `wi_object* object`: Target object
+- `wi_module* module`: Target module
 - `int* iter`: Iteration cursor, updated in place
 
 Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once every variable entry has been visited
