@@ -93,7 +93,7 @@ Wi's number type
 
 ### `wi_ref`
 
-Handle to a persistent Wi value reference, see `wi_ref_create`
+Handle to a persistent Wi value reference, see [`wi_ref_create`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference#wi_ref_create)
 
 ### `wi_array`
 
