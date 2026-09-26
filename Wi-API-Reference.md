@@ -91,6 +91,10 @@ for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
 
 Wi's number type
 
+### `wi_ref`
+
+Handle to a persistent Wi value reference, see `wi_ref_create`
+
 ### `wi_array`
 
 Opaque Wi array handle
@@ -119,7 +123,7 @@ The result of running Wi code
 - `WI_RUN_ERROR`: A runtime error or a compile error occurred, also used when out of memory
 - `WI_RUN_ABORT`: Execution was aborted early via `wi_state_abort`
 
-### `wi_print_fn(const char* text)`
+### `wi_print_fn(wi_state* state, const char* text)`
 
 Callback to print... something. Used by Wi for standard/error output printing
 
@@ -157,9 +161,9 @@ A single `{ name, function, arity, is_variadic }` row, used to register foreign 
 Create a new Wi state instance  
 Parameters:
 
-- `wi_conf conf`: Wi configuration, see `wi_conf.h` for more
+- `wi_conf conf`: Wi configuration, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh) for more
 
-Returns: `wi_state*` Created Wi state instance
+Returns: `wi_state*` The new Wi state instance
 
 ### `wi_delete_state`
 
@@ -178,6 +182,22 @@ Parameters:
 - `size_t heap_grow_factor`: Heap growth factor per major collection
 - `size_t young_max`: Young generation size before a minor collection
 
+### `wi_state_memory_used`
+
+Get the total number of bytes currently allocated by the garbage collector  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `size_t` Total bytes allocated
+
+### `wi_state_collect_garbage`
+
+Force a major garbage collection cycle  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
 ### `wi_state_was_eof_error`
 
 Checks if the last compile error occurred at **EOF**  
@@ -185,7 +205,16 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the last compile error occurred at EOF, `false` otherwise
+
+### `wi_state_exit_code`
+
+Get the exit code set by the last call to `std::exit` (defaults to `0`)  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `int` The exit code
 
 ### `wi_state_set_callbacks`
 
@@ -207,6 +236,24 @@ Parameters:
 - `int argc`: Number of arguments
 - `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behaviour)
 
+### `wi_state_set_extra`
+
+Set an opaque pointer on the state, for the embedder to attach application context to (e.g. a widget, some handle, anything).  
+Extra pointer is not touched by Wi in any way  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `void* extra`: Pointer to store, or `NULL`
+
+### `wi_state_extra`
+
+Get the pointer set by `wi_state_set_extra`  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `void*` The extra pointer, or `NULL` if none was set
+
 ### `wi_state_error`
 
 Throw a runtime error in the state  
@@ -218,7 +265,9 @@ Parameters:
 
 ### `wi_state_abort`
 
-Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run`. Must only be called while a script is running (e.g., from a foreign (C) function). Calling it outside `wi_state_run` is undefined behavior  
+Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run`.  
+Must only be called while a script is running (e.g., from a foreign (C) function).  
+Calling it outside `wi_state_run` is undefined behavior  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -240,6 +289,35 @@ Parameters:
 - `const char* src`: Code string
 
 Returns: `wi_run_result` Run result
+
+### `wi_ref_create`
+
+Create a persistent reference to the value at the stack top, popping it.
+
+Reference created by this function will survive until it is deleted (`wi_ref_delete`) or the state is (`wi_delete_state`)  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_ref` The new reference
+
+### `wi_ref_push`
+
+Push the value held by a reference onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_ref ref`: Target reference
+
+Returns: `bool` `true` if the reference exists and its value was pushed, `false` if it does not exist (already deleted or invalid)
+
+### `wi_ref_delete`
+
+Release a reference, letting the garbage collector reclaim its value  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_ref ref`: Target reference
 
 ### `wi_def_std`
 
@@ -267,17 +345,19 @@ Parameters:
 
 ### `wi_find`
 
-Find a global variable and push it onto the stack
+Find a global variable and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `const char *name`: Variable name
 
-Returns: `bool`
+Returns: `bool` `true` if the variable was found and pushed, `false` otherwise
 
 ### `wi_call`
 
-Call a Wi function that is **at the stack top**  
+Call a Wi function that is **at the stack top**.  
+Must only be called while the state is running (i.e. from within a foreign function called by Wi code).  
+Calling it outside that context is undefined behavior  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -294,43 +374,61 @@ Parameters:
 - `bool drop`: Whether to leave the return value at the stack or not
 - `char** error`: Optional pointer to store the error message (if any), can be `NULL`, must be freed manually
 
-Returns: `bool`
+Returns: `bool` `true` if the call succeeded, `false` if it raised an error
+
+### `wi_type`
+
+Get the type of the value at the stack top  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `bool` Type name
 
 ### `wi_is_real`
 
-Check if the value at the stack top is a real value  
+Check if the value at the stack top is a real  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a real, `false` otherwise
 
 ### `wi_is_null`
 
-Check if the value at the stack top is a null value  
+Check if the value at the stack top is null  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is null, `false` otherwise
 
 ### `wi_is_bool`
 
-Check if the value at the stack top is a boolean value  
+Check if the value at the stack top is a bool  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a bool, `false` otherwise
 
 ### `wi_is_string`
 
-Check if the value at the stack top is a string value  
+Check if the value at the stack top is a string  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a string, `false` otherwise
+
+### `wi_is_function`
+
+Check if the value at the stack top is a function (Wi or C)  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `bool` `true` if the value is a function (Wi or C), `false` otherwise
 
 ### `wi_is_array`
 
@@ -339,7 +437,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is an array, `false` otherwise
 
 ### `wi_is_map`
 
@@ -348,7 +446,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a map, `false` otherwise
 
 ### `wi_is_object`
 
@@ -357,7 +455,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is an object, `false` otherwise
 
 ### `wi_is_userdata`
 
@@ -367,20 +465,20 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
 
-Returns: `bool`
+Returns: `bool` `true` if the value is userdata of the given name, `false` otherwise
 
 ### `wi_is_module`
 
-Check if the value at the stack top is a module
+Check if the value at the stack top is a module  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a module, `false` otherwise
 
 ### `wi_push_real`
 
-Push a real value onto the stack  
+Push a real onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -388,14 +486,14 @@ Parameters:
 
 ### `wi_push_null`
 
-Push a null value onto the stack  
+Push null onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_push_bool`
 
-Push a boolean value onto the stack  
+Push a bool onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -403,7 +501,7 @@ Parameters:
 
 ### `wi_push_string`
 
-Push a string value onto the stack  
+Push a string onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -475,57 +573,57 @@ Parameters:
 
 ### `wi_pop_real`
 
-Pop a real value from the stack with type-checking  
+Pop a real from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_real`
+Returns: `wi_real` The popped real
 
 ### `wi_pop_null`
 
-Pop a null value from the stack with type-checking  
+Pop null from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_pop_bool`
 
-Pop a boolean value from the stack with type-checking  
+Pop a bool from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `bool`
+Returns: `bool` The popped bool
 
 ### `wi_pop_string`
 
-Pop a string value from the stack with type-checking  
+Pop a string from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int* count`: Optional pointer to store the string byte count, can be `NULL`
 - `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
-Returns: `char*`
+Returns: `char*` The popped string
 
 ### `wi_pop_array`
 
-Pop an array from the stack with type-checking
+Pop an array from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_array*`
+Returns: `wi_array*` The popped array
 
 ### `wi_pop_map`
 
-Pop a map from the stack with type-checking
+Pop a map from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_map*`
+Returns: `wi_map*` The popped map
 
 ### `wi_pop_userdata`
 
@@ -535,65 +633,85 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
 
-Returns: `void*`
+Returns: `void*` The popped userdata's data pointer
 
 ### `wi_pop_object`
 
-Pop an object from the stack with type-checking
+Pop an object from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_object*`
+Returns: `wi_object*` The popped object
 
 ### `wi_pop_module`
 
-Pop a module from the stack with type-checking
+Pop a module from the stack with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_module*`
+Returns: `wi_module*` The popped module
+
+### `wi_arg_type`
+
+Get the type name of an argument  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `const char*` Type name
 
 ### `wi_arg_is_real`
 
-Check if argument is a real value  
+Check if argument is a real  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is a real, `false` otherwise
 
 ### `wi_arg_is_null`
 
-Check if argument is a null value  
+Check if argument is null  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is null, `false` otherwise
 
 ### `wi_arg_is_bool`
 
-Check if argument is a boolean value  
+Check if argument is a bool  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is a bool, `false` otherwise
 
 ### `wi_arg_is_string`
 
-Check if argument is a string value  
+Check if argument is a string  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is a string, `false` otherwise
+
+### `wi_arg_is_function`
+
+Check if argument is a function value  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+
+Returns: `bool` `true` if the argument is a function (Wi or C), `false` otherwise
 
 ### `wi_arg_is_array`
 
@@ -603,26 +721,17 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is an array, `false` otherwise
 
 ### `wi_arg_is_map`
 
-Check if argument is a map
+Check if argument is a map  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
-
-### `wi_arg_is_function`
-
-Check if argument is a function value
-
-- `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
-
-Returns: `bool`
+Returns: `bool` `true` if the argument is a map, `false` otherwise
 
 ### `wi_arg_is_userdata`
 
@@ -633,16 +742,17 @@ Parameters:
 - `int arg`: Argument index (1-[arg_count])
 - `const char* name`: Userdata name, used for type-checking
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is userdata of the given name, `false` otherwise
 
 ### `wi_arg_is_object`
 
-Check if argument is an object
+Check if argument is an object  
+Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is an object, `false` otherwise
 
 ### `wi_arg_is_module`
 
@@ -651,7 +761,7 @@ Check if argument is a module
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool`
+Returns: `bool` `true` if the argument is a module, `false` otherwise
 
 ### `wi_arg_real`
 
@@ -665,7 +775,7 @@ Returns: `wi_real` Real argument
 
 ### `wi_arg_null`
 
-Type-check if argument is a null value  
+Type-check if argument is null
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -673,13 +783,13 @@ Parameters:
 
 ### `wi_arg_bool`
 
-Get a boolean argument with type-checking  
+Get a bool argument with type-checking  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
-Returns: `bool` Boolean argument
+Returns: `bool` Bool argument
 
 ### `wi_arg_string`
 
@@ -692,6 +802,24 @@ Parameters:
 - `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
 Returns: `char*` String argument
+
+### `wi_arg_check_function`
+
+Check if argument is a function and check its arity, without pushing it onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arity`: Function arity
+
+### `wi_arg_function`
+
+Check if argument is a function, check its arity, and push it onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arity`: Function arity
 
 ### `wi_arg_array`
 
@@ -712,15 +840,6 @@ Parameters:
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `wi_map*` Map argument
-
-### `wi_arg_function`
-
-Check if argument is a function, check it's arity, and push it onto the stack  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
-- `uint8_t arity`: Function arity
 
 ### `wi_arg_userdata`
 
@@ -760,7 +879,7 @@ Parameters:
 
 - `wi_array* array`: Target array
 
-Returns: `int`
+Returns: `int` The item count
 
 ### `wi_array_add`
 
@@ -772,27 +891,25 @@ Parameters:
 
 ### `wi_array_set`
 
-Set the value at the stack top as an array item at index, popping it.  
-Returns false if out of range  
+Set the value at the stack top as an array item at index, popping it  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_array* array`: Target array
 - `int index`: Item index
 
-Returns: `bool`
+Returns: `bool` `true` if the index was in range and the item was set, `false` otherwise
 
 ### `wi_array_get`
 
-Get an array item by index and push it onto the stack.  
-Pushes nothing and returns false if the index is out of range  
+Get an array item by index and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_array* array`: Target array
 - `int index`: Item index
 
-Returns: `bool`
+Returns: `bool` `true` and pushes the item if the index was in range, `false` and pushes nothing otherwise
 
 ### `wi_map_count`
 
@@ -801,7 +918,7 @@ Parameters:
 
 - `wi_map* map`: Target map
 
-Returns: `int`
+Returns: `int` The entry count
 
 ### `wi_map_set`
 
@@ -813,14 +930,25 @@ Parameters:
 
 ### `wi_map_get`
 
-Look up map key which is at the stack top.  
-Pushes nothing and returns false if key is not found  
+Look up map key which is at the stack top  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_map* map`: Target map
 
-Returns: `bool`
+Returns: `bool` `true` and pushes the value if the key was found, `false` and pushes nothing otherwise
+
+### `wi_map_next`
+
+Iterate over a map's entries. Pass `*iter = 0` on the first call.  
+Each call that finds a live entry pushes its key then value and advances `*iter`
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_map* map`: Target map
+- `int* iter`: Iteration cursor, updated in place
+
+Returns: `bool` `true` and pushes key/value, `false` and pushes nothing once every entry has been visited
 
 ### `wi_object_set`
 
@@ -833,15 +961,26 @@ Parameters:
 
 ### `wi_object_get`
 
-Get a field from an object and push it onto the stack.  
-Pushes nothing and returns false if the field doesn't exist  
+Get a field from an object and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_object* object`: Target object
 - `const char* name`: Field name
 
-Returns: `bool`
+Returns: `bool` `true` and pushes the value if the field exists, `false` and pushes nothing otherwise
+
+### `wi_object_next`
+
+Iterate over an object's fields. Pass `*iter = 0` on the first call.  
+Each call that finds a live field entry pushes its name then value and advances `*iter`  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_object* object`: Target object
+- `int* iter`: Iteration cursor, updated in place
+
+Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once every field entry has been visited
 
 ### `wi_module_set`
 
@@ -854,15 +993,26 @@ Parameters:
 
 ### `wi_module_get`
 
-Get an exported variable from a module and push it onto the stack.  
-Pushes nothing and returns false if the variable doesn't exist  
+Get an exported variable from a module and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_module* module`: Target module
 - `const char* name`: Export name
 
-Returns: `bool`
+Returns: `bool` `true` and pushes the value if the variable exists, `false` and pushes nothing otherwise
+
+### `wi_module_next`
+
+Iterate over a module's variables, including ones that were not exported. Pass `*iter = 0` on the first call.  
+Each call that finds a live variable entry pushes its name then value and advances `*iter`  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_object* object`: Target object
+- `int* iter`: Iteration cursor, updated in place
+
+Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once every variable entry has been visited
 
 # `wi_conf.h`
 
@@ -870,7 +1020,7 @@ Returns: `bool`
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.3.0-beta"`  
+Expands to: `"9.4.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -888,7 +1038,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `3`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_MINOR`       | `4`        | Wi MINOR version                                                        |
 |                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
@@ -938,4 +1088,4 @@ Parameters:
 - `wi_conf* conf`: Configuration bitmask
 - `wi_conf_flag flag`: Configuration flag
 
-Returns: `bool`
+Returns: `bool` `true` if the flag is set, `false` otherwise
