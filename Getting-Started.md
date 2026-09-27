@@ -18,7 +18,7 @@ wi --version
 
 Create a new file and name it `hello.wi`, then, in file, type simply:
 
-```scala
+```
 std::puts("Hello, World!");
 ```
 
