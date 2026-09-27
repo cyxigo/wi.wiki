@@ -6,7 +6,7 @@ While you were reading, my dear friend, you may have noticed `compile` and `runt
 
 What if you know some code **can** cause a runtime error? For example:
 
-```scala
+```
 select := |n, ...args| => args[n];
 std::puts(select(2));
 ```
@@ -21,7 +21,7 @@ runtime error: array index out of range: 2
 
 But we can use a handy builtin function called `std::try` – it accepts a function as the first argument, and all the next arguments get passed as the function's parameters:
 
-```scala
+```
 select := |n, ...args| => args[n];
 result := std::try(select, 2);
 
@@ -40,7 +40,7 @@ if (!result.ok) {
 
 Another example:
 
-```scala
+```
 select := |n, ...args| => args[n];
 result := std::try(select, 2);
 
@@ -60,10 +60,10 @@ array index out of range: 2
 
 We can also use `std::try` inside of the `select`, just wrap that dangerous code in a function:
 
-```scala
+```
 select := |n, ...args| => std::try(|x| => args[x], n).value || -1;
-std::puts(select(2)); // -1
-std::puts(select(2, 3, 4, 5)); // 5
+std::puts(select(2));          %% -1
+std::puts(select(2, 3, 4, 5)); %% 5
 ```
 
 > [!NOTE]
