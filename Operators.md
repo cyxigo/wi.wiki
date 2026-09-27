@@ -205,38 +205,38 @@ std::puts(bob.name);   %% Bob
 
 Full precedence table, from **tightest** to **loosest**:
 
-| Precedence | Operator   | Description           | Associativity   |
-| ---------- | ---------- | --------------------- | --------------- |
-| 1          | `a()`      | Function call         | Left-to-right → |
-|            | `a[]`      | Subscript             |                 |
-|            | `a::b`     | Module access         |                 |
-|            | `a.b`      | Field access          |                 |
-|            | `a->b()`   | Method invocation     |                 |
-| 2          | `#a`       | Length                | Right-to-left ← |
-|            | `-a`       | Negation              |                 |
-|            | `~a`       | Bitwise NOT           |                 |
-|            | `!a`       | Logical NOT           |                 |
-|            | `new a`    | Cloning               |                 |
-| 3          | `a ** b`   | Power                 | Right-to-left ← |
-| 4          | `a * b`    | Multiplication        | Left-to-right → |
-|            | `a / b`    | Division              |                 |
-|            | `a // b`   | Integer division      |                 |
-|            | `a % b`    | Modulo                |                 |
-| 5          | `a + b`    | Addition              | Left-to-right → |
-|            | `a - b`    | Subtraction           |                 |
-| 6          | `a >> b`   | Bitwise right shift   | Left-to-right → |
-|            | `a << b`   | Bitwise left shift    |                 |
-| 7          | `a & b`    | Bitwise AND           | Left-to-right → |
-| 8          | `a ^ b`    | Bitwise XOR           | Left-to-right → |
-| 9          | `a \| b`   | Bitwise OR            | Left-to-right → |
-| 10         | `a > b`    | Greater than          | Left-to-right → |
-|            | `a >= b`   | Greater than or equal |                 |
-|            | `a < b`    | Less than             |                 |
-|            | `a <= b`   | Less than or equal    |                 |
-| 11         | `a == b`   | Equality              | Left-to-right → |
-|            | `a != b`   | Inequality            |                 |
-| 12         | `a && b`   | Logical AND           | Left-to-right → |
-| 13         | `a \|\| b` | Logical OR            | Left-to-right → |
-| 14         | `a = b`    | Assignment            | Right-to-left ← |
+| Precedence | Operator           | Description           | Associativity   |
+| ---------- | ------------------ | --------------------- | --------------- |
+| 1          | `a()`              | Function call         | Left-to-right → |
+|            | `a[]`              | Subscript             |                 |
+|            | `a::b`             | Module access         |                 |
+|            | `a.b`              | Field access          |                 |
+|            | `a->b()`           | Method invocation     |                 |
+| 2          | `#a`               | Length                | Right-to-left ← |
+|            | `-a`               | Negation              |                 |
+|            | `~a`               | Bitwise NOT           |                 |
+|            | `!a`               | Logical NOT           |                 |
+|            | `new a`/`new a, b` | Cloning/Merging       |                 |
+| 3          | `a ** b`           | Power                 | Right-to-left ← |
+| 4          | `a * b`            | Multiplication        | Left-to-right → |
+|            | `a / b`            | Division              |                 |
+|            | `a // b`           | Integer division      |                 |
+|            | `a % b`            | Modulo                |                 |
+| 5          | `a + b`            | Addition              | Left-to-right → |
+|            | `a - b`            | Subtraction           |                 |
+| 6          | `a >> b`           | Bitwise right shift   | Left-to-right → |
+|            | `a << b`           | Bitwise left shift    |                 |
+| 7          | `a & b`            | Bitwise AND           | Left-to-right → |
+| 8          | `a ^ b`            | Bitwise XOR           | Left-to-right → |
+| 9          | `a \| b`           | Bitwise OR            | Left-to-right → |
+| 10         | `a > b`            | Greater than          | Left-to-right → |
+|            | `a >= b`           | Greater than or equal |                 |
+|            | `a < b`            | Less than             |                 |
+|            | `a <= b`           | Less than or equal    |                 |
+| 11         | `a == b`           | Equality              | Left-to-right → |
+|            | `a != b`           | Inequality            |                 |
+| 12         | `a && b`           | Logical AND           | Left-to-right → |
+| 13         | `a \|\| b`         | Logical OR            | Left-to-right → |
+| 14         | `a = b`            | Assignment            | Right-to-left ← |
 
 Next: [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
