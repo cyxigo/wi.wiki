@@ -2,13 +2,13 @@
 
 Attributes are **metadata for the Wi compiler** – an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
 
-```scala
+```
 name @attr := value;
 ```
 
 Also can be used with function parameters:
 
-```scala
+```
 f := |x @attr| => {
 };
 ```
@@ -19,7 +19,7 @@ Now let's go over each one!
 
 Marks variable as **read-only** – any attempt to reassign it will cause a compile error
 
-```scala
+```
 a @const := 10;
 a = 20;
 ```
@@ -38,7 +38,7 @@ compile error: cannot reassign variable a
 
 Suppress unused **local** (or a function parameter) warning
 
-```scala
+```
 f := |x| => {
 };
 ```
@@ -53,7 +53,7 @@ compile warning: local variable x was defined but not used
 
 With `@unused`:
 
-```scala
+```
 f := |x @unused| => {
 };
 ```
@@ -64,7 +64,7 @@ f := |x @unused| => {
 
 Mark variable as deprecated and warn on every use
 
-```scala
+```
 x @deprecated := "hi";
 std::puts(x);
 ```
