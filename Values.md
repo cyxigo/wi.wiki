@@ -24,6 +24,7 @@ Wi also supports other numeric notations such as:
 0xcafebabe %% hex!
 0b01010101 %% binary!
 0o07423124 %% octal, even! ...who uses octal?
+1e+9       %% scientific!
 ```
 
 # Null
@@ -69,8 +70,13 @@ In programming, an escape sequence is a combination of characters in a string th
 All supported escape sequences are:
 
 ```
+"\r" %% carriage return
 "\n" %% newline
 "\t" %% horizontal tab
+"\v" %% vertical tab
+"\b" %% backspace
+"\a" %% alarm beep (...alarm beep? really?)
+"\f" %% formfeed
 "\\" %% actual backslash
 "\"" %% double quotes inside a string
 "\0" %% NUL-byte – printing a string with one shows a space in its place, not the byte itself
