@@ -2,11 +2,11 @@
 
 This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference), but for **Standard Method Library**.
 
-| Type                                                                                      | Methods                                                                                                                                                                         |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `sub`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `compare`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where`             |
-| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort` |
-| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`                                                              |
+| Type                                                                                      | Methods                                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `sub`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `isdigit`, `isalpha`, `isalnum`, `compare`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where` |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `insertat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort`          |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`                                                                                   |
 
 # `string`
 
@@ -100,6 +100,39 @@ Parameters:
 - `string suffix`: Suffix to check for
 
 Returns: `bool`
+
+### `isdigit`
+
+Check if every character in a string is a digit (`0`-`9`).  
+Returns `false` for an empty string  
+Parameters:
+
+- `string str`: String
+
+Returns: `bool`  
+Note: is **not** UTF-8 aware
+
+### `isalpha`
+
+Check if every character in a string is an alphabetic character (`a`-`z`, `A`-`Z`).  
+Returns `false` for an empty string  
+Parameters:
+
+- `string str`: String
+
+Returns: `bool`  
+Note: is **not** UTF-8 aware
+
+### `isalnum`
+
+Check if every character in a string is alphanumeric (a digit or an alphabetic character).  
+Returns `false` for an empty string  
+Parameters:
+
+- `string str`: String
+
+Returns: `bool`  
+Note: is **not** UTF-8 aware
 
 ### `compare`
 
@@ -283,6 +316,17 @@ Parameters:
 - `real index`: Index to remove
 
 Returns: `any` the removed value
+
+### `insertat`
+
+Insert a value into an array at the given index  
+Parameters:
+
+- `array arr`: Array
+- `real index`: Index to insert at (can equal the array's current length, to insert at the end)
+- `any value`: Value to insert
+
+Returns: `any` the inserted value
 
 ### `pop`
 
