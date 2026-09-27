@@ -7,8 +7,8 @@ You have already seen them: `std::puts` that we used everywhere, `std` is a modu
 
 Module's variables have to come from... somewhere. When you write a Wi script you need to explicitly **export** a bunch of variables via `export` statement – only they will be available when importing that script as a module. Typically, exporting is done at the end of a Wi script. Let's create a script called `b.wi`:
 
-```scala
-// b.wi
+```
+%% b.wi
 x := 10;
 y := 20;
 z := 30;
@@ -25,15 +25,15 @@ Only `x` and `y` will be available from outside this script, `z` won't since we 
 
 Let's create our main script, called `a.wi`, and import `b.wi` using the `import` statement:
 
-```scala
-// a.wi
+```
+%% a.wi
 b := import "b";
 ```
 
 You don't need to write `.wi` in `import`, Wi handles it automatically. Now, we can access `x` and `y` via `::`!
 
-```scala
-// a.wi
+```
+%% a.wi
 b := import "b";
 std::puts(b::x);
 std::puts(b::y);
@@ -41,8 +41,8 @@ std::puts(b::y);
 
 However, if we try to access `z`:
 
-```scala
-// a.wi
+```
+%% a.wi
 b := import "b";
 std::puts(b::x);
 std::puts(b::y);
@@ -61,8 +61,8 @@ runtime error: variable z was not exported from module b.wi
 So don't forget to export-what-you-need!  
 If you try to `import` some script that doesn't exist, Wi will try to load a **library**, searching in the `lib` folder that is next to your Wi executable. You can clearly see this if you try to import an unexistent script:
 
-```scala
-// a.wi
+```
+%% a.wi
 c := import "c";
 ```
 
