@@ -211,7 +211,7 @@ Full precedence table, from **tightest** to **loosest**:
 |            | `a[]`      | Subscript             |                 |
 |            | `a::b`     | Module access         |                 |
 |            | `a.b`      | Field access          |                 |
-|            | `a->b()`   | Method invoke         |                 |
+|            | `a->b()`   | Method invocation     |                 |
 | 2          | `#a`       | Length                | Right-to-left ← |
 |            | `-a`       | Negation              |                 |
 |            | `~a`       | Bitwise NOT           |                 |
