@@ -6,7 +6,7 @@ In programming, a function is simply a reusable block of code. In Wi, functions 
 
 In Wi, functions are expressions, so to define a function you need to declare a variable and define it with a function expression:
 
-```scala
+```
 f := || => {
 };
 ```
@@ -15,7 +15,7 @@ Let's analyze what is what here.
 
 - `||`: this is the function's **parameter list**. A **parameter** is an input to a function. In this example `f` has no parameters. In this one, however:
 
-```scala
+```
 f := |x| => {
 };
 ```
@@ -34,7 +34,7 @@ Executing a function is called **calling** it. To call a function, we use the **
 
 For example, our good old function `f`. To call it, we need to pass a value to the parameter `x`:
 
-```scala
+```
 f := |x| => {
 };
 
@@ -43,7 +43,7 @@ f(10);
 
 Here, `10` is the **argument**, `x` is the **parameter**. We pass `10` into `x`. If you don't pass enough arguments into a function, you will cause a runtime error:
 
-```scala
+```
 f := |x| => {
 };
 
@@ -61,7 +61,7 @@ A technical term for a function's accepted parameter count is **arity**.
 
 Every function **returns** some value. Think of returning a value as the answer. You called a function, it answered with a value. Even if you don't specify one, Wi implicitly returns `null` from every function (the function has to answer our call). So if we were to print out the `f` example:
 
-```scala
+```
 f := |x| => {
 };
 
@@ -76,7 +76,7 @@ null
 
 But we have a handy `return` statement, which accepts an expression to make our answer different:
 
-```scala
+```
 f := |x| => {
     return x;
 };
@@ -92,7 +92,7 @@ Now when we call our `f`, it answers with `x`, its parameter, and since we passe
 
 `return` statement can also be used to stop some code from executing, for example:
 
-```scala
+```
 f := |x| => {
     if (x == 4) {
         return;
@@ -115,16 +115,16 @@ In this example, if the passed argument is 4, we won't print it. This program wi
 
 You can also make one-line functions that implicitly return a value! Let's say we have a function called `add` and we want it to do exactly what it should do – add two numbers:
 
-```scala
+```
 add := |a, b| => a + b;
-std::puts(add(2, 2)); // 4
+std::puts(add(2, 2)); %% 4
 ```
 
 Or another example:
 
-```scala
+```
 say_hi := |name| => std::puts("Hi ${name}!");
-say_hi("Bob"); // Hi Bob!
+say_hi("Bob"); %% Hi Bob!
 ```
 
 As I said earlier function's body is optional exactly because of this, pretty useful when you know function can be boiled down to exactly one simple line.
@@ -135,7 +135,7 @@ A function can call itself. This is called **recursion**.
 
 Let's define a function to calculate the factorial of a number `n` using recursion:
 
-```scala
+```
 factorial := |n| => {
     if (n <= 1) {
         return 1;
@@ -144,7 +144,7 @@ factorial := |n| => {
     return n * factorial(n - 1);
 };
 
-std::puts(factorial(5)); // 120
+std::puts(factorial(5)); %% 120
 ```
 
 Let's analyze what's happening here.
@@ -158,13 +158,13 @@ When we call `factorial(5)`, it checks if `n` is less than or equal to `1`. This
 
 Then the results "unwind":
 
-```scala
+```
 factorial(5) = 5 * 4 * 3 * 2 * 1 = 120
 ```
 
 **Recursion has limits**. If you call a function too many times without returning, you'll cause a **stack overflow**:
 
-```scala
+```
 infinite := || => {
     infinite();
 };
@@ -179,16 +179,16 @@ The error message isn't pretty, but you'll definitely notice it. Stack overflow 
 If a function's `return` statement returns a call expression directly – nothing wrapping it – Wi
 optimizes it into a **tail call**, reusing the current call frame instead of growing the stack:
 
-```scala
+```
 count_down := |n| => {
     if (n <= 0) {
         return 0;
     }
 
-    return count_down(n - 1); // tail call, won't overflow no matter how large n is!
+    return count_down(n - 1); %% tail call, won't overflow no matter how large n is!
 };
 
-count_down(200000000); // LARGE n!!! ...and no overflow!
+count_down(200000000); %% LARGE n!!! ...and no overflow!
 ```
 
 This only applies when the call is directly in return position. `return count_down(n - 1) + 1;` or
@@ -199,14 +199,14 @@ So recursion has no limits? Welp, **sometimes** as you can see. Programming is c
 
 But what if you want to create a function that takes _any_ number of arguments. You use a **variadic** function, here's how you define it:
 
-```scala
+```
 f := |...args| => {
 };
 ```
 
 `...` is the syntax for variadic parameters, `args` here is the name for the variadic parameters array, when we call a variadic function:
 
-```scala
+```
 f := |...args| => {
 };
 
@@ -221,7 +221,7 @@ f(1, 2, 3, 4);
 
 Variadic parameters can only appear as the last parameters, this syntax is invalid:
 
-```scala
+```
 f := |...args, b| => {
 };
 ```
@@ -238,14 +238,14 @@ compile error: expected |
 
 But you can add parameters **before** variadic parameters:
 
-```scala
+```
 f := |a, ...args| => {
 };
 ```
 
 Now, `f` requires **at least** one argument (`a`), so in this case:
 
-```scala
+```
 f := |a, ...args| => {
 };
 
@@ -254,7 +254,7 @@ f(1, 2, 3, 4);
 
 `a` becomes `1`, while `args` become `[2, 3, 4]`. But if we try:
 
-```scala
+```
 f := |a, ...args| => {
 };
 
@@ -278,7 +278,7 @@ returned. This is called a **closure** – the function "closes over" those vari
 > [!NOTE]
 > In Wi's implementation, technically every function is a closure. Key word: **"technically"**
 
-```scala
+```
 make_counter := || => {
     count := 0;
     return || => {
@@ -288,9 +288,9 @@ make_counter := || => {
 };
 
 counter := make_counter();
-std::puts(counter()); // 1
-std::puts(counter()); // 2
-std::puts(counter()); // 3
+std::puts(counter()); %% 1
+std::puts(counter()); %% 2
+std::puts(counter()); %% 3
 ```
 
 `count` lives inside `make_counter`, but the inner function keeps a live reference to it, so it can read
@@ -303,21 +303,21 @@ This may be confusing a bit, but there are reasons why you should know about clo
 
 A common mistake: capturing a `for` loop's control variable directly.
 
-```scala
+```
 fns := [];
 
 for (i := 0; i < 3; i = i + 1) {
     fns->add(|| => i);
 }
 
-fns->each(|f| => std::puts(f())); // 3 3 3, not 0 1 2!
+fns->each(|f| => std::puts(f())); %% 3 3 3, not 0 1 2!
 ```
 
 Boom! See? Told ya you should know about closures.
 
-Why does that happen? `i` is declared **once**, outside the loop body (technically), and every closure captures the **same** `i` – so by the time you call any of them, they all see its final value. To get a separate value per iteration, declare a new local inside the body and capture that instead:
+Why does that happen? `i` is declared **once** in the `for` loop's initializer, which runs a **single** time before the loop starts. The loop mutates `i` on each iteration, but it's the **same variable the whole time**. To get a separate value per iteration, declare a new local inside the body and capture that instead:
 
-```scala
+```
 fns := [];
 
 for (i := 0; i < 3; i = i + 1) {
@@ -325,7 +325,7 @@ for (i := 0; i < 3; i = i + 1) {
     fns->add(|| => j);
 }
 
-fns->each(|f| => std::puts(f())); // 0 1 2, correct!
+fns->each(|f| => std::puts(f())); %% 0 1 2, correct!
 ```
 
 So my friend, **be careful** with closures.
