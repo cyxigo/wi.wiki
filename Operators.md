@@ -20,66 +20,70 @@ This works with any value type, including functions and objects (we haven't talk
 
 As you've read in [Variables](https://github.com/cyxigo/wi/wiki/Variables), this operator modifies the variable.
 
-```scala
+```
 a := 10;
-a = 20; // a is now 20
+a = 20; %% a is now 20
 ```
 
 # Arithmetic
 
-```scala
-10 + 5; // 15 (addition)
-10 - 5; // 5 (subtraction)
-10 * 5; // 50 (multiplication)
-10 / 5; // 2 (division)
-10 % 3; // 1 (modulo – calculates the remainder of the division)
-2 ** 3; // 8 (power)
-
-// Comparison
-10 == 10; // true (is equal to)
-10 != 10; // false (is NOT equal to)
-1 > 2; // false (greater than)
-2 >= 2; // true (greater than OR equal to)
-1 < 2; // true (less than)
-2 <= 2; // true (less than OR equal to)
 ```
+10 + 5;  %% 15 (addition)
+10 - 5;  %% 5 (subtraction)
+10 * 5;  %% 50 (multiplication)
+10 / 5;  %% 2 (division)
+10 // 3; %% 3 (integer division)
+10 % 3;  %% 1 (modulo – calculates the remainder of the division)
+2 ** 3;  %% 8 (power)
+
+%% Comparison
+10 == 10; %% true (is equal to)
+10 != 10; %% false (is NOT equal to)
+1 > 2;    %% false (greater than)
+2 >= 2;   %% true (greater than OR equal to)
+1 < 2;    %% true (less than)
+2 <= 2;   %% true (less than OR equal to)
+```
+
+> [!NOTE]
+> If you're coming from Python or Lua, Wi's `//` and `%` behavior might confuse you because in Wi – they behave the same as in C, i.e. they **truncate** the result rather than **floor** it.
 
 # Logical
 
 `&&` means logical AND – the result is truthy **if and only if** both operands are truthy.
 
-```scala
-true && false; // false
-true && true; // true
-false && true; // false
-false && false; // false
+```
+true && false;  %% false
+true && true;   %% true
+false && true;  %% false
+false && false; %% false
 ```
 
 `||` means logical OR – the result is truthy **if and only if** at least one of operands is truthy.
 
-```scala
-true || false; // true
-true || true; // true
-false || true; // true
-false || false; // false
+```
+true || false;  %% true
+true || true;   %% true
+false || true;  %% true
+false || false; %% false
 ```
 
 `!` means logical NOT – the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
 
-```scala
-!true; // false
-!false; // true
-!0; // true
-!1; // false
+```
+!true;  %% false
+!false; %% true
+!0;     %% true
+!1;     %% false
 ```
 
 These operators work on comparison expressions because comparison results in a boolean value:
 
-```scala
-!(10 == 10); // false
-!(10 != 10); // true
-(1 > 2) && (2 >= 2); // false
-(1 < 2) || (2 <= 2); // true
+```
+!(10 == 10);         %% false
+!(10 != 10);         %% true
+(1 > 2) && (2 >= 2); %% false
+(1 < 2) || (2 <= 2); %% true
 ```
 
 It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` is falsy – everything else is truthy.
@@ -89,30 +93,30 @@ It is worth mentioning that in Wi you can check falsiness of **every** value typ
 Bitwise operators work on the **binary representation** of numbers. They operate on the individual bits (0s and 1s).
 I won't talk much about binary math here because you should know or should learn about it yourself – it isn't **that** important to Wi programming.
 
-```scala
-5 | 3; // 7 (bitwise OR)
-5 ^ 3; // 6 (bitwise XOR)
-5 & 3; // 1 (bitwise AND)
-5 << 1; // 10 (bitwise left shift)
-5 >> 1; // 2 (bitwise right shift)
-~5; // -6 (bitwise NOT)
+```
+5 | 3;  %% 7 (bitwise OR)
+5 ^ 3;  %% 6 (bitwise XOR)
+5 & 3;  %% 1 (bitwise AND)
+5 << 1; %% 10 (bitwise left shift)
+5 >> 1; %% 2 (bitwise right shift)
+~5;     %% -6 (bitwise NOT)
 ```
 
 # Length
 
 Length operator `#` is used to get the length of an indexable value (strings, arrays, and maps):
 
-```scala
-std::puts(#[1, 2, 3]); // 3
-std::puts(#"string"); // 6
-std::puts(#{ "x": 10, "y": 20 }); // 2
+```
+std::puts(#[1, 2, 3]);            %% 3
+std::puts(#"string");             %% 6
+std::puts(#{ "x": 10, "y": 20 }); %% 2
 ```
 
 # Call
 
 Call operator `()` is used to call functions. We'll talk about them soon. It accepts arguments separated by `,`:
 
-```scala
+```
 my_function(arg1, arg2);
 ```
 
@@ -120,58 +124,58 @@ my_function(arg1, arg2);
 
 Subscript operator `[]` is used to access elements of collections – strings, arrays and maps.
 
-```scala
-[1, 2, 3][0]; // 1
-"Hello"[0]; // H
-{ "x": 10 }["x"]; // 10
+```
+[1, 2, 3][0];     %% 1
+"Hello"[0];       %% H
+{ "x": 10 }["x"]; %% 10
 ```
 
 # Module access
 
 Module access operator `::` is used to access exported variables from a module.
 
-```scala
-// module.wi
+```
+%% module.wi
 x := 20;
 
 export {
     x
 };
 
-// main.wi
+%% main.wi
 module := import "module";
-std::puts(module::x); // 20
+std::puts(module::x); %% 20
 ```
 
 # Field
 
 The field operator `.` is used to access fields of an object.
 
-```scala
+```
 obj.x = 10;
-obj.x; // 10
+obj.x; %% 10
 ```
 
 # Invoke
 
 The invocation operator `->` is used to call a method on an object and pass object as the first argument. So instead of:
 
-```scala
+```
 obj.method(obj, argument);
 ```
 
 You write:
 
-```scala
+```
 obj->method(argument);
 ```
 
 It also works with built-in types:
 
-```scala
-"string"->sub(1, 4); // tri
-[10]->count(); // 1
-{ "a": 1, "b": 2 }->keys(); // ["a", "b"]
+```
+"string"->sub(1, 4);        %% tri
+[10]->count();              %% 1
+{ "a": 1, "b": 2 }->keys(); %% ["a", "b"]
 ```
 
 Everything about objects and methods will make more sense later after you read about them.
@@ -180,7 +184,7 @@ Everything about objects and methods will make more sense later after you read a
 
 The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
 
-```scala
+```
 obj_person := object {
     name: "";
 };
@@ -193,8 +197,8 @@ bob := new obj_person {
     name: "Bob";
 };
 
-std::puts(alice.name); // Alice
-std::puts(bob.name);   // Bob
+std::puts(alice.name); %% Alice
+std::puts(bob.name);   %% Bob
 ```
 
 `new` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
@@ -216,6 +220,7 @@ Full precedence table, from **tightest** to **loosest**:
 | 3          | `a ** b`   | Power                 | Right-to-left ← |
 | 4          | `a * b`    | Multiplication        | Left-to-right → |
 |            | `a / b`    | Division              |                 |
+|            | `a // b`   | Integer division      |                 |
 |            | `a % b`    | Modulo                |                 |
 | 5          | `a + b`    | Addition              | Left-to-right → |
 |            | `a - b`    | Subtraction           |                 |
