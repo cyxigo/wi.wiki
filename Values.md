@@ -8,7 +8,7 @@ Let's go through each one.
 
 A real number is any number. In Wi's implementation, it uses double-precision floating point format.
 
-```scala
+```
 0
 1234
 0.4321
@@ -20,17 +20,17 @@ A real number is any number. In Wi's implementation, it uses double-precision fl
 
 Wi also supports other numeric notations such as:
 
-```scala
-0xcafebabe // hex!
-0b01010101 // binary!
-0o074 // octal, even! ...who uses octal?
+```
+0xcafebabe %% hex!
+0b01010101 %% binary!
+0o07423124 %% octal, even! ...who uses octal?
 ```
 
 # Null
 
 `null` represents nothing – an absence of a value.
 
-```scala
+```
 null
 ```
 
@@ -38,7 +38,7 @@ null
 
 Bool (short for **boolean**) can store only two values: `true` or `false`. They are used to indicate whether a condition is truthy or falsy.
 
-```scala
+```
 true
 false
 ```
@@ -47,7 +47,7 @@ false
 
 A string is an **immutable** array of characters. Once created, you can access its characters via `[]`, but you **cannot** mutate it.
 
-```scala
+```
 "Hello World!"
 "I love Wi"
 "Meow"
@@ -55,9 +55,9 @@ A string is an **immutable** array of characters. Once created, you can access i
 
 Accessing characters:
 
-```scala
-"Hello"[0]; // H
-"Hello"[4]; // o
+```
+"Hello"[0]; %% H
+"Hello"[4]; %% o
 ```
 
 > [!IMPORTANT]
@@ -68,22 +68,22 @@ Accessing characters:
 In programming, an escape sequence is a combination of characters in a string that starts with a backslash and converts into a special or non-printable character. For example, a newline! How are you going to write a newline? You use escape sequence `\n`!  
 All supported escape sequences are:
 
-```java
-"\n" // newline
-"\t" // horizontal tab
-"\\" // actual backslash
-"\"" // double quotes inside a string
-"\0" // NUL-byte – printing a string with one shows a space in its place, not the byte itself
-"\$" // $ is reserved for string interpolation, so this allows you to use it without starting an interpolation
+```
+"\n" %% newline
+"\t" %% horizontal tab
+"\\" %% actual backslash
+"\"" %% double quotes inside a string
+"\0" %% NUL-byte – printing a string with one shows a space in its place, not the byte itself
+"\$" %% $ is reserved for string interpolation, so this allows you to use it without starting an interpolation
 ```
 
 ## String interpolation
 
 You can embed expressions directly inside a string with `${ }`:
 
-```scala
+```
 x := 10;
-std::puts("x is ${x} and x + 1 is ${x + 1}"); // x is 10 and x + 1 is 11
+std::puts("x is ${x} and x + 1 is ${x + 1}"); %% x is 10 and x + 1 is 11
 ```
 
 That's called **string interpolation**.  
@@ -93,7 +93,7 @@ Interpolation can be nested (an interpolated expression can itself contain a str
 
 You can also write a **raw string** using backticks (\`) instead of double quotes. Raw strings don't process escape sequences (like `\n`), don't process interpolations, and can span multiple lines:
 
-```js
+```
 `C:\Users\no need to escape backslashes here`;
 ```
 
@@ -103,22 +103,22 @@ An array is a linear collection of data. Items are accessed via `[i]`, where `i`
 
 Arrays **can** be mutated:
 
-```scala
+```
 a := [1, 2, 3];
-a[0] = 10; // [10, 2, 3]
+a[0] = 10; %% [10, 2, 3]
 ```
 
 Or using built-in methods:
 
-```scala
+```
 a := [1, 2, 3];
-a->add(10); // [1, 2, 3, 10]
-a->remove(2); // [1, 3, 10]
+a->add(10);   %% [1, 2, 3, 10]
+a->remove(2); %% [1, 3, 10]
 ```
 
 Accessing an index out of range will cause a runtime error:
 
-```scala
+```
 a := [];
 a[0];
 ```
@@ -132,17 +132,17 @@ runtime error: array index out of range: 0
 
 Map is a non-linear collection of key-value pairs. Access values with `[key]`:
 
-```scala
+```
 m := { "x": 10 };
-std::puts(m["x"]); // 10
+std::puts(m["x"]); %% 10
 
 m["y"] = 20;
-std::puts(m["y"]); // 20
+std::puts(m["y"]); %% 20
 ```
 
 Accessing a key that does not exist will cause a runtime error:
 
-```scala
+```
 m := {};
 std::puts(m["x"]);
 ```
@@ -154,7 +154,7 @@ runtime error: map has no key x
 
 Using NaN as a key (e.g. from `0 / 0`) will cause a runtime error, since NaN never equals itself and could never be looked up again:
 
-```scala
+```
 m := {};
 m[0 / 0] = 10;
 ```
