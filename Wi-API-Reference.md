@@ -220,6 +220,7 @@ Returns: `int` The exit code
 
 Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions  
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `wi_print_fn out_fn`: Standard output callback
 - `wi_print_fn error_fn`: Error output callback
@@ -289,6 +290,19 @@ Parameters:
 - `const char* src`: Code string
 
 Returns: `wi_run_result` Run result
+
+### `wi_load`
+
+Compile Wi code into a function without running it, pushing it onto the stack.  
+Running this function will run the code and hand you back a module on the stack, so technically the same as `import`ing a script.  
+`arg_count` for the said function will be `0`  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `const char* file_path`: Path to the script, used for error messages
+- `const char* src`: Code string
+
+Returns: `bool` `true` and pushes the function on success, `false` and pushes nothing on a compile error
 
 ### `wi_ref_create`
 
@@ -758,6 +772,7 @@ Returns: `bool` `true` if the argument is an object, `false` otherwise
 
 Check if argument is a module  
 Parameters:
+
 - `wi_state* state`: Wi state instance
 - `int arg`: Argument index (1-[arg_count])
 
@@ -1020,7 +1035,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.4.0-beta"`  
+Expands to: `"9.5.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1038,7 +1053,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `4`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_MINOR`       | `5`        | Wi MINOR version                                                        |
 |                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
