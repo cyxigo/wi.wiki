@@ -10,7 +10,7 @@ Control flow is used to decide what blocks of code will execute and how many tim
 
 The simplest statement: if condition is truthy – execute a block of code; if not – don't.
 
-```scala
+```
 if (1 < 0) {
     std::puts("Won't execute");
 }
@@ -18,7 +18,7 @@ if (1 < 0) {
 
 But we can also provide an `else` clause. **If** condition of `if` is not truthy, the `else` branch executes:
 
-```scala
+```
 if (1 < 0) {
     std::puts("Won't execute");
 } else {
@@ -28,7 +28,7 @@ if (1 < 0) {
 
 You can also combine `else` with `if`!:
 
-```scala
+```
 if (1 < 0) {
     std::puts("Won't execute");
 } else if (1 > 0) {
@@ -44,7 +44,7 @@ You can create many many branches with this.
 
 The simplest looping statement: **while** condition is truthy, execute the block of code.
 
-```scala
+```
 i := 0;
 
 while (i < 10) {
@@ -74,15 +74,15 @@ The `for` statement is a looping statement which consists of four parts: an **in
 
 Syntax:
 
-```scala
+```
 for (initializer; condition; increment) {
-    // code here
+    %% code here
 }
 ```
 
 For example, our `while` example can be written as a `for` statement more gracefully:
 
-```scala
+```
 for (i := 0; i < 10; i = i + 1) {
     std::puts(i);
 }
@@ -110,7 +110,7 @@ Will print:
 
 You can use `for` to go through array elements:
 
-```scala
+```
 a := [1, 2, 3, 4];
 
 for (i := 0; i < #a; i = i + 1) {
@@ -131,7 +131,7 @@ Will print:
 
 Sometimes you want to end the loop right from inside the loop itself. That's what `break` does:
 
-```scala
+```
 for (i := 0; i < 10; i = i + 1) {
     if (i == 4) {
         break;
@@ -154,7 +154,7 @@ Will print only:
 
 Sometimes you want to **skip** one iteration of the loop. That's what `continue` does:
 
-```scala
+```
 for (i := 0; i < 10; i = i + 1) {
     if (i == 4) {
         continue;
@@ -184,7 +184,7 @@ See? It didn't execute `std::puts(i);` because we decided that **if `i` is 4**, 
 
 Imagine you have a variable `x` and you need to check multiple **cases** of its value, if it's two or three values – `if-else` branches would suffice, but longer branches of `if-else` would become harder and harder to read. That's where `switch` comes in:
 
-```java
+```
 switch (x) {
     case 0: std::puts("zero");
     case 1, 2: std::puts("one or two");
@@ -192,11 +192,14 @@ switch (x) {
 }
 ```
 
+> [!NOTE]
+> Usually, in C-like languages `switch` behaves a bit differently, and requires `break` – otherwise one case would **fall** to another one, which is called **fallthrough**. Wi doesn't have that and does not require `break` in every `switch` `case`.
+
 If `x` is `0` we print `"zero"`, if it's `1` or `2` we print `"one"`, and by `default` we print `"something else"`.
 
 `switch` compares an **expression** against its `case`s. Each `case` represents a **case** where **expression** is something, `case` expects a **statement** so, of course, you can type something like:
 
-```java
+```
 switch (x) {
     case 0: {
         y := 2;
@@ -209,7 +212,7 @@ switch (x) {
 
 `default` is what happens if no case matches against compared expression. So it's the **default** case! It also, **must** come last, you will catch an error if you try to type something like:
 
-```java
+```
 switch (x) {
     case 0: {
         y := 2;
