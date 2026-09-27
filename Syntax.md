@@ -1,24 +1,24 @@
-Wi's syntax is C-like, meaning it feels familiar to anyone who has used C, C++, C#, Java, or similar languages.
+Wi's syntax is C-like, meaning it feels a bit familiar to anyone who has used C, C++, C#, Java, or similar languages.
 
 # Comments
 
-Wi comments are just like in other C-like languages – single line comments start with `//`:
+Wi comments are a bit different from usual C-like languages comments; usually, they are `//` for line comments and `/* ... */` for block comments, but Wi uses `//` for integer division so it's reserved. Instead, Wi uses:
 
-```scala
-// This is a single line comment.
+```
+%% This is a single line comment
 ```
 
-And block comments start with `/*` and end with `*/`:
+And block comments start with `%*` and end with `*%`:
 
-```scala
-/* This is an amazing block comment. */
+```
+%* This is an amazing block comment *%
 ```
 
 # Names
 
 Names in Wi can include `_`, and numbers:
 
-```scala
+```
 _name
 abc123
 _1name
@@ -65,11 +65,11 @@ PascalCaseIsEvenWorse
 
 Code in Wi is organized into blocks. A block begins with `{` and ends with `}`
 
-```scala
+```
 {
     a := 10;
     b := "b";
-    // and some other code...
+    %% and some other code...
 }
 ```
 
