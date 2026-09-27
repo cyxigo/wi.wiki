@@ -2,7 +2,7 @@
 
 Variables store values. You can create a variable with `:=`:
 
-```scala
+```
 my_var := 10;
 ```
 
@@ -19,7 +19,7 @@ Before looking further into scopes, first I want to make some terminology clear:
 
 So in:
 
-```scala
+```
 my_var := 10;
 ```
 
@@ -29,7 +29,7 @@ my_var := 10;
 
 It's simple. Just variable name, `=`, and new value:
 
-```scala
+```
 my_var = 20;
 ```
 
@@ -39,7 +39,7 @@ A scope is a region of code where a variable is visible and can be accessed. Wi 
 
 For example:
 
-```scala
+```
 {
     a := 10;
 }
@@ -53,17 +53,17 @@ std::puts(a);
 
 Any variable defined at the **top-level code** (outside any block) is a **global variable** and can be accessed by any scope:
 
-```scala
+```
 x := 10;
 
 {
-    std::puts(x); // 10
+    std::puts(x); %% 10
 }
 ```
 
 # Outer scopes
 
-```scala
+```
 {
     a := 1;
 
@@ -83,7 +83,7 @@ Here, for scope where `b` lives ("b" scope), outer scope is where `a` lives ("a"
 
 Wi does not allow creating multiple variables with the same name in the **same scope**:
 
-```scala
+```
 a := 10;
 a := 20;
 ```
@@ -98,15 +98,15 @@ compile error: variable a is already defined
 
 But Wi allows **shadowing** – inner scopes can declare a variable with the same name as one in the outer scope:
 
-```scala
+```
 a := 10;
 
 {
     a := 20;
-    std::puts(a); // 20
+    std::puts(a); %% 20
 }
 
-std::puts(a); // 10, unchanged
+std::puts(a); %% 10, unchanged
 ```
 
 Next: [Operators](https://github.com/cyxigo/wi/wiki/Operators)
