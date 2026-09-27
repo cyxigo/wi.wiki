@@ -5,9 +5,9 @@ Every language has a standard library, Wi has one too. This page is a reference 
 | Module name                                                                    | Description                  | Constants                          | Functions                                                                                                                                                                                                                                                                                        |
 | ------------------------------------------------------------------------------ | ---------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                                    | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
-| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                                    | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                               |
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                                    | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                      |
 | [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `seek`                                                                                                                                                                                                           |
-| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                  | `abs`, `acos`, `asin`, `atan`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                   |
+| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                  | `abs`, `acos`, `asin`, `atan`, `atan2`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                          |
 
 # `std`
 
@@ -338,6 +338,15 @@ Parameters:
 
 Returns: `bool` whether the rename succeeded
 
+### `isdir`
+
+Check if a path is a directory  
+Parameters:
+
+- `string path`: Path
+
+Returns: `bool`
+
 ### `cwd`
 
 Get the current working directory  
@@ -515,6 +524,16 @@ Get the arc tangent of a number, in radians
 Parameters:
 
 - `real x`: Value
+
+Returns: `real`
+
+### `atan2`
+
+Get the arc tangent of `y / x`, using the signs of both arguments to determine the correct quadrant, in radians  
+Parameters:
+
+- `real y`: Y value
+- `real x`: X value
 
 Returns: `real`
 
