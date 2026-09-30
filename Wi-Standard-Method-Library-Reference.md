@@ -39,8 +39,8 @@ Parameters:
 
 - `string str`: String
 
-Returns: `string`  
-Note: is **not** UTF-8 aware (will only work on ASCII, everything else - no op)
+Returns: `string` uppercased `str`  
+Note: is **not** UTF-8 aware (will only work on ASCII, everything else – no op)
 
 ### `lower`
 
@@ -49,8 +49,8 @@ Parameters:
 
 - `string str`: String
 
-Returns: `string`  
-Note: is **not** UTF-8 aware (will only work on ASCII, everything else - no op)
+Returns: `string` lowercased `str`  
+Note: is **not** UTF-8 aware (will only work on ASCII, everything else – no op)
 
 ### `trim`
 
@@ -59,7 +59,7 @@ Parameters:
 
 - `string str`: String
 
-Returns: `string`
+Returns: `string` `str` with leading and trailing whitespace removed
 
 ### `has`
 
@@ -69,7 +69,7 @@ Parameters:
 - `string str`: String
 - `string target`: Substring to search for
 
-Returns: `bool`
+Returns: `bool` `true` if `str` contains `target`, `false` otherwise
 
 ### `indexof`
 
@@ -89,7 +89,7 @@ Parameters:
 - `string str`: String
 - `string prefix`: Prefix to check for
 
-Returns: `bool`
+Returns: `bool` `true` if `str` starts with `prefix`, `false` otherwise
 
 ### `endswith`
 
@@ -99,7 +99,7 @@ Parameters:
 - `string str`: String
 - `string suffix`: Suffix to check for
 
-Returns: `bool`
+Returns: `bool` `true` if `str` ends with `suffix`, `false` otherwise
 
 ### `isdigit`
 
@@ -109,7 +109,7 @@ Parameters:
 
 - `string str`: String
 
-Returns: `bool`  
+Returns: `bool` `true` if every character in `str` is a digit, `false` otherwise  
 Note: is **not** UTF-8 aware
 
 ### `isalpha`
@@ -120,7 +120,7 @@ Parameters:
 
 - `string str`: String
 
-Returns: `bool`  
+Returns: `bool` `true` if every character in `str` is an alphabetic character, `false` otherwise  
 Note: is **not** UTF-8 aware
 
 ### `isalnum`
@@ -131,7 +131,7 @@ Parameters:
 
 - `string str`: String
 
-Returns: `bool`  
+Returns: `bool` `true` if every character in `str` is alphanumeric, `false` otherwise  
 Note: is **not** UTF-8 aware
 
 ### `compare`
@@ -142,7 +142,7 @@ Parameters:
 - `string a`: String A
 - `string b`: String B
 
-Returns: `bool` whether `a` sorts before `b`
+Returns: `bool` `true` if `a` sorts before `b`, `false` otherwise
 
 ### `replace`
 
@@ -153,7 +153,7 @@ Parameters:
 - `string old`: Substring to replace
 - `string new`: Replacement string
 
-Returns: `string`
+Returns: `string` new string with every occurrence of `old` replaced by `new`
 
 ### `split`
 
@@ -172,7 +172,7 @@ Parameters:
 
 - `string str`: String
 
-Returns: `string`
+Returns: `string` reversed `str`
 
 ### `repeat`
 
@@ -222,7 +222,7 @@ Parameters:
 
 - `array arr`: Array
 
-Returns: `array` copy
+Returns: `array` shallow copy of `arr`
 
 ### `clear`
 
@@ -238,7 +238,7 @@ Parameters:
 
 - `array arr`: Array
 
-Returns: `real`
+Returns: `real` current item capacity of `arr`
 
 ### `count`
 
@@ -247,7 +247,7 @@ Parameters:
 
 - `array arr`: Array
 
-Returns: `real`
+Returns: `real` number of items in `arr`
 
 ### `reverse`
 
@@ -285,7 +285,7 @@ Parameters:
 - `array arr`: Array
 - `any value`: Value to search for
 
-Returns: `bool`
+Returns: `bool` `true` if `arr` contains `value`, `false` otherwise
 
 ### `indexof`
 
@@ -305,7 +305,7 @@ Parameters:
 - `array arr`: Array
 - `any value`: Value to remove
 
-Returns: `bool` whether a value was found and removed
+Returns: `bool` `true` if a value was found and removed, `false` otherwise
 
 ### `removeat`
 
@@ -416,7 +416,7 @@ Parameters:
 
 - `map m`: Map
 
-Returns: `map` copy
+Returns: `map` shallow copy of `m`
 
 ### `clear`
 
@@ -432,7 +432,7 @@ Parameters:
 
 - `map m`: Map
 
-Returns: `real`
+Returns: `real` current entry capacity of `m`
 
 ### `count`
 
@@ -441,7 +441,7 @@ Parameters:
 
 - `map m`: Map
 
-Returns: `real`
+Returns: `real` number of live entries in `m`
 
 ### `keys`
 
@@ -469,7 +469,7 @@ Parameters:
 - `map m`: Map
 - `any key`: Key to check for
 
-Returns: `bool`
+Returns: `bool` `true` if `m` has `key`, `false` otherwise
 
 ### `getordefault`
 
@@ -480,7 +480,7 @@ Parameters:
 - `any key`: Key to look up
 - `any default`: Value to return if the key is not present
 
-Returns: `any`
+Returns: `any` value for `key`, or `default` if the key is not present
 
 ### `remove`
 
@@ -490,7 +490,7 @@ Parameters:
 - `map m`: Map
 - `any key`: Key to remove
 
-Returns: `bool` whether the key existed and was removed
+Returns: `bool` `true` if `key` existed and was removed, `false` otherwise
 
 ### `each`
 
