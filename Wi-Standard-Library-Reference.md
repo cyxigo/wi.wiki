@@ -383,15 +383,18 @@ Parameters:
 
 ### `SEEK_SET`
 
-Seek from the beginning of the file
+Seek from the beginning of the file  
+Value: platform-defined
 
 ### `SEEK_CUR`
 
-Seek from the current position
+Seek from the current position  
+Value: platform-defined
 
 ### `SEEK_END`
 
-Seek from the end of the file
+Seek from the end of the file  
+Value: platform-defined
 
 ## Functions
 
