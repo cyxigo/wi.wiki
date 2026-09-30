@@ -521,6 +521,15 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
 
+### `wi_push_lstring`
+
+Push a string with an explicit byte count onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
+- `int count`: String byte count
+
 ### `wi_push_array`
 
 Push a new, empty array onto the stack  
@@ -777,6 +786,14 @@ Parameters:
 - `int arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a module, `false` otherwise
+
+### `wi_push_arg`
+
+Push a copy of an argument (of any type) onto the stack  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int arg`: Argument index (1-[arg_count])
 
 ### `wi_arg_real`
 
@@ -1035,7 +1052,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.6.0-beta"`  
+Expands to: `"9.7.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1053,7 +1070,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `6`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_MINOR`       | `7`        | Wi MINOR version                                                        |
 |                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
