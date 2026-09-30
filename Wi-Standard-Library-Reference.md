@@ -39,7 +39,7 @@ Returns: `string` read line, or `null` on end of input
 ### `ismain`
 
 Check if current script is the main one, i.e. the script used to start program execution  
-Returns: `bool`
+Returns: `bool` `true` if the current script is the main script, `false` otherwise
 
 ### `exit`
 
@@ -55,7 +55,7 @@ Force a major garbage collection cycle
 ### `memoryused`
 
 Get the total number of bytes currently allocated by the garbage collector  
-Returns: `real`
+Returns: `real` total bytes allocated
 
 ### `error`
 
@@ -72,7 +72,7 @@ Parameters:
 - `any value`: Value to check
 - `string message`: Error message
 
-Returns: `bool`
+Returns: `bool` always `true` – a falsy value raises a runtime error instead of returning
 
 ### `try`
 
@@ -95,30 +95,30 @@ Returns: `string` value type
 
 ### `isreal`
 
-Check if the value is a real value  
+Check if the value is a real  
 Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a real, `false` otherwise
 
 ### `isnull`
 
-Check if the value is a null value  
+Check if the value is null  
 Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is null, `false` otherwise
 
 ### `isbool`
 
-Check if the value is a bool value  
+Check if the value is a bool  
 Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a bool, `false` otherwise
 
 ### `isstring`
 
@@ -127,7 +127,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a string, `false` otherwise
 
 ### `isarray`
 
@@ -136,7 +136,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is an array, `false` otherwise
 
 ### `ismap`
 
@@ -145,7 +145,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a map, `false` otherwise
 
 ### `isforeign`
 
@@ -154,7 +154,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a foreign (C) function, `false` otherwise
 
 ### `isfunction`
 
@@ -163,7 +163,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a function, `false` otherwise
 
 ### `isobject`
 
@@ -172,7 +172,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is an object, `false` otherwise
 
 ### `isuserdata`
 
@@ -181,7 +181,7 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is a userdata, `false` otherwise
 
 ### `isfalsy`
 
@@ -190,11 +190,11 @@ Parameters:
 
 - `any value`: Value to check
 
-Returns: `bool`
+Returns: `bool` `true` if the value is falsy, `false` otherwise
 
 ### `real`
 
-Try and convert a value to a real value  
+Try and convert a value to a real  
 Parameters:
 
 - `any value`: Value to convert
@@ -203,7 +203,7 @@ Returns: `real` converted value
 
 ### `bool`
 
-Try and convert a value to a bool value  
+Try and convert a value to a bool  
 Parameters:
 
 - `any value`: Value to convert
@@ -226,7 +226,7 @@ Parameters:
 
 - `real codepoint`: Unicode codepoint
 
-Returns: `string`
+Returns: `string` the resulting one-character string
 
 ### `hasfield`
 
@@ -236,7 +236,7 @@ Parameters:
 - `object obj`: Object
 - `string field`: Field name
 
-Returns: `bool`
+Returns: `bool` `true` if `obj` has a field named `field`, `false` otherwise
 
 ### `fields`
 
@@ -249,13 +249,13 @@ Returns: `map` object fields
 
 ### `equals`
 
-Deep equality check - compared to standard `==` it compares arrays, maps, and objects **structurally** and not by their reference in memory  
+Deep equality check – compared to standard `==` it compares arrays, maps, and objects **structurally** and not by their reference in memory  
 Parameters:
 
 - `any a`: Value A
 - `any b`: Value B
 
-Returns: `bool`
+Returns: `bool` `true` if `a` and `b` are structurally equal, `false` otherwise
 
 # `os`
 
@@ -264,17 +264,17 @@ Returns: `bool`
 ### `clock`
 
 Get the number of CPU seconds elapsed since the program started  
-Returns: `real`
+Returns: `real` CPU seconds elapsed since the program started
 
 ### `monotonic`
 
-Get the number of seconds elapsed on a monotonic clock, unaffected by system clock changes  
-Returns: `real`
+Get the number of seconds elapsed on the monotonic clock, unaffected by system clock changes  
+Returns: `real` seconds elapsed on the monotonic clock
 
 ### `time`
 
 Get the current Unix timestamp (seconds since epoch)  
-Returns: `real`
+Returns: `real` current Unix timestamp
 
 ### `date`
 
@@ -294,7 +294,7 @@ Parameters:
 - `string value`: Value to set
 - `bool overwrite`: Whether to overwrite an existing value
 
-Returns: `bool` whether the variable was set
+Returns: `bool` `true` if the variable was set, `false` otherwise
 
 ### `getenv`
 
@@ -326,7 +326,7 @@ Parameters:
 
 - `string path`: File path
 
-Returns: `bool` whether the file was removed
+Returns: `bool` `true` if the file was removed, `false` otherwise
 
 ### `rename`
 
@@ -336,7 +336,7 @@ Parameters:
 - `string old`: Current file path
 - `string new`: New file path
 
-Returns: `bool` whether the rename succeeded
+Returns: `bool` `true` if the rename succeeded, `false` otherwise
 
 ### `isdir`
 
@@ -345,12 +345,12 @@ Parameters:
 
 - `string path`: Path
 
-Returns: `bool`
+Returns: `bool` `true` if the path is a directory, `false` otherwise
 
 ### `cwd`
 
 Get the current working directory  
-Returns: `string`
+Returns: `string` current working directory
 
 ### `mkdir`
 
@@ -359,7 +359,7 @@ Parameters:
 
 - `string path`: Directory path
 
-Returns: `bool` whether the directory was created
+Returns: `bool` `true` if the directory was created, `false` otherwise
 
 ### `listdir`
 
@@ -402,7 +402,7 @@ Parameters:
 
 - `string path`: File path
 
-Returns: `bool`
+Returns: `bool` `true` if the file exists, `false` otherwise
 
 ### `open`
 
@@ -479,14 +479,17 @@ Returns: `real` new absolute position in the file
 
 ### `E`
 
+Euler's number  
 Value: `2.7182818284590452354`
 
 ### `PI`
 
+The ratio of a circle's circumference to its diameter  
 Value: `3.14159265358979323846`
 
 ### `HUGE`
 
+A value representing positive infinity  
 Value: `inf`
 
 ## Functions
@@ -498,7 +501,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` absolute value of `x`
 
 ### `acos`
 
@@ -507,7 +510,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` arc cosine of `x`, in radians
 
 ### `asin`
 
@@ -516,7 +519,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` arc sine of `x`, in radians
 
 ### `atan`
 
@@ -525,7 +528,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` arc tangent of `x`, in radians
 
 ### `atan2`
 
@@ -535,7 +538,7 @@ Parameters:
 - `real y`: Y value
 - `real x`: X value
 
-Returns: `real`
+Returns: `real` arc tangent of `y / x`, in radians
 
 ### `ceil`
 
@@ -544,7 +547,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` `x` rounded up to the nearest integer
 
 ### `clamp`
 
@@ -555,7 +558,7 @@ Parameters:
 - `real min`: Minimum value
 - `real max`: Maximum value
 
-Returns: `real`
+Returns: `real` `x` clamped between `min` and `max`
 
 ### `cos`
 
@@ -564,7 +567,7 @@ Parameters:
 
 - `real x`: Angle, in radians
 
-Returns: `real`
+Returns: `real` cosine of `x`
 
 ### `deg`
 
@@ -582,7 +585,7 @@ Parameters:
 
 - `real x`: Exponent
 
-Returns: `real`
+Returns: `real` `e` raised to the power of `x`
 
 ### `floor`
 
@@ -591,7 +594,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` `x` rounded down to the nearest integer
 
 ### `mod`
 
@@ -601,7 +604,7 @@ Parameters:
 - `real a`: Dividend
 - `real b`: Divisor
 
-Returns: `real`
+Returns: `real` floating-point remainder of `a / b`
 
 ### `log`
 
@@ -611,7 +614,7 @@ Parameters:
 - `real value`: Value
 - `real base`: Logarithm base
 
-Returns: `real`
+Returns: `real` logarithm of `value` with base `base`
 
 ### `log10`
 
@@ -620,7 +623,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` base-10 logarithm of `x`
 
 ### `ln`
 
@@ -629,7 +632,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` natural logarithm of `x`
 
 ### `max`
 
@@ -638,7 +641,7 @@ Parameters:
 
 - `real ...values`: Values to compare (at least two)
 
-Returns: `real`
+Returns: `real` largest of the given values
 
 ### `min`
 
@@ -647,7 +650,7 @@ Parameters:
 
 - `real ...values`: Values to compare (at least two)
 
-Returns: `real`
+Returns: `real` smallest of the given values
 
 ### `pow`
 
@@ -657,7 +660,7 @@ Parameters:
 - `real base`: Base
 - `real exp`: Exponent
 
-Returns: `real`
+Returns: `real` `base` raised to the power of `exp`
 
 ### `rad`
 
@@ -693,7 +696,7 @@ Parameters:
 - `real x`: Value
 - `real decimals`: Optional number of decimal places to round to (up to `1`)
 
-Returns: `real`
+Returns: `real` `x` rounded to the nearest integer, or to `decimals` decimal places if given
 
 ### `sin`
 
@@ -702,7 +705,7 @@ Parameters:
 
 - `real x`: Angle, in radians
 
-Returns: `real`
+Returns: `real` sine of `x`
 
 ### `sign`
 
@@ -720,7 +723,7 @@ Parameters:
 
 - `real x`: Value
 
-Returns: `real`
+Returns: `real` square root of `x`
 
 ### `tan`
 
@@ -729,4 +732,4 @@ Parameters:
 
 - `real x`: Angle, in radians
 
-Returns: `real`
+Returns: `real` tangent of `x`
