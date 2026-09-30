@@ -200,7 +200,7 @@ Parameters:
 
 ### `wi_state_was_eof_error`
 
-Checks if the last compile error occurred at **EOF**  
+Check if the last compile error occurred at EOF
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -235,7 +235,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int argc`: Number of arguments
-- `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behaviour)
+- `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behavior)
 
 ### `wi_state_set_extra`
 
@@ -519,7 +519,7 @@ Push a string onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
+- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behavior)
 
 ### `wi_push_lstring`
 
@@ -527,7 +527,7 @@ Push a string with an explicit byte count onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behaviour)
+- `const char* string`: String (**must** be valid UTF-8, invalid - undefined behavior)
 - `int count`: String byte count
 
 ### `wi_push_array`
@@ -728,7 +728,7 @@ Returns: `bool` `true` if the argument is a string, `false` otherwise
 
 ### `wi_arg_is_function`
 
-Check if argument is a function value  
+Check if argument is a function  
 Parameters:
 
 - `wi_state* state`: Wi state instance
