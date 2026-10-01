@@ -69,11 +69,14 @@ c := import "c";
 Output is:
 
 ```
-compile error: could not import c
+compile error: failed to import module c
    no script c.wi
-   failed to load library /home/cyxigo/wi/bin/lib/c.so:
-   /home/cyxigo/wi/bin/lib/c.so: cannot open shared object file: No such file or directory
-   |
+   no script c/init.wi
+   no script /home/cyxigo/wi/bin/lib/c.wi
+   no script /home/cyxigo/wi/bin/lib/c/init.wi
+   failed to load library ./c.so: cannot open shared object file: No such file or directory
+   failed to load library /home/cyxigo/wi/bin/lib/c.so: cannot open shared object file: No such file or directory
+   | 
  2 | c := import "c";
    |              ^
    --> a.wi:2:14
