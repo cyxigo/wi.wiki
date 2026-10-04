@@ -682,7 +682,7 @@ Get the type name of an argument
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `const char*` Type name
 
@@ -692,7 +692,7 @@ Check if argument is a real
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a real, `false` otherwise
 
@@ -702,7 +702,7 @@ Check if argument is null
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is null, `false` otherwise
 
@@ -712,7 +712,7 @@ Check if argument is a bool
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a bool, `false` otherwise
 
@@ -722,7 +722,7 @@ Check if argument is a string
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a string, `false` otherwise
 
@@ -732,7 +732,7 @@ Check if argument is a function
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a function (Wi or C), `false` otherwise
 
@@ -742,7 +742,7 @@ Check if argument is an array
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is an array, `false` otherwise
 
@@ -752,7 +752,7 @@ Check if argument is a map
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a map, `false` otherwise
 
@@ -762,7 +762,7 @@ Check if argument is userdata
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `bool` `true` if the argument is userdata of the given name, `false` otherwise
@@ -773,7 +773,7 @@ Check if argument is an object
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is an object, `false` otherwise
 
@@ -783,7 +783,7 @@ Check if argument is a module
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` `true` if the argument is a module, `false` otherwise
 
@@ -793,7 +793,7 @@ Push a copy of an argument (of any type) onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 ### `wi_arg_real`
 
@@ -801,7 +801,7 @@ Get a real argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `wi_real` Real argument
 
@@ -811,7 +811,7 @@ Type-check if argument is null
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 ### `wi_arg_bool`
 
@@ -819,7 +819,7 @@ Get a bool argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `bool` Bool argument
 
@@ -829,7 +829,7 @@ Get a string argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 - `int* count`: Optional pointer to store the string byte count, can be `NULL`
 - `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
@@ -841,7 +841,7 @@ Check if argument is a function and check its arity, without pushing it onto the
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 - `uint8_t arity`: Function arity
 
 ### `wi_arg_function`
@@ -850,7 +850,7 @@ Check if argument is a function, check its arity, and push it onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 - `uint8_t arity`: Function arity
 
 ### `wi_arg_array`
@@ -859,7 +859,7 @@ Get an array argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `wi_array*` Array argument
 
@@ -869,7 +869,7 @@ Get a map argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `wi_map*` Map argument
 
@@ -879,7 +879,7 @@ Get userdata argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `void*` Userdata argument
@@ -890,7 +890,7 @@ Get an object argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `wi_object*` Object argument
 
@@ -900,7 +900,7 @@ Get a module argument with type-checking
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int arg`: Argument index (1-[arg_count])
+- `uint8_t arg`: Argument index (1-[arg_count])
 
 Returns: `wi_module*` Module argument
 
@@ -1052,7 +1052,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.7.0-beta"`  
+Expands to: `"9.7.1-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1071,8 +1071,9 @@ Default configuration (all flags disabled)
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
 |                     | `WI_VERSION_MINOR`       | `7`        | Wi MINOR version                                                        |
-|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
+|                     | `WI_VERSION_PATCH`       | `1`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
+|                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                   |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
 |                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                     |
 |                     | `WI_LOCAL_MAX`           | `255`      | Maximum number of local variables in a function                         |
