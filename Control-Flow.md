@@ -224,7 +224,7 @@ switch (x) {
 ```
 
 ```
-compile error: cannot have another case or default after default
+compile error: cannot have another 'case' or 'default' after 'default'
    |
  7 |     case 1, 2: std::puts("one or two");
    |     ^^^^
