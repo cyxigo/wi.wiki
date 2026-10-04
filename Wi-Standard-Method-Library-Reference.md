@@ -231,6 +231,8 @@ Parameters:
 
 - `array arr`: Array
 
+Returns: `array` the same array
+
 ### `capacity`
 
 Get the current item capacity of an array  
@@ -275,7 +277,7 @@ Parameters:
 - `array arr`: Array
 - `any value`: Value to add
 
-Returns: `any` the added value
+Returns: `array` the same array
 
 ### `has`
 
@@ -326,7 +328,7 @@ Parameters:
 - `real index`: Index to insert at (can equal the array's current length, to insert at the end)
 - `any value`: Value to insert
 
-Returns: `any` the inserted value
+Returns: `array` the same array
 
 ### `pop`
 
@@ -374,6 +376,8 @@ Parameters:
 
 - `array arr`: Array
 - `function fn`: Function called with `(item)` for each item
+
+Returns: `array` the same array
 
 ### `select`
 
@@ -424,6 +428,8 @@ Remove all the entries from a map
 Parameters:
 
 - `map m`: Map
+
+Returns: `map` the same map
 
 ### `capacity`
 
@@ -499,6 +505,8 @@ Parameters:
 
 - `map m`: Map
 - `function fn`: Function called with `(key, value)` for each entry
+
+Returns: `map` the same map
 
 ### `select`
 
