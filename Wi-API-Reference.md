@@ -1051,7 +1051,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_module* module`: Target module
-- `const char* name`: Export name
+- `const char* name`: Variable name
 
 ### `wi_module_get`
 
@@ -1060,7 +1060,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `wi_module* module`: Target module
-- `const char* name`: Export name
+- `const char* name`: Variable name
 
 Returns: `bool` `true` and pushes the value if the variable exists, `false` and pushes nothing otherwise
 
