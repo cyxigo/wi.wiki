@@ -34,4 +34,18 @@ You should see:
 Hello, World!
 ```
 
+# Command line
+
+Running `wi` without a script starts the REPL. Available options:
+
+| Option                 | Description                                       |
+| ---------------------- | ------------------------------------------------- |
+| `-h`, `--help`         | Show help                                         |
+| `-v`, `--version`      | Show version information                          |
+| `-pc`, `--print-code`  | Print bytecode after compilation                  |
+| `-sgc`, `--stress-gc`  | Run garbage collection on every allocation        |
+| `-lgc`, `--log-gc`     | Log garbage collection                            |
+| `-nw`, `--no-warnings` | Suppress compiler warnings                        |
+| `--`                   | Treat all remaining arguments as script arguments |
+
 Congratulations! Wi is installed and working. So what are you waiting for? Start with learning about its [syntax](https://github.com/cyxigo/wi/wiki/Syntax)!
