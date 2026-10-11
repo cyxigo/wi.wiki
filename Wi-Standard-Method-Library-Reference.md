@@ -2,11 +2,14 @@
 
 This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference), but for **Standard Method Library**.
 
-| Type                                                                                      | Methods                                                                                                                                                                                              |
-| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `sub`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `isdigit`, `isalpha`, `isalnum`, `compare`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where` |
-| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `insertat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort`          |
-| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`                                                                                   |
+| Type                                                                                      | Methods                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `sub`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `isdigit`, `isalpha`, `isalnum`, `compare`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where`, `find` |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `insertat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort`, `find`          |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`, `find`                                                                                   |
+
+> [!NOTE]
+> Modifying an array or a map from inside a callback (`each`, `select`, `where`, `sort`, `find`) is a runtime error.
 
 # `string`
 
@@ -192,9 +195,12 @@ Parameters:
 - `string str`: String
 - `function fn`: Function called with `(char)` for each character
 
+Returns: `string` the same string
+
 ### `select`
 
-Create a new string by transforming each character with a function
+Create a new string by transforming each character with a function  
+Parameters:
 
 - `string str`: String
 - `function fn`: Function called with `(char)` for each character, its return value is concatenated to the result string, return value **must** be a string
@@ -210,6 +216,16 @@ Parameters:
 - `function fn`: Function called with `(char)` for each character
 
 Returns: `string` new string for which `fn` returned truthy
+
+### `find`
+
+Get the first character for which a function returns a truthy value  
+Parameters:
+
+- `string str`: String
+- `function fn`: Function called with `(char)` for each character
+
+Returns: `string` the first matching character, or `null` if there is none
 
 # `array`
 
@@ -409,6 +425,16 @@ Parameters:
 
 Returns: `array` the same array, sorted
 
+### `find`
+
+Get the first item for which a function returns a truthy value  
+Parameters:
+
+- `array arr`: Array
+- `function fn`: Function called with `(item)` for each item
+
+Returns: `any` the first matching item, or `null` if there is none
+
 # `map`
 
 ## Methods
@@ -528,3 +554,13 @@ Parameters:
 - `function fn`: Function called with `(key, value)` for each entry
 
 Returns: `map` new map of entries for which `fn` returned truthy
+
+### `find`
+
+Get the key of the first entry for which a function returns a truthy value  
+Parameters:
+
+- `map m`: Map
+- `function fn`: Function called with `(key, value)` for each entry
+
+Returns: `any` the key of the first matching entry, or `null` if there is none
