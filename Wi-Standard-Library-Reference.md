@@ -15,7 +15,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 
 ### `print`
 
-Print values to the standard output
+Print values to the standard output **without** any trailing newline  
 Parameters:
 
 - `any ...args`: Values to print
@@ -32,7 +32,7 @@ Parameters:
 Read a line from standard input  
 Parameters:
 
-- `any ...prompt`: A prompt to print before input (up to `1`)
+- `string ...prompt`: A prompt to print before input (up to `1`)
 
 Returns: `string` read line, or `null` on end of input
 
