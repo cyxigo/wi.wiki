@@ -389,7 +389,7 @@ Parameters:
 
 ### `wi_find`
 
-Find a global variable and push it onto the stack  
+Find a global variable (a foreign one defined via `wi_def`, or one from the main module) and push it onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
