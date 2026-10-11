@@ -34,6 +34,8 @@ You should see:
 Hello, World!
 ```
 
+Congratulations! Wi is installed and working. So what are you waiting for? Start with learning about its [syntax](https://github.com/cyxigo/wi/wiki/Syntax)!
+
 # Command line
 
 Running `wi` without a script starts the REPL. Available options:
@@ -47,5 +49,3 @@ Running `wi` without a script starts the REPL. Available options:
 | `-lgc`, `--log-gc`     | Log garbage collection                            |
 | `-nw`, `--no-warnings` | Suppress compiler warnings                        |
 | `--`                   | Treat all remaining arguments as script arguments |
-
-Congratulations! Wi is installed and working. So what are you waiting for? Start with learning about its [syntax](https://github.com/cyxigo/wi/wiki/Syntax)!
