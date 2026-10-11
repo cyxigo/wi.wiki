@@ -106,7 +106,7 @@ std::puts(a3.x); %% 3
 > [!TIP]
 > You should almost always use constructor functions. They are much safer and flexible. If your object later gets a field that is a reference type you can just modify constructor function to include the new behavior, avoiding TONS of code update.
 
-You can not worry about strings since they're immutable and stuff, but you need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard library offers us `copy` functions for arrays and maps:
+You can not worry about strings since they're immutable and stuff, but you need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard method library offers us `copy` methods for arrays and maps:
 
 ```
 array1 := [1, 2, 3];
