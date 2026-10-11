@@ -2,12 +2,12 @@
 
 Every language has a standard library, Wi has one too. This page is a reference to it.
 
-| Module name                                                                    | Description                  | Constants                          | Functions                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------------------------------------------ | ---------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                                    | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
-| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                                    | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                      |
-| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `seek`                                                                                                                                                                                                           |
-| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                  | `abs`, `acos`, `asin`, `atan`, `atan2`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                          |
+| Module name                                                                    | Description                  | Variables                                                       | Functions                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                                                                 | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `call`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                                                                 | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                              |
+| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `stdin`, `stdout`, `stderr`, `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `seek`                                                                                                                                                                                                                   |
+| [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                                               | `abs`, `acos`, `asin`, `atan`, `atan2`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                  |
 
 # `std`
 
@@ -15,14 +15,14 @@ Every language has a standard library, Wi has one too. This page is a reference 
 
 ### `print`
 
-Print values to the standard output **without** a trailing newline  
+Print values to the standard output
 Parameters:
 
 - `any ...args`: Values to print
 
 ### `puts`
 
-Print values to the standard output **with** a trailing newline  
+Print values to the standard output, each followed by its own newline  
 Parameters:
 
 - `any ...args`: Values to print
@@ -72,7 +72,7 @@ Parameters:
 - `any value`: Value to check
 - `string message`: Error message
 
-Returns: `bool` always `true` – a falsy value raises a runtime error instead of returning
+Returns: `any` the checked `value` – a falsy value raises a runtime error instead of returning
 
 ### `try`
 
@@ -84,9 +84,19 @@ Parameters:
 
 Returns: `object` with fields `ok`, `value`, and `error`
 
+### `call`
+
+Call a function with the items of an array as its arguments  
+Parameters:
+
+- `function fn`: Function to call
+- `array args`: Function arguments (up to `255`)
+
+Returns: `any` value returned by `fn`
+
 ### `type`
 
-Get value type  
+Get value type (userdata reports its own name, e.g. `file`)  
 Parameters:
 
 - `any value`: Value
@@ -278,7 +288,7 @@ Returns: `real` current Unix timestamp
 
 ### `date`
 
-Break a Unix timestamp down into its date/time components
+Break a Unix timestamp down into its date/time components (in UTC)  
 Parameters:
 
 - `real timestamp`: Unix timestamp (seconds since epoch)
@@ -307,7 +317,7 @@ Returns: `string` value, or `null` if not set
 
 ### `args`
 
-Get the command line arguments passed to the script after the `--`  
+Get the command line arguments: the first item is the main script path, followed by everything passed after the `--`  
 Returns: `array` of string arguments
 
 ### `system`
@@ -379,7 +389,22 @@ Parameters:
 
 # `io`
 
-## Constants
+## Variables
+
+### `stdin`
+
+Standard input file handle (read-only)  
+Closing it is a no-op
+
+### `stdout`
+
+Standard output file handle (write-only), goes through the state's output callback  
+Closing it only flushes
+
+### `stderr`
+
+Standard error file handle (write-only), goes through the state's error callback  
+Closing it only flushes
 
 ### `SEEK_SET`
 
@@ -478,7 +503,7 @@ Returns: `real` new absolute position in the file
 
 # `math`
 
-## Constants
+## Variables
 
 ### `E`
 
@@ -639,7 +664,7 @@ Returns: `real` natural logarithm of `x`
 
 ### `max`
 
-Get the largest of the given values
+Get the largest of the given values (if any value is `NaN`, the result is `NaN`)  
 Parameters:
 
 - `real ...values`: Values to compare (at least two)
@@ -648,7 +673,7 @@ Returns: `real` largest of the given values
 
 ### `min`
 
-Get the smallest of the given values
+Get the smallest of the given values (if any value is `NaN`, the result is `NaN`)  
 Parameters:
 
 - `real ...values`: Values to compare (at least two)
