@@ -14,9 +14,17 @@ And block comments start with `%*` and end with `*%`:
 %* This is an amazing block comment *%
 ```
 
+Block comments nest, so this is a single comment:
+
+```
+%* outer %* inner *% still outer *%
+```
+
+A shebang line (`#!`) at the very start of a file is ignored as well.
+
 # Names
 
-Names in Wi can include `_`, and numbers:
+Names in Wi are ASCII only (a non-ASCII character is a compile error) and can include `_`, and numbers (but can't start with one):
 
 ```
 _name
