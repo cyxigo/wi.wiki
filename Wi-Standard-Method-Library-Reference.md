@@ -417,7 +417,7 @@ Returns: `array` new array of items for which `fn` returned truthy
 
 ### `sort`
 
-Sort an array **in place** using a comparator function  
+Sort an array **in place** using a comparator function (elements that compare equal may end up in any order)  
 Parameters:
 
 - `array arr`: Array
