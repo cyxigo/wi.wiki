@@ -12,7 +12,7 @@ This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki
 > Modifying an array or a map from inside a callback (`each`, `select`, `where`, `sort`, `find`) is a runtime error.
 
 > [!NOTE]
-> `has`, `indexof`, and `remove` compare items with `==`, so arrays, maps, and objects are matched by reference (use `std::equals` for structural comparison)
+> `has`, `indexof`, and `remove` compare items with `==`, so arrays, maps, and objects are matched by reference (use `std::equals` for structural comparison).
 
 # `string`
 
