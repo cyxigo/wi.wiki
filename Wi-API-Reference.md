@@ -189,7 +189,7 @@ Parameters:
 Create a new Wi state instance. Must be freed via `wi_delete_state`  
 Parameters:
 
-- `wi_conf conf`: Wi configuration, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh) for more (**must** outlive the state, Wi keeps the pointer)
+- `wi_conf* conf`: Wi configuration, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh) for more (**must** outlive the state, Wi keeps the pointer)
 
 Returns: `wi_state*` The new Wi state instance, or `NULL` if out of memory
 
