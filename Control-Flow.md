@@ -127,6 +127,8 @@ Will print:
 4
 ```
 
+Every part of the `for` is optional, so `for (;;) { ... }` is an infinite loop.
+
 # Break
 
 Sometimes you want to end the loop right from inside the loop itself. That's what `break` does:
