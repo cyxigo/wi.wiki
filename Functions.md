@@ -41,7 +41,7 @@ f := |x| => {
 f(10);
 ```
 
-Here, `10` is the **argument**, `x` is the **parameter**. We pass `10` into `x`. If you don't pass enough arguments into a function, you will cause a runtime error:
+Here, `10` is the **argument**, `x` is the **parameter**. We pass `10` into `x`. If you pass the wrong number of arguments into a function, you will cause a runtime error:
 
 ```
 f := |x| => {
