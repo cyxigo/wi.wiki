@@ -78,4 +78,24 @@ compile warning: use of deprecated variable x
 hi
 ```
 
+# Combining
+
+Attributes can be combined:
+
+```
+a @const @deprecated := 10;
+```
+
+# Unknown attributes
+
+An unknown attribute is a compile error:
+
+```
+compile error: unknown attribute hello
+   |
+ 1 | a @hello := 0;
+   |    ^^^^^
+   --> file.wi:1:4
+```
+
 Next: [The End](https://github.com/cyxigo/wi/wiki/The-End)
