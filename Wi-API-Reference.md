@@ -85,6 +85,19 @@ for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
 }
 ```
 
+### `WI_CHECK_VERSION`
+
+Calls `wi_check_version` with `WI_VERSION_MAJOR` provided by the included [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh)  
+Parameters:
+
+- `state`: Wi state instance
+
+Expands to:
+
+```c
+wi_check_version(state, WI_VERSION_MAJOR)
+```
+
 ## Types
 
 ### `wi_real`
@@ -135,7 +148,7 @@ Use example: print all warnings
 ### `wi_import_load_fn(wi_state* state, const char* path)`
 
 Function called in the `import` statement. Use this in a custom virtual filesystem (your app, for example).  
-Must return Wi code
+Must return Wi code as a NUL-terminated `malloc`ed string (Wi takes ownership and `free`s it) or `NULL` if the file failed to load
 
 ### `wi_import_exists_fn(wi_state* state, const char* path)`
 
@@ -156,14 +169,29 @@ A single `{ name, function, arity, is_variadic }` row, used to register foreign 
 
 ## Functions
 
-### `wi_new_state`
+### `wi_abi_version`
 
-Create a new Wi state instance  
+Get the MAJOR version of the Wi library used
+
+Returns: `int` `WI_VERSION_MAJOR` of the Wi library used
+
+### `wi_check_version`
+
+Check whether the Wi library used and the code making the call match MAJOR versions.  
+Will raise a compile or a runtime error depending on the call context  
 Parameters:
 
-- `wi_conf conf`: Wi configuration, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh) for more
+- `wi_state* state`: Wi state instance
+- `int version`: `WI_VERSION_MAJOR` of the code making the call
 
-Returns: `wi_state*` The new Wi state instance
+### `wi_new_state`
+
+Create a new Wi state instance. Must be freed via `wi_delete_state`  
+Parameters:
+
+- `wi_conf conf`: Wi configuration, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh) for more (**must** outlive the state, Wi keeps the pointer)
+
+Returns: `wi_state*` The new Wi state instance, or `NULL` if out of memory
 
 ### `wi_delete_state`
 
@@ -235,7 +263,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int argc`: Number of arguments
-- `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behavior)
+- `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behavior, and **must** outlive the state, Wi keeps the pointer)
 
 ### `wi_state_set_extra`
 
@@ -282,11 +310,12 @@ Parameters:
 
 ### `wi_state_run`
 
-Execute Wi code  
+Execute Wi code.  
+Must not be called from a foreign library's `wi_module_init` or from `wi_import_exists_fn`  
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* file_path`: Path to the script, used for error messages
+- `const char* file_path`: Path to the script, used for error messages (**must** outlive the state, Wi keeps the pointer)
 - `const char* src`: Code string
 
 Returns: `wi_run_result` Run result
@@ -295,11 +324,12 @@ Returns: `wi_run_result` Run result
 
 Compile Wi code into a function without running it, pushing it onto the stack.  
 Running this function will run the code and hand you back a module on the stack, so technically the same as `import`ing a script.  
-`arg_count` for the said function will be `0`  
+`arg_count` for the said function will be `0`.  
+Must not be called from a foreign library's `wi_module_init` or from `wi_import_exists_fn`  
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* file_path`: Path to the script, used for error messages
+- `const char* file_path`: Path to the script, used for error messages (**must** outlive the state, Wi keeps the pointer)
 - `const char* src`: Code string
 
 Returns: `bool` `true` and pushes the function on success, `false` and pushes nothing on a compile error
@@ -1052,7 +1082,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.7.1-beta"`  
+Expands to: `"9.8.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1070,8 +1100,8 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                             |
 | ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `7`        | Wi MINOR version                                                        |
-|                     | `WI_VERSION_PATCH`       | `1`        | Wi PATCH version                                                        |
+|                     | `WI_VERSION_MINOR`       | `8`        | Wi MINOR version                                                        |
+|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
 |                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                   |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
