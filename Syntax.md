@@ -24,7 +24,7 @@ A shebang line (`#!`) at the very start of a file is ignored as well.
 
 # Names
 
-Names in Wi are ASCII only (a non-ASCII character is a compile error) and can include `_`, and numbers (but can't start with one):
+Names in Wi are ASCII only (a non-ASCII character outside of strings and comments is a compile error) and can include `_`, and numbers (but can't start with one):
 
 ```
 _name
