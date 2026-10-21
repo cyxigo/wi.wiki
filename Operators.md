@@ -125,10 +125,13 @@ my_function(arg1, arg2);
 Subscript operator `[]` is used to access elements of collections – strings, arrays and maps.
 
 ```
-[1, 2, 3][0];     %% 1
-"Hello"[0];       %% H
-{ "x": 10 }["x"]; %% 10
+[1, 2, 3][0];       %% 1
+"Hello"[0];         %% H
+({ "x": 10 })["x"]; %% 10
 ```
+
+> [!NOTE]
+> A `{` at the start of a statement begins a block, so wrap a map literal in `()` when it starts a statement.
 
 # Module access
 
@@ -173,9 +176,9 @@ obj->method(argument);
 It also works with built-in types:
 
 ```
-"string"->sub(1, 4);        %% tri
-[10]->count();              %% 1
-{ "a": 1, "b": 2 }->keys(); %% ["a", "b"]
+"string"->sub(1, 4);          %% tri
+[10]->count();                %% 1
+({ "a": 1, "b": 2 })->keys(); %% ["a", "b"]
 ```
 
 Everything about objects and methods will make more sense later after you read about them.
