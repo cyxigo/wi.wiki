@@ -1,18 +1,28 @@
 ## Using Wi API to create a library
 
-If you're using Wi API to create a library, your library must have an entry point function `WI_MODULE_EXPORT wi_module* wi_module_init(wi_state* state)`, which returns a valid Wi module.
+If you're using Wi API to create a library, your library must have an entry point function `WI_MODULE_EXPORT wi_module* wi_module_init(wi_state* state)`, which returns a valid Wi module: the one it created with `wi_push_module`, left on the stack. Call `WI_CHECK_VERSION` at the start of it so a mismatched Wi version fails with a clear error.
 
 # `wi.h`
 
 ## Macros
 
+### `WI_NORETURN`
+
+Expands to:
+
+- `#if defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((noreturn))`
+- `#elif defined(_MSC_VER)`: `__declspec(noreturn)`
+- `#else`: nothing
+
+Function does not return. Used to mark `wi_state_error` and `wi_state_abort`
+
 ### `WI_API`
 
 Expands to:
 
-- `#ifdef _WIN32`: `__declspec(dllexport)`
+- `#ifdef _WIN32`: `__declspec(dllexport)` if `WI_DLL` is defined, nothing otherwise
 - `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
-- `#else`: `   `
+- `#else`: nothing
 
 Used to mark all public API functions
 
@@ -22,9 +32,9 @@ Expands to:
 
 - `#ifdef _WIN32`: `__declspec(dllexport)`
 - `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
-- `#else`: `   `
+- `#else`: nothing
 
-Used to mark a foreign library's entry point (`wi_module_init`), which **must** return a Wi module handle
+Used to mark a foreign library's entry point (`wi_module_init`), which **must** return the Wi module it created with `wi_push_module`, leaving it on the stack
 
 ### `WI_DEF_FOREIGN_ALL`
 
@@ -38,10 +48,10 @@ Parameters:
 Expands to:
 
 ```c
-for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
-    wi_foreign_entry* entry = &functions[i];
-    wi_push_foreign(state, entry->fn, entry->arity, entry->is_variadic);
-    wi_def(state, entry->name);
+for (size_t wi_i_ = 0; wi_i_ < sizeof(functions) / sizeof(functions[0]); wi_i_++) {
+    wi_foreign_entry* wi_entry_ = &functions[wi_i_];
+    wi_push_foreign(state, wi_entry_->fn, wi_entry_->arity, wi_entry_->is_variadic);
+    wi_def(state, wi_entry_->name);
 }
 ```
 
@@ -58,10 +68,10 @@ Parameters:
 Expands to:
 
 ```c
-for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
-    wi_foreign_entry* entry = &functions[i];
-    wi_push_foreign(state, entry->fn, entry->arity, entry->is_variadic);
-    wi_object_set(state, object, entry->name);
+for (size_t wi_i_ = 0; wi_i_ < sizeof(functions) / sizeof(functions[0]); wi_i_++) {
+    wi_foreign_entry* wi_entry_ = &functions[wi_i_];
+    wi_push_foreign(state, wi_entry_->fn, wi_entry_->arity, wi_entry_->is_variadic);
+    wi_object_set(state, object, wi_entry_->name);
 }
 ```
 
@@ -78,24 +88,25 @@ Parameters:
 Expands to:
 
 ```c
-for (size_t i = 0; i < sizeof(functions) / sizeof(functions[0]); i++) {
-    wi_foreign_entry* entry = &functions[i];
-    wi_push_foreign(state, entry->fn, entry->arity, entry->is_variadic);
-    wi_module_set(state, module, entry->name);
+for (size_t wi_i_ = 0; wi_i_ < sizeof(functions) / sizeof(functions[0]); wi_i_++) {
+    wi_foreign_entry* wi_entry_ = &functions[wi_i_];
+    wi_push_foreign(state, wi_entry_->fn, wi_entry_->arity, wi_entry_->is_variadic);
+    wi_module_set(state, module, wi_entry_->name);
 }
 ```
 
 ### `WI_CHECK_VERSION`
 
-Calls `wi_check_version` with `WI_VERSION_MAJOR` provided by the included [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh)  
+Call `wi_check_version` with `WI_VERSION_MAJOR` and `WI_VERSION_MINOR` provided by the included [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh)  
 Parameters:
 
 - `state`: Wi state instance
+- `name`: Name of the code making the call, shown in the error message (your library's name, for example), can be `NULL`
 
 Expands to:
 
 ```c
-wi_check_version(state, WI_VERSION_MAJOR)
+wi_check_version(state, WI_VERSION_MAJOR, WI_VERSION_MINOR, name)
 ```
 
 ## Types
@@ -133,8 +144,9 @@ Opaque Wi state handle
 The result of running Wi code
 
 - `WI_RUN_OK`: No errors occurred
-- `WI_RUN_ERROR`: A runtime error or a compile error occurred, also used when out of memory
+- `WI_RUN_ERROR`: A runtime error or a compile error occurred
 - `WI_RUN_ABORT`: Execution was aborted early via `wi_state_abort`
+- `WI_RUN_OOM`: Ran out of memory, the state must only be deleted after this
 
 ### `wi_print_fn(wi_state* state, const char* text)`
 
@@ -142,26 +154,31 @@ Callback to print... something. Used by Wi for standard/error output printing
 
 ### `wi_on_compile_fn(wi_state* state)`
 
-Function called right after a successful compilation of a script.  
-Use example: print all warnings
+Function called right after a successful compilation of a script
 
 ### `wi_import_load_fn(wi_state* state, const char* path)`
 
-Function called in the `import` statement. Use this in a custom virtual filesystem (your app, for example).  
+Function called at runtime to load the code of an `import`ed script (once per path). Use this in a custom virtual filesystem (your app, for example).  
 Must return Wi code as a NUL-terminated `malloc`ed string (Wi takes ownership and `free`s it) or `NULL` if the file failed to load
 
 ### `wi_import_exists_fn(wi_state* state, const char* path)`
 
-Function used to check whether a `import`ed file exists, called at compile time. If it returns `false`, `import` falls back to treating the path as a foreign library.  
+Function used to check whether an `import`ed file exists, called at compile time for each script path `import` tries. If it returns `false` for all of them, `import` falls back to treating the path as a foreign library.  
 Must return whether a file exists
 
 ### `wi_foreign_fn(wi_state* state, uint8_t arg_count)`
 
-Foreign (C) function pointer, called from Wi scripts
+Foreign (C) function pointer, called from Wi scripts.  
+Must leave exactly one value, the result, on the stack top (push null for "nothing"), everything else it pushed is discarded. Up to `WI_FFI_STACK_MIN` values can be pushed without triggering a stack overflow error
 
 ### `wi_userdata_finalizer_fn(void* data)`
 
-Userdata finalizer - function called when the userdata gets collected by GC
+Userdata finalizer - function called when the userdata gets collected by GC or the state is deleted (not called if the userdata pointer is `NULL`).  
+Runs in the middle of a collection, so it **must not** use Wi's API
+
+### `wi_pcall_fn(wi_state* state, void* data)`
+
+Function run by `wi_state_pcall`
 
 ### `wi_foreign_entry`
 
@@ -177,21 +194,25 @@ Returns: `int` `WI_VERSION_MAJOR` of the Wi library used
 
 ### `wi_check_version`
 
-Check whether the Wi library used and the code making the call match MAJOR versions.  
+Check whether the Wi library used is compatible with the code making the call:  
+`MAJOR` versions must match and the library's `MINOR` must not be older than the code's.  
 Will raise a compile or a runtime error depending on the call context  
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `int version`: `WI_VERSION_MAJOR` of the code making the call
+- `int major`: `WI_VERSION_MAJOR` of the code making the call
+- `int minor`: `WI_VERSION_MINOR` of the code making the call
+- `const char* name`: Name of the code making the call, shown in the error message (your library's name, for example), can be `NULL`
 
 ### `wi_new_state`
 
-Create a new Wi state instance. Must be freed via `wi_delete_state`  
+Create a new Wi state instance  
 Parameters:
 
 - `wi_conf* conf`: Wi configuration, see [`wi_conf.h`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_confh) for more (**must** outlive the state, Wi keeps the pointer)
 
-Returns: `wi_state*` The new Wi state instance, or `NULL` if out of memory
+Returns: `wi_state*` The new Wi state instance, or `NULL` if out of memory  
+Note: Must be freed via `wi_delete_state`. A state must only be used from one thread, one state = one thread
 
 ### `wi_delete_state`
 
@@ -207,7 +228,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `size_t min_heap`: Total heap size before the first major collection
-- `size_t heap_grow_factor`: Heap growth factor per major collection
+- `size_t heap_grow_factor`: Heap growth factor per major collection (anything below `1` is treated as `1`)
 - `size_t young_max`: Young generation size before a minor collection
 
 ### `wi_state_memory_used`
@@ -246,7 +267,7 @@ Returns: `int` The exit code
 
 ### `wi_state_set_callbacks`
 
-Set the state callbacks. Safe to pass `NULL` for each. For more info about callbacks, check their definitions  
+Set the state callbacks. Pass `NULL` to keep the current callback. For more info about callbacks, check their definitions  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -263,7 +284,7 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 - `int argc`: Number of arguments
-- `const char** argv`: Array of argument strings (**must** be valid UTF-8, invalid - undefined behavior, and **must** outlive the state, Wi keeps the pointer)
+- `const char** argv`: Array of argument strings (**must** outlive the state, Wi keeps the pointer, `os::args` raises an error for invalid UTF-8)
 
 ### `wi_state_set_extra`
 
@@ -285,7 +306,8 @@ Returns: `void*` The extra pointer, or `NULL` if none was set
 
 ### `wi_state_error`
 
-Throw a runtime error in the state  
+Throw a runtime error in the state, never returns.  
+Must only be called inside `wi_state_run`, `wi_state_pcall`, or a foreign (C) function, anywhere else it aborts the process  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -294,19 +316,30 @@ Parameters:
 
 ### `wi_state_abort`
 
-Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run`.  
-Must only be called while a script is running (e.g., from a foreign (C) function).  
-Calling it outside `wi_state_run` is undefined behavior  
+Request the state to stop execution, returning `WI_RUN_ABORT` from `wi_state_run` (or `wi_state_pcall`).  
+Must only be called inside `wi_state_run`, `wi_state_pcall`, or a foreign (C) function, anywhere else it aborts the process  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 
 ### `wi_state_interrupt`
 
-Request the state to stop execution as soon as possible, returning `WI_RUN_ABORT` from `wi_state_run`. In contrast to `wi_state_abort`, this function is safe to call asynchronously (e.g., from a signal handler or another thread)  
+Request the state to stop execution as soon as possible, returning `WI_RUN_ABORT` from `wi_state_run` (or `wi_state_pcall`).  
+In contrast to `wi_state_abort`, this one only sets a flag, so it is safe to call **from a signal handler**, but not from another thread (one state = one thread). The flag is checked on loop iterations and calls, so a long foreign function (e.g. `os::sleep`) stops only after it returns  
 Parameters:
 
 - `wi_state* state`: Wi state instance
+
+### `wi_state_pcall`
+
+Run a C function in protected mode. A runtime error, OOM or abort raised inside it is caught and returned instead of unwinding into nowhere. Use this for Wi API calls that can allocate when you are not already inside `wi_state_run` or a foreign function. Can be nested  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_pcall_fn fn`: Function to run
+- `void* data`: Passed to `fn` as is
+
+Returns: `wi_run_result` `WI_RUN_OK` if `fn` returned normally, otherwise what stopped it
 
 ### `wi_state_run`
 
@@ -315,7 +348,7 @@ Must not be called from a foreign library's `wi_module_init` or from `wi_import_
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* file_path`: Path to the script, used for error messages (**must** outlive the state, Wi keeps the pointer)
+- `const char* path`: Module path, shown in error messages
 - `const char* src`: Code string
 
 Returns: `wi_run_result` Run result
@@ -329,10 +362,10 @@ Must not be called from a foreign library's `wi_module_init` or from `wi_import_
 Parameters:
 
 - `wi_state* state`: Wi state instance
-- `const char* file_path`: Path to the script, used for error messages (**must** outlive the state, Wi keeps the pointer)
+- `const char* path`: Module path, shown in error messages
 - `const char* src`: Code string
 
-Returns: `bool` `true` and pushes the function on success, `false` and pushes nothing on a compile error
+Returns: `wi_run_result` `WI_RUN_OK` and pushes the function on success, `WI_RUN_ERROR` and pushes nothing on a compile error, `WI_RUN_OOM` on OOM
 
 ### `wi_ref_create`
 
@@ -370,6 +403,8 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
+Returns: `wi_run_result` `WI_RUN_OK` on success, `WI_RUN_OOM` on OOM (cannot return `WI_RUN_ERROR`)
+
 ### `wi_def_stm`
 
 Define the standard method library (**STM**) in a state - methods for builtin types:  
@@ -378,10 +413,12 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
+Returns: `wi_run_result` `WI_RUN_OK` on success, `WI_RUN_OOM` on OOM (cannot return `WI_RUN_ERROR`)
+
 ### `wi_def`
 
 Define the value at the stack top as a foreign (global) variable, popping it.  
-If the variable already exists, it is overwritten
+If the variable already exists, it is overwritten (scripts compiled before that keep the old value)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -399,24 +436,24 @@ Returns: `bool` `true` if the variable was found and pushed, `false` otherwise
 
 ### `wi_call`
 
-Call a Wi function that is **at the stack top**.  
-Must only be called while the state is running (i.e. from within a foreign function called by Wi code).  
-Calling it outside that context is undefined behavior  
+Call a Wi function followed by its `arg_count` arguments at the stack top, popping them all and pushing the result (unless `drop` is set).  
+Must only be called inside `wi_state_run`, `wi_state_pcall`, or a foreign (C) function  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `uint8_t arg_count`: Argument count
-- `bool drop`: Whether to leave the return value at the stack or not
+- `bool drop`: Whether to drop the return value instead of leaving it on the stack
 
 ### `wi_pcall`
 
-Call a Wi function that is **at the stack top**; is protected  
+Protected `wi_call`: a runtime error raised by the call is caught instead of propagating (OOM and abort are not). On failure the callee and its arguments are popped and nothing is pushed.  
+Must only be called inside `wi_state_run`, `wi_state_pcall`, or a foreign (C) function  
 Parameters:
 
 - `wi_state* state`: Wi state instance
 - `uint8_t arg_count`: Argument count
-- `bool drop`: Whether to leave the return value at the stack or not
-- `char** error`: Optional pointer to store the error message (if any), can be `NULL`, must be freed manually
+- `bool drop`: Whether to drop the return value instead of leaving it on the stack
+- `char** error`: Optional pointer to store the error message (if any), can be `NULL`, must be `free`d manually
 
 Returns: `bool` `true` if the call succeeded, `false` if it raised an error
 
@@ -609,11 +646,11 @@ Returns: `wi_object*` Pointer to the created object
 
 ### `wi_push_module`
 
-Push a new, empty module onto the stack.  
-`path` of said module will be just "foreign"  
+Push a new, empty module onto the stack  
 Parameters:
 
 - `wi_state* state`: Wi state instance
+- `const char* path`: Module path, shown in error messages
 
 Returns: `wi_module*` Pointer to the created module
 
@@ -623,6 +660,15 @@ Drop a value from the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
+
+### `wi_state_reserve_stack`
+
+Make sure `count` more values can be pushed without raising a stack overflow error.  
+Foreign functions already get `WI_FFI_STACK_MIN` of them for free, call this before pushing more than that while holding something you have to free  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `int count`: Number of values
 
 ### `wi_pop_real`
 
@@ -658,7 +704,8 @@ Parameters:
 - `int* count`: Optional pointer to store the string byte count, can be `NULL`
 - `int* len`: Optional pointer to store the string length (codepoint count), can be `NULL`
 
-Returns: `char*` The popped string
+Returns: `char*` The popped string  
+Note: The value is no longer on the stack, so the returned pointer stays valid only until the next call that can allocate
 
 ### `wi_pop_array`
 
@@ -667,7 +714,8 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_array*` The popped array
+Returns: `wi_array*` The popped array  
+Note: The value is no longer on the stack, so the returned pointer stays valid only until the next call that can allocate
 
 ### `wi_pop_map`
 
@@ -676,7 +724,18 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_map*` The popped map
+Returns: `wi_map*` The popped map  
+Note: The value is no longer on the stack, so the returned pointer stays valid only until the next call that can allocate
+
+### `wi_pop_object`
+
+Pop an object from the stack with type-checking  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+
+Returns: `wi_object*` The popped object  
+Note: The value is no longer on the stack, so the returned pointer stays valid only until the next call that can allocate
 
 ### `wi_pop_userdata`
 
@@ -686,16 +745,8 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `const char* name`: Userdata name, used for type-checking
 
-Returns: `void*` The popped userdata's data pointer
-
-### `wi_pop_object`
-
-Pop an object from the stack with type-checking  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-
-Returns: `wi_object*` The popped object
+Returns: `void*` The popped userdata's data pointer  
+Note: The value is no longer on the stack, so the returned pointer stays valid only until the next call that can allocate
 
 ### `wi_pop_module`
 
@@ -758,7 +809,7 @@ Returns: `bool` `true` if the argument is a string, `false` otherwise
 
 ### `wi_arg_is_function`
 
-Check if argument is a function  
+Check if argument is a function (Wi or C)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -768,7 +819,7 @@ Returns: `bool` `true` if the argument is a function (Wi or C), `false` otherwis
 
 ### `wi_arg_is_array`
 
-Check if argument is an array
+Check if argument is an array  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -786,6 +837,16 @@ Parameters:
 
 Returns: `bool` `true` if the argument is a map, `false` otherwise
 
+### `wi_arg_is_object`
+
+Check if argument is an object  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `uint8_t arg`: Argument index (1-[arg_count])
+
+Returns: `bool` `true` if the argument is an object, `false` otherwise
+
 ### `wi_arg_is_userdata`
 
 Check if argument is userdata  
@@ -796,16 +857,6 @@ Parameters:
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `bool` `true` if the argument is userdata of the given name, `false` otherwise
-
-### `wi_arg_is_object`
-
-Check if argument is an object  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `uint8_t arg`: Argument index (1-[arg_count])
-
-Returns: `bool` `true` if the argument is an object, `false` otherwise
 
 ### `wi_arg_is_module`
 
@@ -903,6 +954,16 @@ Parameters:
 
 Returns: `wi_map*` Map argument
 
+### `wi_arg_object`
+
+Get an object argument with type-checking  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `uint8_t arg`: Argument index (1-[arg_count])
+
+Returns: `wi_object*` Object argument
+
 ### `wi_arg_userdata`
 
 Get userdata argument with type-checking  
@@ -913,16 +974,6 @@ Parameters:
 - `const char* name`: Userdata name, used for type-checking
 
 Returns: `void*` Userdata argument
-
-### `wi_arg_object`
-
-Get an object argument with type-checking  
-Parameters:
-
-- `wi_state* state`: Wi state instance
-- `uint8_t arg`: Argument index (1-[arg_count])
-
-Returns: `wi_object*` Object argument
 
 ### `wi_arg_module`
 
@@ -953,7 +1004,7 @@ Parameters:
 
 ### `wi_array_set`
 
-Set the value at the stack top as an array item at index, popping it  
+Set the value at the stack top as an array item at index, popping it (even if the index is out of range)  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -984,7 +1035,7 @@ Returns: `int` The entry count
 
 ### `wi_map_set`
 
-Set map key to a value, both need to be at the stack top pushed in order key -> value  
+Set map key to a value, both need to be at the stack top pushed in order `key -> value`, popping both  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -992,7 +1043,7 @@ Parameters:
 
 ### `wi_map_get`
 
-Look up map key which is at the stack top  
+Look up map key which is at the stack top, popping it  
 Parameters:
 
 - `wi_state* state`: Wi state instance
@@ -1082,7 +1133,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.8.0-beta"`  
+Expands to: `"9.9.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1097,25 +1148,26 @@ Default configuration (all flags disabled)
 
 ## Constants
 
-| Category            | Name                     | Value      | Description                                                             |
-| ------------------- | ------------------------ | ---------- | ----------------------------------------------------------------------- |
-| Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                        |
-|                     | `WI_VERSION_MINOR`       | `8`        | Wi MINOR version                                                        |
-|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                        |
-| Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                               |
-|                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                   |
-|                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                     |
-|                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                     |
-|                     | `WI_LOCAL_MAX`           | `255`      | Maximum number of local variables in a function                         |
-|                     | `WI_UPVALUE_MAX`         | `255`      | Maximum number of upvalues in a function (closure)                      |
-|                     | `WI_PARAMETER_MAX`       | `255`      | Maximum number of parameters in a function and arguments in a call      |
-|                     | `WI_INTERP_MAX`          | `8`        | Maximum depth of string interpolation                                   |
-| Default GC settings | `WI_GC_MIN_HEAP`         | `10485760` | Total heap size before the first major collection (`10MB`)              |
-|                     | `WI_GC_HEAP_GROW_FACTOR` | `2`        | Heap growth factor per major collection                                 |
-|                     | `WI_GC_YOUNG_MAX`        | `1048576`  | Young generation size before a minor collection (`1MB`)                 |
-| VM limits           | `WI_CSTACK_MAX`          | `200`      | Maximum depth of nested expressions, `wi_state_call`, and of recoveries |
-|                     | `WI_STACK_MIN`           | `20`       | Minimum number of values on the VM stack                                |
-|                     | `WI_STACK_MAX`           | `1000000`  | Maximum number of values on the VM stack                                |
+| Category            | Name                     | Value      | Description                                                                 |
+| ------------------- | ------------------------ | ---------- | --------------------------------------------------------------------------- |
+| Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                            |
+|                     | `WI_VERSION_MINOR`       | `9`        | Wi MINOR version                                                            |
+|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                            |
+| Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                                   |
+|                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                       |
+|                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                         |
+|                     | `WI_LOOP_MAX`            | `65535`    | Maximum loop offset                                                         |
+|                     | `WI_LOCAL_MAX`           | `255`      | Maximum number of local variables in a function                             |
+|                     | `WI_UPVALUE_MAX`         | `255`      | Maximum number of upvalues in a function (closure)                          |
+|                     | `WI_PARAMETER_MAX`       | `255`      | Maximum number of parameters in a function and arguments in a call          |
+|                     | `WI_INTERP_MAX`          | `8`        | Maximum depth of string interpolation                                       |
+| Default GC settings | `WI_GC_MIN_HEAP`         | `10485760` | Total heap size before the first major collection (`10MB`)                  |
+|                     | `WI_GC_HEAP_GROW_FACTOR` | `2`        | Heap growth factor per major collection                                     |
+|                     | `WI_GC_YOUNG_MAX`        | `1048576`  | Young generation size before a minor collection (`1MB`)                     |
+| VM limits           | `WI_CSTACK_MAX`          | `200`      | Maximum depth of nested expressions and of `wi_state_call`                  |
+|                     | `WI_STACK_MIN`           | `20`       | Initial number of values on the VM stack                                    |
+|                     | `WI_STACK_MAX`           | `1000000`  | Maximum number of values on the VM stack                                    |
+|                     | `WI_FFI_STACK_MIN`       | `8`        | Number of values a foreign function can push without a stack overflow error |
 
 ## Types
 
