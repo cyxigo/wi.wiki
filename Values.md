@@ -131,7 +131,7 @@ a[0];
 
 ```
 runtime error: array index out of range: 0
-   --> file.wi:1 in main function
+   --> file.wi:2 in main function
 ```
 
 # Map
@@ -155,7 +155,7 @@ std::puts(m["x"]);
 
 ```
 runtime error: map has no key x
-   --> file.wi:1 in main function
+   --> file.wi:2 in main function
 ```
 
 Using NaN as a key (e.g. from `0 / 0`) will cause a runtime error, since NaN never equals itself and could never be looked up again:
