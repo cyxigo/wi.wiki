@@ -162,6 +162,22 @@ Then the results "unwind":
 factorial(5) = 5 * 4 * 3 * 2 * 1 = 120
 ```
 
+Inside its own body, a function's name is **read-only** – assigning to it would overwrite the running function, so it is a compile error:
+
+```
+f := || => {
+    f = 1;
+};
+```
+
+```
+compile error: cannot reassign variable f
+   |
+ 2 |     f = 1;
+   |       ^
+   --> file.wi:2:7
+```
+
 **Recursion has limits**. If you call a function too many times without returning, you'll cause a **stack overflow**:
 
 ```
@@ -213,11 +229,7 @@ f := |...args| => {
 f(1, 2, 3, 4);
 ```
 
-`1`, `2`, `3`, and `4` all become `args` items, so if you were to print it you'd get:
-
-```
-[1, 2, 3, 4]
-```
+`1`, `2`, `3`, and `4` all become `args` items, so `args` is an array holding exactly those: `[1, 2, 3, 4]`.
 
 Variadic parameters can only appear as the last parameters, this syntax is invalid:
 
