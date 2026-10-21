@@ -60,8 +60,8 @@ runtime error: variable z was not exported from module b.wi
 
 So don't forget to export-what-you-need!
 
-Paths are resolved relative to the directory of the script that contains the `import` (absolute paths work too), and every module is loaded only once – importing it again gives you the same module. For `import "b"`, Wi looks for `b.wi`, then `b/init.wi`, then the same two inside the `lib` folder next to your Wi executable.  
-If no script exists, Wi tries to load a **library** (`b.so` on Linux, `b.dll` on Windows), first next to the importing script and then in `lib`. Foreign libraries are not supported on other platforms. You can clearly see this if you try to import an unexistent script:
+Paths are resolved relative to the directory of the script that contains the `import` (absolute paths work too), and every module is loaded only once – importing it again gives you the same module. For `import "b"`, Wi looks for `b.wi`, then `b/init.wi`, then the same two inside the `lib/wi` folder next to the `bin` folder your Wi executable lives in.  
+If no script exists, Wi tries to load a **library** (`b.so` on Linux, `b.dll` on Windows), first next to the importing script and then in `lib/wi`. Foreign libraries are not supported on other platforms. You can clearly see this if you try to import an unexistent script:
 
 ```
 %% a.wi
@@ -74,10 +74,10 @@ Output is:
 compile error: failed to import module c
    no script c.wi
    no script c/init.wi
-   no script /home/cyxigo/wi/bin/lib/c.wi
-   no script /home/cyxigo/wi/bin/lib/c/init.wi
+   no script /home/cyxigo/wi/lib/wi/c.wi
+   no script /home/cyxigo/wi/lib/wi/c/init.wi
    failed to load library ./c.so: cannot open shared object file: No such file or directory
-   failed to load library /home/cyxigo/wi/bin/lib/c.so: cannot open shared object file: No such file or directory
+   failed to load library /home/cyxigo/wi/lib/wi/c.so: cannot open shared object file: No such file or directory
    |
  2 | c := import "c";
    |              ^
