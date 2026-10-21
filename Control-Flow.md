@@ -197,7 +197,7 @@ switch (x) {
 > [!NOTE]
 > Usually, in C-like languages `switch` behaves a bit differently, and requires `break` – otherwise one case would **fall** to another one, which is called **fallthrough**. Wi doesn't have that and does not require `break` in every `switch` `case`.
 
-If `x` is `0` we print `"zero"`, if it's `1` or `2` we print `"one"`, and by `default` we print `"something else"`.
+If `x` is `0` we print `"zero"`, if it's `1` or `2` we print `"one or two"`, and by `default` we print `"something else"`.
 
 `switch` compares an **expression** against its `case`s. Each `case` represents a **case** where **expression** is something, `case` expects a **statement** so, of course, you can type something like:
 
