@@ -106,7 +106,7 @@ std::puts(a3.x); %% 3
 > [!TIP]
 > You should almost always use constructor functions. They are much safer and flexible. If your object later gets a field that is a reference type you can just modify constructor function to include the new behavior, avoiding TONS of code update.
 
-You can not worry about strings since they're immutable and stuff, but you need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard method library offers us `copy` methods for arrays and maps:
+You do not need to worry about strings since they're immutable and stuff, but you do need to be careful passing arrays, maps, and objects around. You probably expect referencing with objects but not with arrays and maps. Lucky for you, Wi's standard method library offers us `copy` methods for arrays and maps:
 
 ```
 array1 := [1, 2, 3];
@@ -125,6 +125,30 @@ std::puts(map2); %% <map 0x5600da265e90> <--- Different!
 # Why?
 
 Because `new` (and `array.copy`/`map.copy`) are what we call **shallow** in programming. They do create new boxes and copy their data, but their data can contain **reference types** too! And that data can contain data too, and that data... and so on! An opposite of that would be **deep copy** – Wi doesn't provide you with that and it's up to you whether you need it or not.
+
+Here's one for arrays and maps, free of charge:
+
+```
+deep_copy := |v| => {
+    if (std::isarray(v)) {
+        return v->select(|item| => deep_copy(item));
+    }
+
+    if (std::ismap(v)) {
+        return v->select(|k| => k, |item| => deep_copy(item));
+    }
+
+    return v;
+};
+
+a := { "list": [1, 2], "n": 5 };
+b := deep_copy(a);
+b["list"]->add(3);
+
+std::puts(#a["list"]); %% 2, a is untouched!
+```
+
+It doesn't handle objects (use constructor functions for those) and it will overflow on structures that contain themselves (or are nested ~200 levels deep). Your call! Free things are free for a reason.
 
 # Equality
 
@@ -145,5 +169,7 @@ std::puts(std::equals(a, b)); %% true
 ```
 
 You may notice though that strings are an exception. That's because Wi does something called **string interning** – strings with the same contents are also the same boxes in memory.
+
+The same rule applies to map keys, `has`, `indexof` and `remove`: an array used as a key can only be looked up with the **very same** array.
 
 Next: [Modules](https://github.com/cyxigo/wi/wiki/Modules)
