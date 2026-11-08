@@ -1,6 +1,6 @@
 # Introduction
 
-Values are pieces of data in programming languages. They can be several types in Wi: **real**, **null**, **bool**, **string**, **array**, **map**, **function**, **foreign**, **object**, **userdata**, and **modules**.
+Values are pieces of data in programming languages. They can be several types in Wi: **real**, **null**, **bool**, **string**, **array**, **map**, **function**, **foreign**, **object**, **userdata**, and **module**.
 
 Let's go through each one.
 
@@ -27,6 +27,9 @@ Wi also supports other numeric notations such as:
 1e+9       %% scientific!
 ```
 
+> [!NOTE]
+> There's no separate integer type: `1` and `1.0` are the exact same value, and `1.0` prints as `1`. Reals are doubles, so whole numbers are exact up to 2^53 – after that, floating point happens.
+
 # Null
 
 `null` represents nothing – an absence of a value.
@@ -46,7 +49,7 @@ false
 
 # String
 
-A string is an **immutable** array of characters. Once created, you can access its characters via `[]`, but you **cannot** mutate it.
+A string is an **immutable** sequence of UTF-8 characters, indexed and counted by **codepoint** (so `"é"` is one character). Once created, you can access its characters via `[]`, but you **cannot** mutate it.
 
 ```
 "Hello World!"
@@ -103,6 +106,8 @@ You can also write a **raw string** using backticks (\`) instead of double quote
 `C:\Users\no need to escape backslashes here`;
 ```
 
+A regular string must end on the line it started on: a newline inside it is an `unfinished string` error. Need more lines? Use `\n` or a raw string.
+
 # Array
 
 An array is a linear collection of data. Items are accessed via `[i]`, where `i` is the index (0-based).
@@ -118,8 +123,16 @@ Or using built-in methods:
 
 ```
 a := [1, 2, 3];
-a->add(10);   %% [1, 2, 3, 10]
-a->remove(2); %% [1, 3, 10]
+a->add(10);     %% a is now [1, 2, 3, 10]
+a->remove(2);   %% removes the first *value* 2, a is now [1, 3, 10]
+a->removeat(0); %% removes the item *at index* 0, a is now [3, 10]
+```
+
+Printing an array (or a map, an object, even a module) gives you its address. To see what's inside, use `join`:
+
+```
+std::puts(a);             %% <array 0x55caf51ae8b0>
+std::puts(a->join(", ")); %% 3, 10
 ```
 
 Accessing an index out of range will cause a runtime error:
@@ -146,6 +159,8 @@ m["y"] = 20;
 std::puts(m["y"]); %% 20
 ```
 
+Keys can be **any** value, not only strings, and maps don't remember insertion order! Don't rely on the order of `keys`.
+
 Accessing a key that does not exist will cause a runtime error:
 
 ```
@@ -156,6 +171,14 @@ std::puts(m["x"]);
 ```
 runtime error: map has no key x
    --> file.wi:2 in main function
+```
+
+Not sure the key is there? Ask first, or provide a default:
+
+```
+m := { "x": 10 };
+std::puts(m->has("z"));             %% false
+std::puts(m->getordefault("z", 0)); %% 0
 ```
 
 Using NaN as a key (e.g. from `0 / 0`) will cause a runtime error, since NaN never equals itself and could never be looked up again:
@@ -172,6 +195,6 @@ runtime error: cannot use NaN as a map key
 
 # More complex values
 
-They are **function**, **foreign**, **object**, **userdata**, and **modules**. They all have their respective page because there's way more to talk about.
+The rest are **function**, **object** and **module**. They have their own pages ([Functions](https://github.com/cyxigo/wi/wiki/Functions), [Objects](https://github.com/cyxigo/wi/wiki/Objects), and [Modules](https://github.com/cyxigo/wi/wiki/Modules)) because there's way more to talk about. There are also two you'll mostly meet when embedding Wi: **foreign** (a function written in C) and **userdata** (a C pointer wrapped into a Wi value, like the file handles from `io::open`) – check the [API Reference](https://github.com/cyxigo/wi/wiki/Wi-API-Reference) for those.
 
 Next: [Variables](https://github.com/cyxigo/wi/wiki/Variables)
