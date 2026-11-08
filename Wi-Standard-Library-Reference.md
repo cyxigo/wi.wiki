@@ -16,7 +16,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 ### `VERSION`
 
 The Wi version as a string  
-Value: "9.10.0-beta"
+Value: `"9.10.0-beta"`
 
 ## Functions
 
@@ -281,7 +281,7 @@ Returns: `bool` `true` if `a` and `b` are structurally equal, `false` otherwise
 ### `NAME`
 
 The name of the operating system Wi is running on  
-Value: platform-defined
+Value: platform-defined (e.g. `windows`)
 
 ## Functions
 
