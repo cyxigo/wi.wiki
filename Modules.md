@@ -5,7 +5,7 @@ You have already seen them: `std::puts` that we used everywhere, `std` is a modu
 
 # Exporting
 
-Module's variables have to come from... somewhere. When you write a Wi script you need to explicitly **export** a bunch of variables via `export` statement – only they will be available when importing that script as a module. Typically, exporting is done at the end of a Wi script. Let's create a script called `b.wi`:
+Module's variables have to come from... somewhere. When you write a Wi script you need to explicitly **export** a bunch of variables via `export` statement – only they will be available when importing that script as a module. Let's create a script called `b.wi`:
 
 ```
 %% b.wi
@@ -18,12 +18,31 @@ export {
 };
 ```
 
-You can export **only** global variables.  
 Only `x` and `y` will be available from outside this script, `z` won't since we didn't export it!
+
+A small convention: the `export` list is at the bottom of the script, so you can see at a glance what this script (a.k.a module) provides. It also has to come **after** the variables it names, because Wi reads top to bottom:
+
+```
+export {
+    x
+};
+
+x := 10;
+```
+
+```
+compile error: variable x is used but not defined
+   |
+ 2 |     x
+   |     ^
+   --> b.wi:2:5
+```
+
+`export` is also only allowed in top-level code (not inside blocks or functions), and you can export **only** global variables.
 
 # Importing
 
-Let's create our main script, called `a.wi`, and import `b.wi` using the `import` statement:
+Let's create our main script, called `a.wi`, and import `b.wi` using `import`:
 
 ```
 %% a.wi
@@ -60,8 +79,21 @@ runtime error: variable z was not exported from module b.wi
 
 So don't forget to export-what-you-need!
 
-Paths are resolved relative to the directory of the script that contains the `import` (absolute paths work too), and every module is loaded only once – importing it again gives you the same module. For `import "b"`, Wi looks for `b.wi`, then `b/init.wi`, then the same two inside the `lib/wi` folder next to the `bin` folder your Wi executable lives in.  
-If no script exists, Wi tries to load a **library** (`b.so` on Linux, `b.dll` on Windows), first next to the importing script and then in `lib/wi`. Foreign libraries are not supported on other platforms. You can clearly see this if you try to import an unexistent script:
+Paths are resolved relative to the directory of the script that contains the `import` (absolute paths work too), and every module is loaded only once – importing it again gives you the same module.
+
+> [!NOTE]
+> Wi tells modules apart by their resolved path _text_, not by the file it points to, so `import "b"` and `import "./b"` (or the same file reached through `../`) count as two different modules. Pick one spelling and stick to it.
+
+For `import "b"`, Wi looks for, in this order:
+
+1. `b.wi`
+2. `b/init.wi`
+3. `b.wi` inside `lib/wi` (next to the `bin` folder your Wi executable is in)
+4. `b/init.wi` inside `lib/wi`
+
+If no script exists, Wi tries to load a **library** (`b.so` on Linux, `b.dll` on Windows), first next to the importing script and then in `lib/wi`. Foreign libraries are not supported on other platforms.
+
+You can clearly see all of this if you try to import an unexistent script:
 
 ```
 %% a.wi
@@ -84,7 +116,43 @@ compile error: failed to import module c
    --> a.wi:2:14
 ```
 
+`import` is an expression, so you can use it anywhere – even inside a function! Wi checks that the script exists when compiling, but runs it only the first time the `import` actually executes. (Libraries are the exception: they get loaded as soon as the script compiles.)
+
+Module variables are **read-only** from the outside: `b::x = 5;` is a compile error (`unexpected symbol`). And don't import in circles (`a` imports `b` imports `a`)! Wi doesn't support that and you'll end up with a `C stack overflow` error:
+
+```
+%% a.wi
+b := import "b";
+```
+
+```
+%% b.wi
+a := import "a";
+```
+
+```
+runtime error: C stack overflow (limit is 200)
+   --> b.wi:2 in main function
+```
+
 > [!NOTE]
 > Wi used to have two separate syntaxes for script and library importing, being `require` and `load`!
+
+# Is this the main script?
+
+Sometimes a script is both a module **and** something you want to run directly: a demo, some tests, a tiny CLI. `std::ismain` is `true` only in the script you started with `wi`:
+
+```
+%% b.wi
+add := |a, b| => a + b;
+
+if (std::ismain()) {
+    std::puts(add(2, 2)); %% prints only with `wi b.wi`, not when imported
+}
+
+export {
+    add
+};
+```
 
 Next: [Error Handling](https://github.com/cyxigo/wi/wiki/Error-Handling)
