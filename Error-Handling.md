@@ -36,7 +36,7 @@ if (!result.ok) {
 
 - `ok`: a boolean value, `true` if no errors or `false` otherwise
 - `value`: function's returned value or `null` if any error occurred
-- `error`: error message, what **actually** has happened
+- `error`: error message, what **actually** has happened (or `null` if nothing did)
 
 Another example:
 
@@ -66,10 +66,41 @@ std::puts(select(2));          %% -1
 std::puts(select(2, 3, 4, 5)); %% 5
 ```
 
+> [!WARNING]
+> Careful though! `0` and `false` are falsy too, so if your function can **legitimately** return them, `|| -1` swaps them out. When that matters, check `ok` instead:
+>
+> ```
+> select := |n, ...args| => {
+>     result := std::try(|x| => args[x], n);
+>
+>     if (!result.ok) {
+>         return -1;
+>     }
+>
+>     return result.value;
+> };
+> ```
+
 > [!NOTE]
 > If you didn't understand this cool looking one-liner: since `std::try` sets `value` to `null` on error AND `null` is falsy we can use `||` (logical OR) to enforce some default value in case of an error! In this case it's `-1`.
 
 > [!TIP]
 > You can even do cool stuff like combining [`std::error`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#error) with `std::try`! Surely this will come in handy...
+
+# Raising your own errors
+
+You can cause runtime errors yourself with `std::error`, or with `std::assert` which raises one only if a value is falsy:
+
+```
+result := std::try(|| => std::error("boom"));
+std::puts(result.error); %% boom
+
+result = std::try(|| => std::assert(1 == 0, "huh?"));
+std::puts(result.error); %% huh?
+```
+
+# What `std::try` can't catch
+
+Only **runtime errors**. `std::exit` is not one: it stops the whole script, even inside of `std::try`. And compile errors happen before your code even runs, so there's nothing to try.
 
 Next: [Attributes](https://github.com/cyxigo/wi/wiki/Attributes)
