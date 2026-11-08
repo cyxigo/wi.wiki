@@ -1,6 +1,6 @@
 # Introduction
 
-Attributes are **metadata for the Wi compiler** – an additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
+Attributes are **metadata for the Wi compiler** – additional information that can alter how it behaves when dealing with certain variables. Syntax is simple:
 
 ```
 name @attr := value;
@@ -12,6 +12,8 @@ Also can be used with function parameters:
 f := |x @attr| => {
 };
 ```
+
+Since they are **compile-time**, each attribute works **only** in the script where it's used. This means `b::x` from another script won't trigger a `@deprecated` warning, for example.
 
 Now let's go over each one!
 
@@ -33,6 +35,9 @@ compile error: cannot reassign variable a
    |   ^
    --> file.wi:2:3
 ```
+
+> [!NOTE]
+> `@const` guards the **variable**, not the value in it! `a @const := [];` followed by `a->add(1);` is perfectly fine – you can't point `a` at a different array, but the array itself can change (see [Reference Types](https://github.com/cyxigo/wi/wiki/Reference-Types)).
 
 # `@unused`
 
@@ -60,6 +65,8 @@ f := |x @unused| => {
 
 (No warnings)
 
+Only locals and parameters are checked, globals never get this warning.
+
 # `@deprecated`
 
 Mark variable as deprecated and warn on every use
@@ -77,6 +84,8 @@ compile warning: use of deprecated variable x
    --> file.wi:2:11
 hi
 ```
+
+The warning shows up on **every** use, assignments included.
 
 # Combining
 
