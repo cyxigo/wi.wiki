@@ -172,7 +172,12 @@ infinite := || => {
 infinite();
 ```
 
-The error message isn't pretty, but you'll definitely notice it. Stack overflow doesn't happen with tail calls, about them...
+You'll definitely notice it:
+
+```
+runtime error: stack overflow (limit is 1000000)
+   --> file.wi:2 in infinite()
+```
 
 # Tail calls
 
@@ -195,6 +200,63 @@ This only applies when the call is directly in return position. `return count_do
 `return x && count_down(n - 1);` don't qualify, since the returned value isn't just the call's result.  
 So recursion has no limits? Welp, **sometimes** as you can see. Programming is confusing a bit like that.
 
+Since a tail call **reuses** the frame, the function that made it won't show up in error traces either. A small price for infinite recursion!
+
+# Order matters
+
+Wi reads your script **once, top to bottom**, so a variable has to exist **before** the code that uses it. Should've said earlier? Sure, but it matters ESPECIALLY here! This is why `factorial` can call itself – its name already exists while its body is being compiled – and why this can't work:
+
+```
+f := || => g();
+g := || => 1;
+```
+
+```
+compile error: variable g is used but not defined
+   |
+ 1 | f := || => g();
+   |            ^
+   --> file.wi:1:12
+```
+
+Careful though, a function can use itself **later**, but not **right now**:
+
+```
+f := || => f();      %% fine, f runs later and exists by then
+f := (|| => f())();  %% compile error: variable f is used but not initialized
+```
+
+Timing is everything or whatever.
+
+## Mutual recursion
+
+So how do two functions call each other? Declare one of them **early** with a placeholder, and define it later with a regular assignment:
+
+```
+is_odd := null; %% declared early, defined later!
+
+is_even := |n| => {
+    if (n == 0) {
+        return true;
+    }
+
+    return is_odd(n - 1);
+};
+
+is_odd = |n| => {
+    if (n == 0) {
+        return false;
+    }
+
+    return is_even(n - 1);
+};
+
+std::puts(is_even(10)); %% true
+std::puts(is_odd(7));   %% true
+```
+
+(Both are tail calls, so no overflow here either!)
+
 # Variadic Functions
 
 But what if you want to create a function that takes _any_ number of arguments. You use a **variadic** function, here's how you define it:
@@ -215,7 +277,7 @@ f(1, 2, 3, 4);
 
 `1`, `2`, `3`, and `4` all become `args` items, so `args` is an array holding exactly those: `[1, 2, 3, 4]`.
 
-Variadic parameters can only appear as the last parameters, this syntax is invalid:
+Variadic parameter can only appear as the **last** parameter, this syntax is invalid:
 
 ```
 f := |...args, b| => {
