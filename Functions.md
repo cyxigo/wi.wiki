@@ -179,6 +179,8 @@ runtime error: stack overflow (limit is 1000000)
    --> file.wi:2 in infinite()
 ```
 
+Wi prints only the last frame here, otherwise the trace would be hundreds of thousands of lines long.
+
 # Tail calls
 
 If a function's `return` statement returns a call expression directly – nothing wrapping it – Wi
@@ -204,7 +206,7 @@ Since a tail call **reuses** the frame, the function that made it won't show up 
 
 # Order matters
 
-Wi reads your script **once, top to bottom**, so a variable has to exist **before** the code that uses it. This is why `factorial` can call itself: its name already exists while its body is being compiled, and why this can't work:
+Wi reads your script **once, top to bottom**, so a variable has to exist **before** the code that uses it. This is why `factorial` can call itself (its name already exists while its body is being compiled), and why this can't work:
 
 ```
 f := || => g();
@@ -223,7 +225,7 @@ Careful though, a function can use itself **later**, but not **right now**:
 
 ```
 f := || => f();      %% fine, f runs later and exists by then
-f := (|| => f())();  %% compile error: variable f is used but not initialized
+h := (|| => h())();  %% compile error: variable h is used but not initialized
 ```
 
 Timing is everything or whatever.
