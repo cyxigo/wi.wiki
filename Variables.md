@@ -56,24 +56,6 @@ compile error: variable a is used but not initialized
    --> file.wi:1:6
 ```
 
-# Built-in names
-
-`std`, `os`, `io` and `math` are variables too, and you can't redeclare or reassign them at the top level:
-
-```
-std := 10;
-```
-
-```
-compile error: variable std is already defined
-   |
- 1 | std := 10;
-   | ^^^
-   --> file.wi:1:1
-```
-
-(You _can_ shadow them inside a block, but... please don't.)
-
 # Modifying variables
 
 It's simple. Just variable name, `=`, and new value:
@@ -157,5 +139,23 @@ a := 10;
 
 std::puts(a); %% 10, unchanged
 ```
+
+# Built-in names
+
+`std`, `os`, `io` and `math` are variables too, and you can't redeclare them at the top level (or reassign them anywhere):
+
+```
+std := 10;
+```
+
+```
+compile error: variable std is already defined
+   |
+ 1 | std := 10;
+   | ^^^
+   --> file.wi:1:1
+```
+
+(You _can_ shadow them inside a block, but... please don't.)
 
 Next: [Operators](https://github.com/cyxigo/wi/wiki/Operators)
