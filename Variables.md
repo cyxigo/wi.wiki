@@ -25,6 +25,55 @@ my_var := 10;
 
 `my_var` is the declaration, and `:= 10` is the definition.
 
+# Using variables that don't exist (yet)
+
+Using a variable that doesn't exist is a compile error, and that includes using it **before** its declaration:
+
+```
+std::puts(a);
+a := 10;
+```
+
+```
+compile error: variable a is used but not defined
+   |
+ 1 | std::puts(a);
+   |           ^
+   --> file.wi:1:11
+```
+
+A variable also can't be used inside its own initializer, since it doesn't have a value yet:
+
+```
+a := a + 1;
+```
+
+```
+compile error: variable a is used but not initialized
+   |
+ 1 | a := a + 1;
+   |      ^
+   --> file.wi:1:6
+```
+
+# Built-in names
+
+`std`, `os`, `io` and `math` are variables too, and you can't redeclare or reassign them at the top level:
+
+```
+std := 10;
+```
+
+```
+compile error: variable std is already defined
+   |
+ 1 | std := 10;
+   | ^^^
+   --> file.wi:1:1
+```
+
+(You _can_ shadow them inside a block, but... please don't.)
+
 # Modifying variables
 
 It's simple. Just variable name, `=`, and new value:
