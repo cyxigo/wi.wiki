@@ -44,7 +44,7 @@ Assignment is an expression too, so `a = b = 0;` works.
 > Dividing by zero is **not** an error: `1 / 0` is `inf` and `0 / 0` is `NaN`, same as in C.  
 > Unary operators bind tighter than `**`, so `-2 ** 2` is `(-2) ** 2`, which is `4` – not `-4`. If you meant `-4`, write `-(2 ** 2)`.
 
-Arithmetic works on **reals only**. That includes `+`, which does **not** join strings which is common in other languages, but not in Wi.
+Arithmetic works on **reals only**. That includes `+`, which does **not** join strings – common in other languages, but not in Wi.
 
 To glue strings together, use [string interpolation](https://github.com/cyxigo/wi/wiki/Values#string-interpolation): `"${a}${b}"`, or `join`: `["a", "b"]->join("")`.
 
@@ -82,18 +82,6 @@ false || true;  %% true
 false || false; %% false
 ```
 
-> [!IMPORTANT]
-> `&&` and `||` **short-circuit** (the right side only runs if it has to) and they return one of their **operands**, not necessarily a bool:
->
-> ```
-> 1 && 2;       %% 2
-> 0 && 2;       %% 0 (stopped at the first falsy value, 2 never ran)
-> null || "hi"; %% hi
-> "a" || "b";   %% a
-> ```
->
-> That's why `value || default` is a thing in Wi. `!` is the only logical operator that always gives you a bool.
-
 `!` means logical NOT – the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
 
 ```
@@ -113,6 +101,18 @@ These operators work on comparison expressions because comparison results in a b
 ```
 
 It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` are falsy – everything else is truthy. **Everything**, including `""` and `[]`: an empty string or an empty array is truthy here. To check for emptiness use `#`: `#"" == 0`.
+
+> [!IMPORTANT]
+> `&&` and `||` **short-circuit** (the right side only runs if it has to) and they return one of their **operands**, not necessarily a bool:
+>
+> ```
+> 1 && 2;       %% 2
+> 0 && 2;       %% 0 (stopped at the first falsy value, 2 never ran)
+> null || "hi"; %% hi
+> "a" || "b";   %% a
+> ```
+>
+> That's why `value || default` is a thing in Wi. `!` is the only logical operator that always gives you a bool.
 
 # Bitwise
 
@@ -208,7 +208,7 @@ It also works with built-in types:
 ```
 "string"->sub(1, 4);          %% tri
 [10]->count();                %% 1
-({ "a": 1, "b": 2 })->keys(); %% ["a", "b"]
+({ "a": 1, "b": 2 })->keys(); %% an array with "a" and "b", in no particular order. yep
 ```
 
 Everything about objects and methods will make more sense later after you read about them.
