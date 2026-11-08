@@ -4,12 +4,19 @@ Every language has a standard library, Wi has one too. This page is a reference 
 
 | Module name                                                                    | Description                  | Variables                                                       | Functions                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         |                                                                 | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `call`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
-| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         |                                                                 | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                              |
-| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `stdin`, `stdout`, `stderr`, `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `seek`                                                                                                                                                                                                                   |
+| [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         | `VERSION`                                                       | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `call`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         | `NAME`                                                          | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                              |
+| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `stdin`, `stdout`, `stderr`, `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `writefile`, `readfile`, `writefilebytes`, `readfilebytes`, `seek`                                                                                                                                                       |
 | [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                                               | `abs`, `acos`, `asin`, `atan`, `atan2`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                  |
 
 # `std`
+
+## Variables
+
+### `VERSION`
+
+The Wi version as a string  
+Value: "9.10.0-beta"
 
 ## Functions
 
@@ -269,6 +276,13 @@ Returns: `bool` `true` if `a` and `b` are structurally equal, `false` otherwise
 
 # `os`
 
+## Variables
+
+### `NAME`
+
+The name of the operating system Wi is running on  
+Value: platform-defined
+
 ## Functions
 
 ### `clock`
@@ -487,6 +501,40 @@ Read the entire file content as raw bytes
 Parameters:
 
 - `file f`: File handle
+
+Returns: `array` of byte values (`0`-`255`)
+
+### `writefile`
+
+Write content (converted to string implicitly) to a file, opening and closing it in one call  
+Parameters:
+
+- `string path`: File path
+- `any content`: Content to write
+
+### `readfile`
+
+Read the entire file content, opening and closing it in one call  
+Parameters:
+
+- `string path`: File path
+
+Returns: `string` file content
+
+### `writefilebytes`
+
+Write an array of raw bytes to a file, opening and closing it in one call  
+Parameters:
+
+- `string path`: File path
+- `array bytes`: Array of byte values (`0`-`255`)
+
+### `readfilebytes`
+
+Read the entire file content as raw bytes, opening and closing it in one call  
+Parameters:
+
+- `string path`: File path
 
 Returns: `array` of byte values (`0`-`255`)
 
