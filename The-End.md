@@ -6,5 +6,5 @@ This was an exciting journey, wasn't it? Personally, I loved writing every page 
 
 Well, what's next? You can read [Wi Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference) or [Wi Standard Method Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference) if you want to learn about **every** function or a method Wi has to offer you builtin. 
 
-You can also try to **build a library for Wi**! Using it's [API](https://github.com/cyxigo/wi/wiki/Wi-API-Reference).
+You can also try to **build a library for Wi**! Using its [API](https://github.com/cyxigo/wi/wiki/Wi-API-Reference).
 
