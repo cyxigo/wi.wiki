@@ -1,6 +1,9 @@
 # Introduction
 
-Wi is an **object-oriented** programming language. But unlike languages like Java or C#, Wi uses **concatenative prototype-based OOP**.
+Wi is an **object-oriented** programming language. But unlike languages like Java or C#, Wi uses **concatenative prototype-based OOP**. Meaning clones are independent copies: changing the original later won't affect clones that already exist.
+
+> [!NOTE]
+> Mostly! Arrays, maps, and other reference types are shared, more on that in the next chapter.
 
 Instead of classes, Wi has **objects**. You create an object, and then you can **clone** it to make new objects. You can also add new fields to objects, extending them with more functionality.
 
@@ -54,6 +57,8 @@ o->my_method(); %% good (implicit self)
 
 It's not only easier to write `->`, it's also faster in execution.
 
+By the way, `self` is just a regular parameter name – a convention. `->` passes the object as the first argument no matter what you call it.
+
 # Cloning
 
 We talked about how Wi relies on **cloning**, and we talked about the `new` operator earlier. Now it all comes together. But in case you forgot:
@@ -86,7 +91,7 @@ bob := new obj_person;
 bob.name = "Bob";
 ```
 
-Can become very much of a hustle if you got more than one field, that's why Wi supports this useful syntax:
+Can become very much of a hassle if you got more than one field, that's why Wi supports this useful syntax:
 
 ```
 bob := new obj_person {
@@ -173,6 +178,22 @@ obj_b := object {
 c := new obj_a, obj_b;
 std::puts(c.x); %% 2
 ```
+
+# Typos create fields
+
+Setting a field that doesn't exist **creates** it, no questions asked. Reading one that doesn't exist is a runtime error:
+
+```
+o := object {
+    name: "Bob";
+};
+
+o.nmae = "Alice";  %% oops, no error – this added a field called nmae
+std::puts(o.name); %% Bob
+std::puts(o.nope); %% runtime error: object has no field nope
+```
+
+Not sure a field is there? `std::hasfield(o, "nope")` is your friend. This is one place where Wi can't catch a typo for you, so be careful there.
 
 # Standard Method Library (STM)
 
