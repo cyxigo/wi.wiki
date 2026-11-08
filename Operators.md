@@ -25,6 +25,8 @@ a := 10;
 a = 20; %% a is now 20
 ```
 
+Assignment is an expression too, so `a = b = 0;` works.
+
 # Arithmetic
 
 ```
@@ -35,8 +37,20 @@ a = 20; %% a is now 20
 10 // 3; %% 3 (integer division)
 10 % 3;  %% 1 (modulo – calculates the remainder of the division)
 2 ** 3;  %% 8 (power)
+```
 
-%% Comparison
+> [!NOTE]
+> If you're coming from Python or Lua, Wi's `//` and `%` behavior might confuse you because in Wi – they behave the same as in C, i.e. they **truncate** the result rather than **floor** it.  
+> Dividing by zero is **not** an error: `1 / 0` is `inf` and `0 / 0` is `NaN`, same as in C.  
+> Unary operators bind tighter than `**`, so `-2 ** 2` is `(-2) ** 2`, which is `4` – not `-4`. If you meant `-4`, write `-(2 ** 2)`.
+
+Arithmetic works on **reals only**. That includes `+`, which does **not** join strings which is common in other languages, but not in Wi.
+
+To glue strings together, use [string interpolation](https://github.com/cyxigo/wi/wiki/Values#string-interpolation): `"${a}${b}"`, or `join`: `["a", "b"]->join("")`.
+
+# Comparison
+
+```
 10 == 10; %% true (is equal to)
 10 != 10; %% false (is NOT equal to)
 1 > 2;    %% false (greater than)
@@ -45,8 +59,8 @@ a = 20; %% a is now 20
 2 <= 2;   %% true (less than OR equal to)
 ```
 
-> [!NOTE]
-> If you're coming from Python or Lua, Wi's `//` and `%` behavior might confuse you because in Wi – they behave the same as in C, i.e. they **truncate** the result rather than **floor** it.
+`>`, `>=`, `<` and `<=` work on reals only too. To order strings, use `"a"->compare("b")` (`true` if `a` sorts before `b`).  
+`==` and `!=` work on anything – values of different types are simply never equal, and reference types are compared **by reference**, but we'll get to that laaaaaater!
 
 # Logical
 
@@ -68,6 +82,18 @@ false || true;  %% true
 false || false; %% false
 ```
 
+> [!IMPORTANT]
+> `&&` and `||` **short-circuit** (the right side only runs if it has to) and they return one of their **operands**, not necessarily a bool:
+>
+> ```
+> 1 && 2;       %% 2
+> 0 && 2;       %% 0 (stopped at the first falsy value, 2 never ran)
+> null || "hi"; %% hi
+> "a" || "b";   %% a
+> ```
+>
+> That's why `value || default` is a thing in Wi. `!` is the only logical operator that always gives you a bool.
+
 `!` means logical NOT – the result is the opposite of the operand. If operand is truthy, result is falsy, if operand is falsy, result is truthy.
 
 ```
@@ -86,7 +112,7 @@ These operators work on comparison expressions because comparison results in a b
 (1 < 2) || (2 <= 2); %% true
 ```
 
-It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` is falsy – everything else is truthy.
+It is worth mentioning that in Wi you can check falsiness of **every** value type. `null`, `0` and `false` are falsy – everything else is truthy. **Everything**, including `""` and `[]`: an empty string or an empty array is truthy here. To check for emptiness use `#`: `#"" == 0`.
 
 # Bitwise
 
@@ -102,6 +128,8 @@ I won't talk much about binary math here because you should know or should learn
 ~5;     %% -6 (bitwise NOT)
 ```
 
+Bitwise operators work on **integers**: a real like `1.5` has no integer representation and causes a runtime error, and shift amounts must be between `0` and `63`.
+
 # Length
 
 Length operator `#` is used to get the length of an indexable value (strings, arrays, and maps):
@@ -111,6 +139,8 @@ std::puts(#[1, 2, 3]);            %% 3
 std::puts(#"string");             %% 6
 std::puts(#{ "x": 10, "y": 20 }); %% 2
 ```
+
+For strings, `#` counts **codepoints**, so `#"héllo"` is `5`. If you want to count **bytes**, use `bytes` array length: `#"héllo"->bytes()` is `6`.
 
 # Call
 
