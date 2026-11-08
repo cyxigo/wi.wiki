@@ -204,7 +204,7 @@ Since a tail call **reuses** the frame, the function that made it won't show up 
 
 # Order matters
 
-Wi reads your script **once, top to bottom**, so a variable has to exist **before** the code that uses it. Should've said earlier? Sure, but it matters ESPECIALLY here! This is why `factorial` can call itself – its name already exists while its body is being compiled – and why this can't work:
+Wi reads your script **once, top to bottom**, so a variable has to exist **before** the code that uses it. This is why `factorial` can call itself: its name already exists while its body is being compiled, and why this can't work:
 
 ```
 f := || => g();
