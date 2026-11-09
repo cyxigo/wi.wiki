@@ -81,6 +81,6 @@ Code in Wi is organized into blocks. A block begins with `{` and ends with `}`
 }
 ```
 
-Blocks are used in functions bodies, control flow statements (`if`, `while`, `for`), etc. **Each block has its own variable scope**.
+Blocks are used in function bodies, control flow statements (`if`, `while`, `for`), etc. **Each block has its own variable scope**.
 
 Next: [Values](https://github.com/cyxigo/wi/wiki/Values)
