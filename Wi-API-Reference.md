@@ -1107,7 +1107,7 @@ Parameters:
 
 ### `wi_module_get`
 
-Get a global variable from a module and push it onto the stack  
+Get a global variable from a module (exported or not) and push it onto the stack
 Parameters:
 
 - `wi_state* state`: Wi state instance
