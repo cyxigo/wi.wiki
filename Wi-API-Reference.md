@@ -8,33 +8,43 @@ If you're using Wi API to create a library, your library must have an entry poin
 
 ### `WI_NORETURN`
 
+Function does not return. Used to mark `wi_state_error` and `wi_state_abort`  
 Expands to:
 
 - `#if defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((noreturn))`
 - `#elif defined(_MSC_VER)`: `__declspec(noreturn)`
 - `#else`: nothing
 
-Function does not return. Used to mark `wi_state_error` and `wi_state_abort`
+### `WI_DEPRECATED`
+
+Function is deprecated  
+Parameters:
+
+- `msg`: message
+
+Expands to:
+
+- `#if defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((deprecated(msg)))`
+- `#elif defined(_MSC_VER)`: `__declspec(deprecated(msg))`
+- `#else`: nothing
 
 ### `WI_API`
 
+Used to mark all public API functions  
 Expands to:
 
 - `#ifdef _WIN32`: `__declspec(dllexport)` if `WI_DLL` is defined, nothing otherwise
 - `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
 - `#else`: nothing
 
-Used to mark all public API functions
-
 ### `WI_MODULE_EXPORT`
 
+Used to mark a foreign library's entry point (`wi_module_init`), which **must** return the Wi module it created with `wi_push_module`, leaving it on the stack  
 Expands to:
 
 - `#ifdef _WIN32`: `__declspec(dllexport)`
 - `#elif defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)`: `__attribute__((visibility("default")))`
 - `#else`: nothing
-
-Used to mark a foreign library's entry point (`wi_module_init`), which **must** return the Wi module it created with `wi_push_module`, leaving it on the stack
 
 ### `WI_DEF_FOREIGN_ALL`
 
@@ -147,6 +157,21 @@ The result of running Wi code
 - `WI_RUN_ERROR`: A runtime error or a compile error occurred
 - `WI_RUN_ABORT`: Execution was aborted early via `wi_state_abort`
 - `WI_RUN_OOM`: Ran out of memory, the state must only be deleted after this
+
+### `wi_builtin`
+
+Builtin libraries bitmask
+
+- `WI_BUILTIN_BASE`: The `std` module
+- `WI_BUILTIN_OS`: The `os` module
+- `WI_BUILTIN_IO`: The `io` module
+- `WI_BUILTIN_MATH`: The `math` module
+- `WI_BUILTIN_STRING`: String methods
+- `WI_BUILTIN_ARRAY`: Array methods
+- `WI_BUILTIN_MAP`: Map methods
+- `WI_BUILTIN_STD`: The standard library
+- `WI_BUILTIN_STM`: The standard method library
+- `WI_BUILTIN_ALL`: Every builtin
 
 ### `wi_print_fn(wi_state* state, const char* text)`
 
@@ -396,7 +421,21 @@ Parameters:
 - `wi_state* state`: Wi state instance
 - `wi_ref ref`: Target reference
 
+### `wi_def_builtin`
+
+Define builtin libraries in a state.  
+Methods (STM) are only reachable via the `->` method-call operator  
+Parameters:
+
+- `wi_state* state`: Wi state instance
+- `wi_builtin builtins`: Builtin libraries bitmask flags
+
+Returns: `wi_run_result` `WI_RUN_OK` on success, `WI_RUN_OOM` on OOM (cannot return `WI_RUN_ERROR`)
+
 ### `wi_def_std`
+
+> [!WARNING]
+> Deprecated. Use [`wi_def_builtin`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_def_builtin) with `WI_BUILTIN_STD`
 
 Define the standard library (**STD**) in a state  
 Parameters:
@@ -406,6 +445,9 @@ Parameters:
 Returns: `wi_run_result` `WI_RUN_OK` on success, `WI_RUN_OOM` on OOM (cannot return `WI_RUN_ERROR`)
 
 ### `wi_def_stm`
+
+> [!WARNING]
+> Deprecated. Use [`wi_def_builtin`](https://github.com/cyxigo/wi/wiki/Wi-API-Reference/#wi_def_builtin) with `WI_BUILTIN_STM`
 
 Define the standard method library (**STM**) in a state - methods for builtin types:  
 `string`, `array`, `map`. Only reachable via the `->` method-call operator  
@@ -1134,7 +1176,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.10.0-beta"`  
+Expands to: `"9.11.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1152,7 +1194,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                                 |
 | ------------------- | ------------------------ | ---------- | --------------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                            |
-|                     | `WI_VERSION_MINOR`       | `10`       | Wi MINOR version                                                            |
+|                     | `WI_VERSION_MINOR`       | `11`       | Wi MINOR version                                                            |
 |                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                            |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                                   |
 |                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                       |
