@@ -28,6 +28,7 @@ It has a parameter called `x`.
 
 Executing a function is called **calling** it. To call a function, we use the **call operator `()`** which we discussed earlier. In case you forgot:
 
+> [!NOTE]
 > Call operator `()` is used to call functions. It accepts arguments separated by `,`
 
 **Arguments are values that you pass into the function parameters.**
