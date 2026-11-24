@@ -1195,7 +1195,7 @@ Default configuration (all flags disabled)
 | ------------------- | ------------------------ | ---------- | --------------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                            |
 |                     | `WI_VERSION_MINOR`       | `11`       | Wi MINOR version                                                            |
-|                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                            |
+|                     | `WI_VERSION_PATCH`       | `1`        | Wi PATCH version                                                            |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                                   |
 |                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                       |
 |                     | `WI_JUMP_MAX`            | `65535`    | Maximum jump offset                                                         |
