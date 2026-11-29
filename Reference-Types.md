@@ -20,21 +20,21 @@ Not only `b` becomes `[1]`, but so does `a`: they are the **same box**.
 This is important because when you use objects and clone them you need to be careful about reference types. Just writing:
 
 ```
-obj_a := object {
-    x: [];
+obj_a := .{
+    .x = [];
 };
 
-a := new obj_a;
+a := ..(obj_a);
 ```
 
 Is a bad idea since `a` will have the same exact array as `obj_a`, let's even check:
 
 ```
-obj_a := object {
-    x: [];
+obj_a := .{
+    .x = [];
 };
 
-a := new obj_a;
+a := ..(obj_a);
 
 std::puts(obj_a.x); %% <array 0x55caf51ae8b0>
 std::puts(a.x);     %% <array 0x55caf51ae8b0> ...Huh?!
@@ -45,12 +45,12 @@ a.x->add(1); %% <--- BAD!!! obj_a.x is now [1] too!!
 So YOU better write:
 
 ```
-obj_a := object {
-    x: [];
+obj_a := .{
+    .x = [];
 };
 
-a := new obj_a {
-    x: [];
+a := ..(obj_a) {
+    .x = [];
 };
 
 a.x->add(1); %% Amazing! obj_a is untouched!
@@ -60,15 +60,15 @@ Or even BETTER...!
 
 # Constructor functions
 
-Re-assigning reference typed fields in every `new` works yes, but you will hate it once your object has more than um **1** reference typed field, so a good pattern is defining a **constructor** function, which does everything for you:
+Re-assigning reference typed fields in every `..` works yes, but you will hate it once your object has more than um **1** reference typed field, so a good pattern is defining a **constructor** function, which does everything for you:
 
 ```
-obj_a := object {
-    x: [];
+obj_a := .{
+    .x = [];
 };
 
-new_a := || => new obj_a {
-    x: [];
+new_a := || => ..(obj_a) {
+    .x = [];
 };
 
 a1 := new_a();
@@ -83,14 +83,14 @@ a3.x->add(3); %% Amazing!!! obj_a is untouched!
 This is a pretty simple example but of course you can do much more with constructor functions! For example, adding some behavior or parameters to set fields as:
 
 ```
-obj_a := object {
-    x: 0;
+obj_a := .{
+    .x = 0;
 };
 
 new_a := |x| => {
     std::puts("obj_a created with x: ${x}!");
-    return new obj_a {
-        x: x;
+    return ..(obj_a) {
+        .x = x;
     };
 };
 
@@ -124,7 +124,7 @@ std::puts(map2); %% <map 0x5600da265e90> <--- Different!
 
 # Why?
 
-Because `new` (and `array.copy`/`map.copy`) are what we call **shallow** in programming. They do create new boxes and copy their data, but their data can contain **reference types** too! And that data can contain data too, and that data... and so on! An opposite of that would be **deep copy** – Wi doesn't provide you with that and it's up to you whether you need it or not.
+Because `..` (and `array.copy`/`map.copy`) are what we call **shallow** in programming. They do create new boxes and copy their data, but their data can contain **reference types** too! And that data can contain data too, and that data... and so on! An opposite of that would be **deep copy** – Wi doesn't provide you with that and it's up to you whether you need it or not.
 
 Here's one for arrays and maps, free of charge:
 
