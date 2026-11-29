@@ -59,7 +59,7 @@ To glue strings together, use [string interpolation](https://github.com/cyxigo/w
 2 <= 2;   %% true (less than OR equal to)
 ```
 
-`>`, `>=`, `<` and `<=` work on reals only too. To order strings, use `"a"->compare("b")` (`true` if `a` sorts before `b`).  
+`>`, `>=`, `<` and `<=` work on reals only too. To order strings, use `"a"->less("b")` (`true` if `a` sorts before `b`).  
 `==` and `!=` work on anything – values of different types are simply never equal, and reference types are compared **by reference**, but we'll get to that laaaaaater!
 
 # Logical
@@ -185,8 +185,8 @@ std::puts(module::x); %% 20
 The field operator `.` is used to access fields of an object.
 
 ```
-obj.x = 10;
-obj.x; %% 10
+obj.x = 10; %% obj must already have a field x
+obj.x;      %% 10
 ```
 
 # Invoke
@@ -213,63 +213,71 @@ It also works with built-in types:
 
 Everything about objects and methods will make more sense later after you read about them.
 
-# `new`
+# Object literal and `..`
 
-The `new` operator is used to clone an object. It creates a new object that is a copy of the original.
+> [!NOTE]
+> Technically, `..` is not an operator, but let's forget about that for now. (I have no idea where else to put it)
+
+An object is written `.{ }`, with fields of the form `.name = value;`:
 
 ```
-obj_person := object {
-    name: "";
+obj_person := .{
+    .name = "";
+};
+```
+
+The `..` operator is used to clone an object. It creates a new object that is a copy of the original, optionally with fields set or added in braces:
+
+```
+alice := ..(obj_person) {
+    .name = "Alice";
 };
 
-alice := new obj_person {
-    name: "Alice";
-};
-
-bob := new obj_person {
-    name: "Bob";
+bob := ..(obj_person) {
+    .name = "Bob";
 };
 
 std::puts(alice.name); %% Alice
 std::puts(bob.name);   %% Bob
 ```
 
-`new` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
+Several objects can be merged: `..(a, b)`. The objects always go in parentheses.
+
+`..` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
 
 Full precedence table, from **tightest** to **loosest**:
 
-| Precedence | Operator           | Description           | Associativity   |
-| ---------- | ------------------ | --------------------- | --------------- |
-| 1          | `a()`              | Function call         | Left-to-right → |
-|            | `a[]`              | Subscript             |                 |
-|            | `a::b`             | Module access         |                 |
-|            | `a.b`              | Field access          |                 |
-|            | `a->b()`           | Method invocation     |                 |
-| 2          | `#a`               | Length                | Right-to-left ← |
-|            | `-a`               | Negation              |                 |
-|            | `~a`               | Bitwise NOT           |                 |
-|            | `!a`               | Logical NOT           |                 |
-|            | `new a`/`new a, b` | Cloning/Merging       |                 |
-| 3          | `a ** b`           | Power                 | Right-to-left ← |
-| 4          | `a * b`            | Multiplication        | Left-to-right → |
-|            | `a / b`            | Division              |                 |
-|            | `a // b`           | Integer division      |                 |
-|            | `a % b`            | Modulo                |                 |
-| 5          | `a + b`            | Addition              | Left-to-right → |
-|            | `a - b`            | Subtraction           |                 |
-| 6          | `a >> b`           | Bitwise right shift   | Left-to-right → |
-|            | `a << b`           | Bitwise left shift    |                 |
-| 7          | `a & b`            | Bitwise AND           | Left-to-right → |
-| 8          | `a ^ b`            | Bitwise XOR           | Left-to-right → |
-| 9          | `a \| b`           | Bitwise OR            | Left-to-right → |
-| 10         | `a > b`            | Greater than          | Left-to-right → |
-|            | `a >= b`           | Greater than or equal |                 |
-|            | `a < b`            | Less than             |                 |
-|            | `a <= b`           | Less than or equal    |                 |
-| 11         | `a == b`           | Equality              | Left-to-right → |
-|            | `a != b`           | Inequality            |                 |
-| 12         | `a && b`           | Logical AND           | Left-to-right → |
-| 13         | `a \|\| b`         | Logical OR            | Left-to-right → |
-| 14         | `a = b`            | Assignment            | Right-to-left ← |
+| Precedence | Operator   | Description           | Associativity   |
+| ---------- | ---------- | --------------------- | --------------- |
+| 1          | `a()`      | Function call         | Left-to-right → |
+|            | `a[]`      | Subscript             |                 |
+|            | `a::b`     | Module access         |                 |
+|            | `a.b`      | Field access          |                 |
+|            | `a->b()`   | Method invocation     |                 |
+| 2          | `#a`       | Length                | Right-to-left ← |
+|            | `-a`       | Negation              |                 |
+|            | `~a`       | Bitwise NOT           |                 |
+|            | `!a`       | Logical NOT           |                 |
+| 3          | `a ** b`   | Power                 | Right-to-left ← |
+| 4          | `a * b`    | Multiplication        | Left-to-right → |
+|            | `a / b`    | Division              |                 |
+|            | `a // b`   | Integer division      |                 |
+|            | `a % b`    | Modulo                |                 |
+| 5          | `a + b`    | Addition              | Left-to-right → |
+|            | `a - b`    | Subtraction           |                 |
+| 6          | `a >> b`   | Bitwise right shift   | Left-to-right → |
+|            | `a << b`   | Bitwise left shift    |                 |
+| 7          | `a & b`    | Bitwise AND           | Left-to-right → |
+| 8          | `a ^ b`    | Bitwise XOR           | Left-to-right → |
+| 9          | `a \| b`   | Bitwise OR            | Left-to-right → |
+| 10         | `a > b`    | Greater than          | Left-to-right → |
+|            | `a >= b`   | Greater than or equal |                 |
+|            | `a < b`    | Less than             |                 |
+|            | `a <= b`   | Less than or equal    |                 |
+| 11         | `a == b`   | Equality              | Left-to-right → |
+|            | `a != b`   | Inequality            |                 |
+| 12         | `a && b`   | Logical AND           | Left-to-right → |
+| 13         | `a \|\| b` | Logical OR            | Left-to-right → |
+| 14         | `a = b`    | Assignment            | Right-to-left ← |
 
 Next: [Control Flow](https://github.com/cyxigo/wi/wiki/Control-Flow)
