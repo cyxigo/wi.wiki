@@ -16,7 +16,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 ### `VERSION`
 
 The Wi version as a string  
-Value: `"9.11.1-beta"`
+Value: `"9.12.0-beta"`
 
 ## Functions
 
