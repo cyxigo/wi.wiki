@@ -5,30 +5,30 @@ Wi is an **object-oriented** programming language. But unlike languages like Jav
 > [!NOTE]
 > Mostly! Arrays, maps, and other reference types are shared, more on that in the next chapter.
 
-Instead of classes, Wi has **objects**. You create an object, and then you can **clone** it to make new objects. You can also add new fields to objects, extending them with more functionality.
+Instead of classes, Wi has **objects**. You create an object, and then you can **clone** it to make new objects. You can also add new fields while cloning, extending them with more functionality.
 
 # Object definition
 
-Objects, just like functions, are expressions. So to define an object you need to declare a variable and define it with the `object` expression:
+Objects, just like functions, are expressions. To define an object, write `.{ }`:
 
 ```
-o := object {
+o := .{
 };
 ```
 
-Objects are just bags of data. How do you define that data? You define **fields**:
+Objects are just bags of data. How do you define that data? You define **fields**. A field is a `.name`, an `=`, a value, and a `;`:
 
 ```
-o := object {
-    x: 0;
+o := .{
+    .x = 0;
 };
 ```
 
 Now object `o` has a field called `x` with the value `0`. To access that field, we use the field operator `.`:
 
 ```
-o := object {
-    x: 0;
+o := .{
+    .x = 0;
 };
 
 o.x = 1;
@@ -40,8 +40,8 @@ std::puts(o.x); %% 1
 A **method** is a function associated with a specific object. To create a method, we simply define a function field:
 
 ```
-o := object {
-    my_method: |self| => {
+o := .{
+    .my_method = |self| => {
     };
 };
 ```
@@ -61,22 +61,22 @@ By the way, `self` is just a regular parameter name – a convention. `->` passe
 
 # Cloning
 
-We talked about how Wi relies on **cloning**, and we talked about the `new` operator earlier. Now it all comes together. But in case you forgot:
+We talked about how Wi relies on **cloning**, and we talked about the `..` operator earlier. Now it all comes together. But in case you forgot:
 
 > [!IMPORTANT]
-> The new operator is used to clone an object. It creates a new object that is a copy of the original.
+> The `..` operator is used to clone an object. It creates a new object that is a copy of the original.
 
 Here's an example:
 
 ```
-obj_person := object {
-    name: "";
+obj_person := .{
+    .name = "";
 };
 
-alice := new obj_person;
+alice := ..(obj_person);
 alice.name = "Alice";
 
-bob := new obj_person;
+bob := ..(obj_person);
 bob.name = "Bob";
 
 std::puts(alice.name); %% Alice
@@ -87,45 +87,45 @@ You may notice the `obj_` prefix here. Wi has a convention that every object int
 But writing:
 
 ```
-bob := new obj_person;
+bob := ..(obj_person);
 bob.name = "Bob";
 ```
 
 Can become very much of a hassle if you got more than one field, that's why Wi supports this useful syntax:
 
 ```
-bob := new obj_person {
-    name: "Bob";
+bob := ..(obj_person) {
+    .name = "Bob";
 };
 ```
 
 You can even add new fields there:
 
 ```
-bob := new obj_person {
-    name: "Bob";
-    job: "unemployed";
+bob := ..(obj_person) {
+    .name = "Bob";
+    .job = "unemployed";
 };
 ```
 
 And of course, cloning works with methods too:
 
 ```
-obj_person := object {
-    name: "";
-    greet: |self| => {
+obj_person := .{
+    .name = "";
+    .greet = |self| => {
         std::puts("Hello ${self.name}!");
     };
 };
 
-alice := new obj_person {
-    name: "Alice";
+alice := ..(obj_person) {
+    .name = "Alice";
 };
 
 alice->greet(); %% Hello Alice!
 
-bob := new obj_person {
-    name: "Bob";
+bob := ..(obj_person) {
+    .name = "Bob";
 };
 
 bob->greet(); %% Hello Bob!
@@ -135,65 +135,49 @@ Does that look familiar? Yeah, it's the example from the Wi repository `README.m
 
 # Merging
 
-`new` can also be used to **merge** multiple objects into one clone! This is called **merging** in Wi. For example this:
+`..` can also be used to **merge** multiple objects into one clone! This is called **merging** in Wi. For example this:
 
 ```
-obj_contact := object {
-    email: "";
-    phone: "";
+obj_contact := .{
+    .email = "";
+    .phone = "";
 };
 
-obj_address := object {
-    street: "";
-    city: "";
+obj_address := .{
+    .street = "";
+    .city = "";
 };
 
-obj_person := new obj_contact, obj_address {
-    name: "";
-    show_info: |self| => {
+obj_person := ..(obj_contact, obj_address) {
+    .name = "";
+    .show_info = |self| => {
         std::puts("${self.name} lives in ${self.city}, email: ${self.email}");
     };
 };
 
-alice := new obj_person {
-    name: "Alice";
-    email: "alice@work.com";
-    city: "New York";
+alice := ..(obj_person) {
+    .name = "Alice";
+    .email = "alice@work.com";
+    .city = "New York";
 };
 
 alice->show_info(); %% Alice lives in New York, email: alice@work.com
 ```
 
-Quite a big example, but I don't have anything else, welp... To merge multiple objects, simply list them after `new`, separated by commas. If a name collision occurs between the merged objects, the rightmost object takes precedence:
+Quite a big example, but I don't have anything else, welp... To merge multiple objects, simply list them inside the parentheses after `..`, separated by commas. If a name collision occurs between the merged objects, the rightmost object takes precedence:
 
 ```
-obj_a := object {
-    x: 1;
+obj_a := .{
+    .x = 1;
 };
 
-obj_b := object {
-    x: 2;
+obj_b := .{
+    .x = 2;
 };
 
-c := new obj_a, obj_b;
+c := ..(obj_a, obj_b);
 std::puts(c.x); %% 2
 ```
-
-# Typos create fields
-
-Setting a field that doesn't exist **creates** it, no questions asked. Reading one that doesn't exist is a runtime error:
-
-```
-o := object {
-    name: "Bob";
-};
-
-o.nmae = "Alice";  %% oops, no error – this added a field called nmae
-std::puts(o.name); %% Bob
-std::puts(o.nope); %% runtime error: object has no field nope
-```
-
-Not sure a field is there? `std::hasfield(o, "nope")` is your friend. This is one place where Wi can't catch a typo for you, so be careful there.
 
 # Standard Method Library (STM)
 
