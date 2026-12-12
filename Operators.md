@@ -137,7 +137,7 @@ Length operator `#` is used to get the length of an indexable value (strings, ar
 ```
 std::puts(#[1, 2, 3]);            %% 3
 std::puts(#"string");             %% 6
-std::puts(#{ "x": 10, "y": 20 }); %% 2
+std::puts(#["x": 10, "y": 20]);   %% 2
 ```
 
 For strings, `#` counts **codepoints**, so `#"héllo"` is `5`. If you want to count **bytes**, use `bytes` array length: `#"héllo"->bytes()` is `6`.
@@ -157,11 +157,8 @@ Subscript operator `[]` is used to access elements of collections – strings, a
 ```
 [1, 2, 3][0];       %% 1
 "Hello"[0];         %% H
-({ "x": 10 })["x"]; %% 10
+["x": 10]["x"];     %% 10
 ```
-
-> [!NOTE]
-> A `{` at the start of a statement begins a block, so wrap a map literal in `()` when it starts a statement.
 
 # Module access
 
@@ -206,9 +203,9 @@ obj->method(argument);
 It also works with built-in types:
 
 ```
-"string"->sub(1, 4);          %% tri
+"string"->slice(1, 4);        %% tri
 [10]->count();                %% 1
-({ "a": 1, "b": 2 })->keys(); %% an array with "a" and "b", in no particular order. yep
+["a": 1, "b": 2]->keys();     %% an array with "a" and "b", in no particular order. yep
 ```
 
 Everything about objects and methods will make more sense later after you read about them.
@@ -218,32 +215,34 @@ Everything about objects and methods will make more sense later after you read a
 > [!NOTE]
 > Technically, `..` is not an operator, but let's forget about that for now. (I have no idea where else to put it)
 
-An object is written `.{ }`, with fields of the form `.name = value;`:
+An object is written `@{ }`, with fields of the form `name := value;`:
 
 ```
-obj_person := .{
-    .name = "";
+obj_person := @{
+    name := "";
 };
 ```
 
-The `..` operator is used to clone an object. It creates a new object that is a copy of the original, optionally with fields set or added in braces:
+Inside of an object literal, `..` merges another object into it, copying all of its fields. This is how Wi clones objects:
 
 ```
-alice := ..(obj_person) {
-    .name = "Alice";
+alice := @{
+    ..obj_person;
+    name := "Alice";
 };
 
-bob := ..(obj_person) {
-    .name = "Bob";
+bob := @{
+    ..obj_person;
+    name := "Bob";
 };
 
 std::puts(alice.name); %% Alice
 std::puts(bob.name);   %% Bob
 ```
 
-Several objects can be merged: `..(a, b)`. The objects always go in parentheses.
+Several objects can be merged, the later one wins: `@{ ..a; ..b; }`.
 
-`..` is essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
+`@{` and `..` are essential for Wi's prototype-based OOP. We'll talk more about OOP and the objects later.
 
 Full precedence table, from **tightest** to **loosest**:
 

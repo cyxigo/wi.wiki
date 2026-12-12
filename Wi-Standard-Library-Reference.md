@@ -5,8 +5,8 @@ Every language has a standard library, Wi has one too. This page is a reference 
 | Module name                                                                    | Description                  | Variables                                                       | Functions                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`std`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#std)   | Base, core functions         | `VERSION`                                                       | `print`, `puts`, `input`, `ismain`, `exit`, `gc`, `memoryused`, `error`, `assert`, `try`, `call`, `type`, `isreal`, `isnull`, `isbool`, `isstring`, `isarray`, `ismap`, `isforeign`, `isfunction`, `isobject`, `isuserdata`, `isfalsy`, `real`, `bool`, `string`, `char`, `hasfield`, `fields`, `equals` |
-| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         | `NAME`                                                          | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                              |
-| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `stdin`, `stdout`, `stderr`, `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `exists`, `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `writefile`, `readfile`, `writefilebytes`, `readfilebytes`, `seek`                                                                                                                                                       |
+| [`os`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#os)     | OS utility functions         | `NAME`                                                          | `clock`, `monotonic`, `time`, `date`, `setenv`, `getenv`, `args`, `system`, `exists`, `remove`, `rename`, `isdir`, `cwd`, `mkdir`, `listdir`, `sleep`                                                                                                                                                    |
+| [`io`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#io)     | File IO functions            | `stdin`, `stdout`, `stderr`, `SEEK_SET`, `SEEK_CUR`, `SEEK_END` | `open`, `close`, `flush`, `write`, `read`, `writebytes`, `readbytes`, `writefile`, `readfile`, `writefilebytes`, `readfilebytes`, `seek`                                                                                                                                                                 |
 | [`math`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference#math) | Math constants and functions | `E`, `PI`, `HUGE`                                               | `abs`, `acos`, `asin`, `atan`, `atan2`, `ceil`, `clamp`, `cos`, `deg`, `exp`, `floor`, `mod`, `log`, `log10`, `ln`, `max`, `min`, `pow`, `rad`, `seed`, `random`, `round`, `sin`, `sign`, `sqrt`, `tan`                                                                                                  |
 
 # `std`
@@ -16,7 +16,7 @@ Every language has a standard library, Wi has one too. This page is a reference 
 ### `VERSION`
 
 The Wi version as a string  
-Value: `"9.12.0-beta"`
+Value: `"9.13.0-beta"`
 
 ## Functions
 
@@ -331,7 +331,7 @@ Returns: `string` value, or `null` if not set
 
 ### `args`
 
-Get the command line arguments: the first item is the main script path, followed by everything passed after the `--`  
+Get the command line arguments: the first item is the main script path, followed by everything passed after it  
 Returns: `array` of string arguments
 
 ### `system`
@@ -342,6 +342,15 @@ Parameters:
 - `string command`: Command to run
 
 Returns: `real` exit code
+
+### `exists`
+
+Check if a file exists  
+Parameters:
+
+- `string path`: File path
+
+Returns: `bool` `true` if the file exists, `false` otherwise
 
 ### `remove`
 
@@ -436,15 +445,6 @@ Seek from the end of the file
 Value: platform-defined
 
 ## Functions
-
-### `exists`
-
-Check if a file exists  
-Parameters:
-
-- `string path`: File path
-
-Returns: `bool` `true` if the file exists, `false` otherwise
 
 ### `open`
 

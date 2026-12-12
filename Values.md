@@ -152,19 +152,21 @@ runtime error: array index out of range: 0
 Map is a non-linear collection of key-value pairs. Access values with `[key]`:
 
 ```
-m := { "x": 10 };
+m := ["x": 10];
 std::puts(m["x"]); %% 10
 
 m["y"] = 20;
 std::puts(m["y"]); %% 20
 ```
 
+A map is written `[key: value]`, and `[:]` is the empty map (`[]` is an empty array).
+
 Keys can be **any** value, not only strings, and maps don't remember insertion order! Don't rely on the order of `keys`.
 
 Accessing a key that does not exist will cause a runtime error:
 
 ```
-m := {};
+m := [:];
 std::puts(m["x"]);
 ```
 
@@ -176,7 +178,7 @@ runtime error: map has no key x
 Not sure the key is there? Ask first, or provide a default:
 
 ```
-m := { "x": 10 };
+m := ["x": 10];
 std::puts(m->has("z"));             %% false
 std::puts(m->getordefault("z", 0)); %% 0
 ```
@@ -184,7 +186,7 @@ std::puts(m->getordefault("z", 0)); %% 0
 Using NaN as a key (e.g. from `0 / 0`) will cause a runtime error, since NaN never equals itself and could never be looked up again:
 
 ```
-m := {};
+m := [:];
 m[0 / 0] = 10;
 ```
 

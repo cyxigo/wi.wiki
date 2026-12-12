@@ -41,21 +41,22 @@ Congratulations! Wi is installed and working. So what are you waiting for? Start
 
 # Command line
 
-Running `wi` without a script starts the REPL. Unfinished input (an open `{`, a missing `;`) continues on the next line with a `...` prompt, and everything you define sticks around for the following lines. Available options:
+Running `wi` without a script starts the REPL. Unfinished input (an open `{`, a missing `;`) continues on the next line with a `...` prompt, and everything you define sticks around for the following lines. Usage is `wi [options] [script] [args]`, available options:
 
-| Option                 | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `-h`, `--help`         | Show help                                         |
-| `-v`, `--version`      | Show version information                          |
-| `-pc`, `--print-code`  | Print bytecode after compilation                  |
-| `-sgc`, `--stress-gc`  | Run garbage collection on every allocation        |
-| `-lgc`, `--log-gc`     | Log garbage collection                            |
-| `-nw`, `--no-warnings` | Suppress compiler warnings                        |
-| `--`                   | Treat all remaining arguments as script arguments |
+| Option                 | Description                                |
+| ---------------------- | ------------------------------------------ |
+| `-h`, `--help`         | Show help                                  |
+| `-v`, `--version`      | Show version information                   |
+| `-pc`, `--print-code`  | Print bytecode after compilation           |
+| `-sgc`, `--stress-gc`  | Run garbage collection on every allocation |
+| `-lgc`, `--log-gc`     | Log garbage collection                     |
+| `-nw`, `--no-warnings` | Suppress compiler warnings                 |
+
+Options go **before** the script path.
 
 ## Script arguments
 
-Everything after `--` goes to your script, and `os::args` gives it back to you (first item is the script path):
+Everything after the script path goes to your script as is, and `os::args` gives it back to you (first item is the script path):
 
 ```
 %% args.wi
@@ -63,11 +64,11 @@ std::puts(os::args()->join(", "));
 ```
 
 ```bash
-wi args.wi -- hello world
+wi args.wi hello -world
 ```
 
 ```
-args.wi, hello, world
+args.wi, hello, -world
 ```
 
-Don't forget the `--`: without it, `hello` would be taken for a second script file, and anything starting with `-` for an unknown option.
+Arguments after the script path are never treated as options, even if they start with `-`.

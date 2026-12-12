@@ -2,11 +2,11 @@
 
 This page mirrors [Standard Library Reference](https://github.com/cyxigo/wi/wiki/Wi-Standard-Library-Reference), but for **Standard Method Library**.
 
-| Type                                                                                      | Methods                                                                                                                                                                                                   |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `sub`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `isdigit`, `isalpha`, `isalnum`, `less`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where`, `find` |
-| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `insertat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort`, `find`       |
-| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`, `find`                                                                                |
+| Type                                                                                      | Methods                                                                                                                                                                                                     |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`string`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#string) | `bytes`, `slice`, `upper`, `lower`, `trim`, `has`, `indexof`, `startswith`, `endswith`, `isdigit`, `isalpha`, `isalnum`, `less`, `replace`, `split`, `reverse`, `repeat`, `each`, `select`, `where`, `find` |
+| [`array`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#array)   | `copy`, `clear`, `capacity`, `count`, `reverse`, `reversed`, `add`, `has`, `indexof`, `remove`, `removeat`, `insertat`, `pop`, `concat`, `slice`, `join`, `each`, `select`, `where`, `sort`, `find`         |
+| [`map`](https://github.com/cyxigo/wi/wiki/Wi-Standard-Method-Library-Reference#map)       | `copy`, `clear`, `capacity`, `count`, `keys`, `values`, `has`, `getordefault`, `remove`, `each`, `select`, `where`, `find`                                                                                  |
 
 > [!NOTE]
 > Modifying an array or a map from inside a callback (`each`, `select`, `where`, `sort`, `find`) is a runtime error.
@@ -27,16 +27,16 @@ Parameters:
 
 Returns: `array` of byte values (`0`-`255`)
 
-### `sub`
+### `slice`
 
-Get a substring  
+Get a slice of a string  
 Parameters:
 
 - `string str`: String
 - `real start`: Start index, inclusive
 - `real end`: End index, exclusive
 
-Returns: `string` substring from `start` to `end`
+Returns: `string` slice of `str` from `start` to `end`
 
 ### `upper`
 

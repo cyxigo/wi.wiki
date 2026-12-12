@@ -199,7 +199,7 @@ Must leave exactly one value, the result, on the stack top (push null for "nothi
 ### `wi_userdata_finalizer_fn(void* data)`
 
 Userdata finalizer - function called when the userdata gets collected by GC or the state is deleted (not called if the userdata pointer is `NULL`).  
-Runs in the middle of a collection, so it **must not** use Wi's API
+Runs in the middle of a collection or while an error unwinds, so it **must not** use Wi's API
 
 ### `wi_pcall_fn(wi_state* state, void* data)`
 
@@ -677,6 +677,8 @@ Parameters:
 - `void* userdata`: Pointer to userdata
 - `wi_userdata_finalizer_fn finalizer`: Userdata finalizer
 
+Note: Takes ownership of `userdata`: if pushing fails (OOM, stack overflow), `finalizer` is called on it
+
 ### `wi_push_object`
 
 Push a new, empty object onto the stack  
@@ -797,7 +799,8 @@ Parameters:
 
 - `wi_state* state`: Wi state instance
 
-Returns: `wi_module*` The popped module
+Returns: `wi_module*` The popped module  
+Note: The value is no longer on the stack, so the returned pointer stays valid only until the next call that can allocate
 
 ### `wi_arg_type`
 
@@ -1176,7 +1179,7 @@ Returns: `bool` `true` and pushes name/value, `false` and pushes nothing once ev
 
 ### `WI_VERSION_STRING`
 
-Expands to: `"9.12.0-beta"`  
+Expands to: `"9.13.0-beta"`  
 Wi version as a string
 
 ### `WI_REAL_FORMAT`
@@ -1194,7 +1197,7 @@ Default configuration (all flags disabled)
 | Category            | Name                     | Value      | Description                                                                 |
 | ------------------- | ------------------------ | ---------- | --------------------------------------------------------------------------- |
 | Version numbers     | `WI_VERSION_MAJOR`       | `9`        | Wi MAJOR version                                                            |
-|                     | `WI_VERSION_MINOR`       | `12`       | Wi MINOR version                                                            |
+|                     | `WI_VERSION_MINOR`       | `13`       | Wi MINOR version                                                            |
 |                     | `WI_VERSION_PATCH`       | `0`        | Wi PATCH version                                                            |
 | Compiler limits     | `WI_CONSTANT_MAX`        | `65535`    | Maximum number of constants in a function                                   |
 |                     | `WI_GLOBAL_MAX`          | `65535`    | Maximum number of globals in a module                                       |
