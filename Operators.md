@@ -212,9 +212,6 @@ Everything about objects and methods will make more sense later after you read a
 
 # Object literal and `..`
 
-> [!NOTE]
-> Technically, `..` is not an operator, but let's forget about that for now. (I have no idea where else to put it)
-
 An object is written `@{ }`, with fields of the form `name := value;`:
 
 ```
