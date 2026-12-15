@@ -5,7 +5,7 @@ Wi is an **object-oriented** programming language. But unlike languages like Jav
 > [!NOTE]
 > Mostly! Arrays, maps, and other reference types are shared, more on that in the next chapter.
 
-Instead of classes, Wi has **objects**. You create an object, and then you can **clone** it to make new objects. You can also add new fields while cloning, extending them with more functionality.
+Instead of classes, Wi has **objects**. You create an object, and then you can **merge** it into new ones. You can also add new fields while cloning, extending them with more functionality.
 
 # Object definition
 
